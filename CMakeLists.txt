@@ -82,6 +82,8 @@ set(GAME_SOURCES
     src/diag_clamp.c
     src/speed_meter.c     # the speed_readout mod: the readout, then the mod
     src/speed_readout.c
+    src/soften.c          # the soften mod: the tap maths, then the mod
+    src/soften_mod.c
 )
 
 # The recomp pipeline also generates a dispatch header and function declarations.

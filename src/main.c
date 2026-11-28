@@ -35,6 +35,7 @@
  */
 
 #include "recomp_env.h"
+#include "recomp_fatal.h"   /* recomp_fatal_run_on_death: last words before SIGSEGV/SIGBUS */
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -68,6 +69,7 @@
 #include "draw_distance.h"
 #include "diag_clamp.h"
 #include "speed_readout.h"
+#include "soften_mod.h"
 #include "gen/recomp_names.h"         /* XBR_VA/VAL: config/names.toml for this release */
 #if defined(__has_include)
 #  if __has_include("mod.h")   /* a toolkit with the mod API (draw_distance) */
@@ -588,6 +590,11 @@ static void posix_crash_handler(int sig, siginfo_t *si, void *ucv)
     report_crash(sig == SIGBUS ? "SIGBUS" : "SIGSEGV", host_fault_pc(ucv),
                  (uintptr_t)si->si_addr, host_fault_access(ucv));
     print_native_stack(ucv);
+    /* The toolkit's fatal reporter never sees SIGSEGV/SIGBUS (this handler
+     * owns them), so its last-words hooks run here: the store trace writes out
+     * the rows of the crashing interval. Nothing is registered in a stock
+     * build, so this is a no-op there. */
+    recomp_fatal_run_on_death();
 
     /* Returning re-executes the faulting instruction with the default
      * disposition in place, so the process dies by the original signal: the
@@ -861,8 +868,10 @@ static int host_main(void)
 
     /* Step 5: Set game directory for file I/O path translation. A NULL save
      * dir (RECOMP_HDD_DIR unset) puts saves and partition images in the
-     * toolkit's default place (beside the game on Windows, $XDG_DATA_HOME or
-     * ~/.local/share elsewhere). */
+     * toolkit's default place, one per title: xboxrecomp/<title id> under
+     * %LOCALAPPDATA% on Windows, $XDG_DATA_HOME or ~/.local/share elsewhere.
+     * Its first run copies this title's saves once from the shared xboxrecomp
+     * root that older toolkits used, which it leaves as it was. */
     {
         extern void xbox_path_init(const char *game_dir, const char *save_dir);
         xbox_path_init(game_dir, hdd_dir);
@@ -991,20 +1000,22 @@ static void host_enhance_init(void)
 {
 #ifdef RECOMP_ENV_HAVE_ENHANCE_KEYS
 #ifdef BLINX_HAVE_MODS
-    static const struct xbox_mod *mods[4];
+    static const struct xbox_mod *mods[5];
     int n = 0;
 
-    /* draw_distance (draw_distance.c), diag_clamp (diag_clamp.c) and
-     * speed_readout (speed_readout.c) are mods: their table goes to the
-     * layer before xbox_enhance_init, which runs their inits last and so
-     * reads their keys there. A NULL entry ends the table, so a mod is
-     * added only when built (each is NULL before the mod API version it
-     * needs, or in a release without its names). */
+    /* draw_distance (draw_distance.c), diag_clamp (diag_clamp.c),
+     * speed_readout (speed_readout.c) and soften (soften_mod.c) are mods:
+     * their table goes to the layer before xbox_enhance_init, which runs
+     * their inits last and so reads their keys there. A NULL entry ends the
+     * table, so a mod is added only when built (each is NULL before the mod
+     * API version it needs, or in a release without its names). */
     if ((mods[n] = draw_distance_mod()) != NULL)
         n++;
     if ((mods[n] = diag_clamp_mod()) != NULL)
         n++;
     if ((mods[n] = speed_readout_mod()) != NULL)
+        n++;
+    if ((mods[n] = soften_mod()) != NULL)
         n++;
     mods[n] = NULL;
     xbox_mod_register_table(mods);

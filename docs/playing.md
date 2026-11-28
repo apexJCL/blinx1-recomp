@@ -10,7 +10,7 @@ wizard); the developers' side is in [developers.md](developers.md).
 | Item | Why |
 |---|---|
 | Your own, legally obtained copy of BLiNX: the time sweeper: a disc image (`.iso`) or the extracted folder with `default.xbe` | The game's code and assets come from it. This project does not provide or link to them, and refuses other titles. |
-| A build machine: a Mac (Apple silicon), a Linux PC or a Windows PC, with about 15 GB free | The bundle is built from your dump on your machine. A Mac can build every target; Linux and Windows build the Windows and SteamOS bundles. |
+| A build machine: a Mac (Apple silicon), a Linux PC or a Windows PC, with about 15 GB free | The bundle is built from your dump on your machine. A Mac can build every target; Linux builds the Windows, SteamOS and native Linux bundles, Windows the Windows and SteamOS ones. The native Linux bundle needs Docker for its first build (the Steam Runtime sysroot). |
 | The build wizard, or [uv](https://docs.astral.sh/uv/getting-started/installation/), git and Python 3.9 or newer | The wizard fetches what it needs itself. By hand, `./blinx1` fetches everything else (CMake, Ninja, the compiler, the toolkit), each download checked against a pinned sha256. |
 | A controller, or the keyboard | A pad is player 1. |
 
@@ -21,6 +21,7 @@ wizard); the developers' side is in [developers.md](developers.md).
 | Steam Deck (stock SteamOS), or a Linux PC with Proton | `steamos` (the Windows build, run under Proton through `umu-run`) | Direct3D 11 (DXVK) | XAudio2 (FAudio) | Boots to the title and the attract demo. |
 | macOS (Apple silicon) | `macos` (`.dmg`) | Metal | SDL3 (CoreAudio) | Boots to the title and the attract demo. |
 | Windows x86-64 | `windows` (a setup program) | Direct3D 11 | XAudio2 | Builds, but **untested on native Windows**. |
+| Steam Deck, or an x86-64 Linux with glibc 2.31+ and Vulkan (testing) | `linux` (the native build, no Proton) | Direct3D 11 over Vulkan (DXVK-native) | SDL3 | Testing; not in the wizard yet. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. |
 
 The game draws at 640x480 and 4:3, as on the Xbox; a wide window or screen
 is pillarboxed, never stretched. The render scale draws it sharper (see [Options](#options)).
@@ -56,7 +57,7 @@ Linux, windows on Windows. The first run takes a while; later runs only
 rebuild what changed. The bundle lands in `dist/`.
 
 ```sh
-./blinx1 package windows|steamos|macos   # the same, for another target
+./blinx1 package windows|steamos|macos|linux   # the same, for another target
 ./blinx1 doctor      # what this machine has, what it can package, and what to install first
 ```
 
@@ -67,6 +68,7 @@ Copy the bundle to the machine you play on and install it there:
 | **Steam Deck / Linux** (`dist/BLiNX1-<v>-steamos.tar`) | In Desktop Mode: `tar -xf BLiNX1-<v>-steamos.tar`, `cd BLiNX1-<v>-steamos`, `./install.sh --steam` (Steam open: it adds "BLiNX1" as a non-Steam game). A stock Deck has no `umu-run`; the installer offers to download it, or run `./install.sh --fetch-umu`. The first launch downloads the Steam Linux Runtime and GE-Proton, which takes a few minutes. Later versions: `./install.sh`; `./install.sh rollback` goes back one. | `~/Games/BLiNX1/{hdd,config,logs}` |
 | **macOS** (`dist/BLiNX1-<v>.dmg`) | Open the `.dmg` and drag `BLiNX1.app` to Applications (replace the old one to update). The app is signed ad hoc, not notarized: on another Mac, right-click > Open once, or `xattr -dr com.apple.quarantine /Applications/BLiNX1.app`. | `~/Library/Application Support/BLiNX1/{hdd,config,logs}` |
 | **Windows** (`dist/BLiNX1-<v>-windows/`) | Keep the folder together and run `BLiNX1-<v>-setup.exe`. It installs for your user only, with a Start Menu entry. SmartScreen will warn (unsigned, built on your machine): More info > Run anyway. | `%LOCALAPPDATA%\BLiNX1\{hdd,config,logs}` |
+| **Native Linux, testing** (`dist/BLiNX1-<v>-linux.tar`) | `tar -xf BLiNX1-<v>-linux.tar`, `cd BLiNX1-<v>-linux`, `./launch.sh`. It runs where you unpack it, with no Proton; `lib/` holds DXVK, vkd3d-shader (LGPL-2.1; its source is named in `LICENSES/BUNDLED-LIBRARIES.md`), SDL3, libepoxy and OpenSSL 1.1. For Game Mode, add `launch.sh` as a non-Steam game with no compatibility tool forced. Shader presets work as on Windows (`librashader.so` beside the game, its licence and source link in `shaders/`). The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. The steamos bundle stays the one to play with until this one is the default. | the unpacked folder's `{hdd,config,logs}`, or `$BLINX1_ROOT` |
 
 Saves (`hdd/`), settings (`config/`) and logs (`logs/`) live outside the
 program files and survive every update, rollback and uninstall.
@@ -107,6 +109,51 @@ Steam Deck, SteamOS keeps Guide+A for itself: use Back+L3, or bind R4 to
 F10 once in Steam Input (the game's controller settings > Back Grip
 Buttons > R4 > Keyboard > F10). `[menu] enabled = false` turns the menu
 off.
+
+## Texture pack
+
+At render scale 2 or 3 the 3D is sharp, but the textures are still the
+game's own, stretched. A texture pack replaces them with larger versions.
+`config/enhance-textures.toml` gives this game BLiNX 2's treatment, for
+render scale 3:
+- the world through Real-ESRGAN (realesr-general-x4v3, 4x then down to 3x);
+- the HUD and menus through xBR;
+- the baked text at 2x, and the font atlas through xBR at 4x.
+
+The pack is optional and off by default. No pack is distributed: you make
+your own from your own game files, and it stays on your machines like the
+game. Real-ESRGAN runs through the CLI's torch plugin, with the model
+named in `enhance-textures.local.toml` (untracked; see the CLI's
+`docs/texture-pack.md`, Upscalers). A class's upscaler never falls back, so
+a `world`, `all`, `custom` or `traced` build without the torch plugin and
+the x4v3 model is refused; the `hud` and `ui` presets (`--preset hud`,
+`--preset ui`) need neither. A texture the game changes on load needs a
+dump of a scene that shows it. Dump with `RECOMP_DEBUG=tex_dump=DIR`, then:
+
+```sh
+./blinx1 enhance textures inventory --dump DIR ...   # every texture and its runtime hash
+./blinx1 enhance textures build --preset all         # dist/enhance/textures/textures.pack
+./blinx1 package windows --texture-pack              # or steamos, macos: the pack in the bundle, on
+```
+
+To turn a pack on from the game, put the `.pack` file in a `textures`
+folder beside your `config` folder (or beside the executable), open the
+menu (F10), go to the Pack page and pick the file on the *Pack* row. With
+no pack loaded, the page's *Packs folder* row shows the full path of that
+folder. It loads at once, with no restart; Save keeps it for the next
+start. A file in that folder is never loaded on its own: until you pick
+it, the game stays stock. The page then shows the file, the pack's
+version, a row for each kind it holds (*Pack art*, *Pack font*, *Pack
+text*, *Pack world*), and *Use the pack*, which turns the pack off for
+this session only, to compare. Pick *none* to drop it.
+
+Or set `[textures] pack` in `config/config.toml` (or
+`RECOMP_TEXTURES_PACK`) to the file: a bare name is looked for in that
+`textures` folder, then beside the executable. At start the log
+says `[ENHANCE] textures.pack=<path> (<n> entries, ...)`. Every 600 flips,
+`[d3d11] textures.pack: N hits so far` (`[metal]` on Metal) counts the
+textures drawn from the pack. With `pack = "none"` the game draws its own
+textures, as on the Xbox.
 
 ## Known issues
 

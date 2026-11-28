@@ -239,6 +239,54 @@ void XBR_FN(gfx_lens_flare)(void)
 #endif
 #endif
 
+/* ── fx.soften: the full-frame soften (openspec change soften-mod) ──────
+ *
+ * gfx_focus_composite (sub_000A1B70, called once a frame) copies the
+ * frame's 640x480 texture to the back buffer with psFocusBase,
+ * 0.5 * t0 + 0.5 * t1, the same texture on both stages, through the
+ * four-vertex quad at focus_base_quad: t1.u is t0.u - 1, so each pixel is
+ * the mean of itself and its left neighbour, and at render.scale n a ghost
+ * n host pixels to the left. soften.h has the whole story.
+ *
+ * When the offset is the game's 1 (soften on at intensity 1; fine, the
+ * shipped default, at render.scale 1; any build without the mod) this is
+ * the generated body and nothing else: the guest is never touched, so 1x
+ * is the stock frame. Otherwise t1.u of each vertex becomes t0.u - d for
+ * the call, d from soften_offset at the scale now. Only this function
+ * reads the quad, and the draw (sub_00133F00, DrawPrimitiveUP) copies the
+ * vertices into the pushbuffer before it returns, so the game's values go
+ * back afterwards (soften_quad_move and soften_quad_restore, soften.c): the
+ * .data stays stock for anything that reads it later (a save state, a
+ * diff). A word another thread changed meanwhile is kept. Every path out
+ * of the body is its one ret, so the restore always runs. The call's other
+ * draws (the quad at 0x1EC910, the pause screen's Focus blur) have their
+ * own vertices and are left as the game draws them. */
+#include "soften.h"
+
+#if XBR_HAVE(gfx_focus_composite)
+#if XBR_HAVE(focus_base_quad)
+extern void XBR_GEN(gfx_focus_composite)(void);
+
+void XBR_FN(gfx_focus_composite)(void)
+{
+    uint32_t orig[4], ours[4];
+    uint8_t *q = (uint8_t *)XBOX_PTR(XBR_VA(focus_base_quad));
+    int moved;
+    double d = soften_offset(nv2a_host_render_scale());
+
+    if (d == 1.0) {
+        RECOMP_ABI_CALL(XBR_VA(gfx_focus_composite), XBR_GEN(gfx_focus_composite));
+        return;
+    }
+    moved = soften_quad_move(q, XBR_VAL(focus_quad_stride), XBR_VAL(focus_quad_t0u),
+                             XBR_VAL(focus_quad_t1u), d, orig, ours);
+    RECOMP_ABI_CALL(XBR_VA(gfx_focus_composite), XBR_GEN(gfx_focus_composite));
+    if (moved)
+        soften_quad_restore(q, XBR_VAL(focus_quad_stride), XBR_VAL(focus_quad_t1u), orig, ours);
+}
+#endif
+#endif
+
 /* ── The mod frame: the pad poll ─────────────────────────────
  *
  * sub_000A2DE0 reads the pads (sub_00076E20, XAPI) once per main-loop

@@ -1,11 +1,13 @@
 # BLiNX: the time sweeper options: every key at its default. Each default is
-# the stock behaviour except four: present.pacing sleeps (the frames are the
+# the stock behaviour except five: present.pacing sleeps (the frames are the
 # same as the console's spin and it frees a CPU core), the in-game menu is on
 # (closed, it changes no frame; the game loses only the presses of the chords
 # that open it, Guide+A and Back+L3), the cache partition lives in memory
 # (storage.ram_cache: the game sees the same files, the host disk is
-# spared), and Square left stick is on (input.pad_square_left: a round pad's
-# full diagonal runs 1.69x as fast as straight, as the keyboard's does).
+# spared), Square left stick is on (input.pad_square_left: a round pad's
+# full diagonal runs 1.69x as fast as straight, as the keyboard's does),
+# and fx.soften is "fine" (the same frame at scale 1; above it, the game's
+# soften without its ghost).
 # The game reads this file beside its executable on each launch; it is never
 # copied, and an update replaces it, so new keys and defaults reach you. Do
 # not edit it: put the keys you change in config/config.toml (copy a line
@@ -13,6 +15,11 @@
 # and never overwrites.
 # Environment variables (RECOMP_*, config/launch.env in a bundle) override
 # both. Reference: the toolkit's docs/runtime/config.md.
+#
+# The menu's Back+L3 in BLiNX: the game ignores a lone Back or L3 press in
+# play, but Back cancels in its menus (as B does) and either button skips a
+# screen that waits for one. The first of the two still reaches the game
+# until the second is down, so press L3 first, or both at once.
 #
 # For the porter: only a build with the toolkit's enhancements layer reads
 # it (-DXBOXRECOMP_ENHANCE=ON in game.toml's [build] stock_cmake), and
@@ -45,10 +52,28 @@ surface = "auto"          # "auto": the frame-sized surface goes to gamescope fo
                           # it to scale when the SteamOS launcher says it runs
                           # there (Steam's FSR needs scale = 1 on a Deck);
                           # "window" (the old behaviour) or "internal"
+vsync = "stock"           # "on": each frame waits for the display (no tearing,
+                          # up to a frame more latency); "off": it does not;
+                          # "stock" keeps the renderer's own (Direct3D 11 off,
+                          # the others on). Also on the menu's Render page
 # shader = "none"         # a CRT look on Metal and Direct3D 11: "crt-lottes",
                           # "crt-lottes-fast", "crt-hyllian", "fsr" (an
                           # upscaler), or a .slangp path; "none" is stock.
                           # Also on the menu's Shaders page
+
+[fx]
+soften = "fine"           # "on" (stock), "fine" or "off": the game blends each
+                          # pixel with the one a texel to its left over the
+                          # whole frame; at scale 2 and 3 that lands 2 or 3
+                          # pixels away, a ghost that smears the picture.
+                          # "fine" keeps the blend one screen pixel wide: at
+                          # scale 1 it is stock, byte for byte. The default is
+                          # not stock (the user, 2026-11-07): it only
+                          # changes upscaled frames, where stock is the ghost
+soften_intensity = 1.0    # 0.0 .. 1.0, step 0.05: the soften's strength (1.0
+                          # is stock, 0.0 the same as off). Both are the Soften
+                          # filter mod's, also on the menu's Mods page and
+                          # applied at once there
 
 [menu]
 enabled = true            # the in-game menu over the game: F10, Guide+A or
@@ -60,8 +85,9 @@ enabled = true            # the in-game menu over the game: F10, Guide+A or
                           # Buttons > R4 > Keyboard > F10). The game keeps
                           # running behind it and gets no input. Save writes
                           # only what you changed to config/config.toml.
-                          # false: no menu; with the strip off too, no
-                          # binding below is read
+                          # false (the toolkit's default): no menu; with the
+                          # strip off too, no binding under [input.actions]
+                          # is read
 
 [overlay]
 stats = false             # the stats strip in the window's top right corner (fps,
@@ -90,16 +116,21 @@ pad_square_left = true    # Square left stick: on a round pad a full diagonal
 # under [input.actions] in config/config.toml: it replaces this line whole.
 # Reference: the toolkit's docs/runtime/config.md, "Host actions".
 menu.open = ["F10", "guide+a", "paddle1", "back+left_thumb@400"]
-                          # the toolkit's three, plus Back+L3 held 0.4 s for
-                          # hosts that never pass Guide on (the Xbox Game Bar
-                          # on Windows, Steam under Proton). The game ignores
-                          # a lone Back or L3 press in play: Back cancels in
-                          # menus (as B does), L3 only counts as "any button"
-                          # on screens that wait for one. The first button of
-                          # the chord still reaches the game until both are
-                          # down (Back alone cancels a menu, either one skips
-                          # a wait screen), so press L3 first, or both at once
-overlay.stats = "F3"      # toggles the stats strip; no key of the game's
+                          # the toolkit's defaults, written out for a build on
+                          # a toolkit from before Back+L3 was one of them.
+                          # Back+L3 is for hosts that never pass Guide on
+                          # (SteamOS, the Xbox Game Bar on Windows, Steam
+                          # under Proton). A lone Back or L3 press reaches
+                          # the game, and so does the first of the two until
+                          # the second is down; while both are down the game
+                          # sees neither, and held 0.4 s they open the menu
+overlay.stats = "F3"      # toggles the stats strip; no key of the game's.
+                          # A toolkit default, written out for a build on a
+                          # toolkit from before F3 was one
+padrec.record = "F1"      # start and stop a pad recording (the menu's
+                          # Recordings page lists them; needs the menu on)
+padrec.play = "F2"        # play the recording picked there, or the last one
+padrec.stop = "F5"        # stop a recording or its playback
 
 # [textures]
 # pack = "none"           # a texture pack file, relative to the executable;
@@ -121,3 +152,5 @@ overlay.stats = "F3"      # toggles the stats strip; no key of the game's
 #                                 # full diagonal with the keyboard or Square
 #                                 # left stick); also
 #                                 # on the Mods page
+# "soften.enable" = "on"          # "off": the game's soften, whatever [fx]
+#                                 # says

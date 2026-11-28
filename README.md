@@ -75,12 +75,25 @@ expect crashes, and report them.
 | Windows 10 or 11 | Direct3D 11 | Boots to the title and the attract demo. |
 | Steam Deck, Linux (Proton) | Direct3D 11 (DXVK) | Boots to the title and the attract demo. |
 | Mac (Apple silicon) | Metal | Boots to the title and the attract demo; the screenshots here were taken on it. |
+| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Builds with `blinx1 package linux`; boots to the title and the attract demo. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. `./install.sh --steam` in the unpacked bundle installs it to `~/Games/BLiNX1-linux` with versions, patches and rollback, as the Proton bundle does; `--migrate` first copies the saves, settings, texture packs and launch settings of the Proton install in `~/Games/BLiNX1`, which keeps working (the bundle's README.txt has the details, and the shortcut take-over). Start it from its Steam shortcut: started outside Steam, Steam's desktop controller layout turns the Deck's controls into keys, and the game shows a notice saying so. Not in the wizard yet. |
 
 Top known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 
 - Play past the title is not checked through the game yet.
 - Widescreen is in, but not checked through the game either, so the
   default stays 4:3.
+
+## Saves
+
+An installed game keeps its saves in its own `hdd/` folder (its launcher sets
+`RECOMP_HDD_DIR`). Run without the launcher, the game uses the toolkit's
+hard disk, one per title: `%LOCALAPPDATA%\xboxrecomp\<title id>` on Windows
+(inside the Wine prefix under Proton), `~/.local/share/xboxrecomp/<title id>`
+(`$XDG_DATA_HOME`) elsewhere. Its first run copies this game's saves once
+from the shared `xboxrecomp` folder that older builds used, and leaves that
+folder as it was. Each game then sees only its own disk, so another game's
+saves (a prequel's, which a sequel may look for to unlock a bonus) are
+hidden unless both games get the same `RECOMP_HDD_DIR` (`docs/env.md`).
 
 ## Showcase
 

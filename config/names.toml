@@ -86,6 +86,38 @@ kind = "value"
 value = 0x30
 note = "offset of the player's run speed, a float: (stick length - 0.4) x 5/3, sub_000D3D50"
 
+# ── The soften mod (recomp_manual.c, soften.c) ──────────────────────────
+
+[[name]]
+name = "gfx_focus_composite"
+kind = "function"
+addr = 0x000A1B70
+note = "copies the frame's 640x480 texture to the back buffer (psFocusBase)"
+
+[[name]]
+name = "focus_base_quad"
+kind = "global"
+addr = 0x001ECA20
+note = "its 4-vertex quad: xyzw, diffuse, t0 uv, t1 uv (t1.u = t0.u - 1)"
+
+[[name]]
+name = "focus_quad_stride"
+kind = "value"
+value = 0x24
+note = "bytes per vertex of focus_base_quad"
+
+[[name]]
+name = "focus_quad_t0u"
+kind = "value"
+value = 0x14
+note = "offset of t0.u in a vertex"
+
+[[name]]
+name = "focus_quad_t1u"
+kind = "value"
+value = 0x1C
+note = "offset of t1.u in a vertex"
+
 # ── Seeds (config/seed_functions.json) ──────────────────────────────────
 
 [[name]]

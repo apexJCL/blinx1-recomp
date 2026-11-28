@@ -12,6 +12,18 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.11.3] - 2026-11-27
+
+**Native Linux and the Steam Deck without Proton, a vsync switch and a
+volume knob in the menu, and faster frames on the Deck.**
+BLiNX 1 also gets a sharper picture above 1x.
+
+- **Sharper picture above 1x, on by default.** The game blends every
+  frame with a copy one pixel to the left. When the game is upscaled, that
+  copy lands 2 or more pixels away and smears the picture. The new Soften
+  filter mod keeps the blend one screen pixel wide ("fine", the default),
+  so 1x looks exactly as before. Set it to "on" for the game's look at
+  every scale, or "off" for no blend at all, on the menu's Mods page.
 - **Full diagonal speed on round pads, on by default.** A full diagonal on
   the left stick now runs 1.69x as fast as straight, as on the keyboard.
   Turn it off with Controls > Sticks > Square left stick, or cap all
@@ -26,18 +38,64 @@ No release contains game data: you build the game from your own disc.
   straight push; a full diagonal on the keyboard or with Square left stick
   reaches 1.69. The card shows only while the menu is enabled (the
   default).
+- **Texture packs** get the BLiNX 2 treatment, and the draw-distance help
+  now notes its frame cost.
+- **Smoother stage 1-3 on the Steam Deck:** 30 fps at stock, up from
+  27.6-29.5, and 25.9 fps enhanced, up from 20.8, with the run-ahead
+  walker. Lens flares no longer draw through walls on D3D11.
+- **Native Linux.** The game now has a native Linux build of its
+  Direct3D 11 renderer (dxvk-native), so SteamOS no longer needs Proton.
+  `install.sh` copies an existing Proton install's saves and settings
+  over. A game started on a Steam Deck outside Steam warns that Game Mode
+  controls need Steam.
+- **Vsync on the menu** (`present.vsync`). Stock stays the default.
+- **Master volume** (`audio.volume`) on a new Audio page in the menu.
+- **The same menu everywhere:** holding Back+L3 opens the menu and F3
+  shows the stats strip, as in every game. The menu is drawn at the
+  display's native resolution, so it stays sharp at any render scale.
+- **Texture packs:** pick a pack by name on the Pack page. Pack v5
+  recolours palettised textures from the live palette, and pack v6 gives
+  shrunk text and 2D art mip chains, so text at 2x and 3x is no longer
+  doubled or stair-stepped.
+- **Faster frames:** the GPU command walker now runs ahead of the game
+  by default, the occlusion wait happens on the GPU instead of a spin,
+  draws merge across more state changes, and stdio is buffered on
+  Windows.
+- **Fixes:**
+  - Textures that use signed channels now filter correctly on D3D11 and
+    Metal.
+  - A pad button held while the game boots no longer fires on the first
+    frame.
+  - The recompiler no longer reads unset CPU flags where code paths join.
+- **Crash reports:** a `[FATAL]` line on every host when startup config
+  fails.
 
 ### For developers
 
-- **Pins:** xboxrecomp-cli v0.22.0 and toolkit blinx2-v0.15.0, up from
-  v0.21.0 and blinx2-v0.14.0.
-- **Present shaders come from the toolkit:** blinx2-v0.15.0 stages
-  librashader and the `shaders/` presets beside every exe that links the
+- **Pins:** xboxrecomp-cli v0.23.0 and toolkit blinx2-v0.16.0, up from
+  v0.21.0 and blinx2-v0.14.0 (2026.11.2).
+- **Present shaders come from the toolkit:** librashader and the
+  `shaders/` presets are staged beside every exe that links the
   enhancements layer, so the game's own `xboxrecomp_present_shaders` call
   is gone.
 - **Names reach recomp:** the toolkit's `recomp --names` resolves the
   manual file's hand-written addresses through `[pipeline] names`, so a
   build from the public pins no longer stops at recomp.
+- The crash handler runs the on-death hooks.
+- **Toolkit blinx2-v0.16.0:** the dxvk-native D3D11 backend for Linux
+  and librashader's D3D11 runtime there; the occlusion settle on the GPU;
+  the checkpoint and semaphore defers, on by default; walker decode trims;
+  `d3d11_prof` GPU timestamps and `host_prof`; PNG frame dumps on writer
+  threads; `recomp --trace-stores`; `RECOMP_TRACE=suspend`; flags assigned
+  at joins the recompiler cannot follow; the NOTICE's LGPL list and the
+  patched librashader.so.
+- **CLI v0.23.0:** `package` for native Linux, with the migration from a
+  Proton install; `.recomp.json` for recomp.fyi; `doctor` warns on menu
+  drift; `disc run` and `disc list`; `bench golden` ships hdd seeds and
+  pad files to native Windows hosts; the build wizard's redesign (welcome,
+  update path, help report); `enhance` packs v4 to v6 (recolour, mips,
+  detile, dering, tone flattening); `report` replays menu bug reports; a
+  disk-floor guard.
 
 ## [2026.11.2] - 2026-11-04
 
@@ -243,7 +301,8 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.2...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.3...HEAD
+[2026.11.3]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.2...v2026.11.3
 [2026.11.2]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.1...v2026.11.2
 [2026.11.1]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.0...v2026.11.1
 [2026.11.0]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.10.0...v2026.11.0

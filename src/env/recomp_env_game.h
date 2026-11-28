@@ -9,8 +9,9 @@
 #define RECOMP_ENV_GAME_H
 
 /* The pad layer (src/pad_input.c), the draw_distance mod
- * (src/draw_distance.c), the diag_clamp mod (src/diag_clamp.c) and the
- * speed_readout mod (src/speed_readout.c). */
+ * (src/draw_distance.c), the diag_clamp mod (src/diag_clamp.c), the
+ * speed_readout mod (src/speed_readout.c) and the soften mod
+ * (src/soften_mod.c). */
 #define RECOMP_ENV_GAME_KEYS(X) \
     X(INPUT_SCRIPT,      CONFIG, "RECOMP_INPUT_SCRIPT",      NULL, "scripted pad: @preset, file or inline script") \
     X(INPUT_STRICT,      CONFIG, "RECOMP_INPUT_STRICT",      NULL, "1: a bad input script ends the run") \
@@ -19,6 +20,8 @@
     X(DRAW_DISTANCE_SCALE, CONFIG, "RECOMP_DRAW_DISTANCE_SCALE", NULL, "enhancements: mods.draw_distance.distance, 1..4 step 0.25, the cutoff as a multiple of 400 (2)") \
     X(DIAG_CLAMP,        CONFIG, "RECOMP_DIAG_CLAMP",        NULL, "enhancements: mods.diag_clamp.enable, off|on (left stick held to length 1: diagonals no faster than straight)") \
     X(SPEED_READOUT,     CONFIG, "RECOMP_SPEED_READOUT",     NULL, "enhancements: mods.speed_readout.enable, off|on (debug: Blinx's run speed on the status card)") \
+    X(SOFTEN,            CONFIG, "RECOMP_SOFTEN",            NULL, "enhancements: fx.soften, on|fine|off (the game's full-frame soften: each pixel blended with its left neighbour; fine is the default)") \
+    X(SOFTEN_INTENSITY,  CONFIG, "RECOMP_SOFTEN_INTENSITY",  NULL, "enhancements: fx.soften_intensity, 0..1 step 0.05, the soften's strength (1 is the game's)") \
     X(INPUT_TRACE,       TRACE, "input",           "RECOMP_INPUT_TRACE",       "pad states, slots, rumble and file opens") \
     X(PAD_PEEK,          DEBUG, "pad_peek",        NULL,                       "=va:n[:x],...: guest dwords on every scripted pad poll")
 
