@@ -15,7 +15,7 @@ title_id = 0x4D530013
 # seeds and symbols are keyed to. Another dump is judged by
 # [xbe.sections] below (blinx1 fingerprint): a header-only change is known,
 # modded data or code builds with a warning, and only bench golden
-# refuses it.
+# refuses it. The clean retail XBE is known too: [[xbe.variant]] below.
 sha256 = ["771b8b6347d6f4348b79911210c1e17f7a1cd1fbfd3356d56bebee74f04bf745"]
 # Its release, from the certificate (blinx1 fingerprint --toml): a dump of
 # another region or version is "another release" in every warning.
@@ -81,12 +81,25 @@ title = "BLiNX: the time sweeper"
 "DOLBY" = "f0a884e7a36c81d3f6e5254ea998ced15c326d5212f2dbc341c1afb3817c780d"
 "$$XTIMAGE" = "ed837e76c72eaff7df19c72e42b4b59337b495ad2481adc6ac07dc00bc0af6df"
 
+# The clean retail XBE (the Platinum Hits rip's default.xbe_orig; the
+# same 2003-07-12 build): the known dump but for one byte. The known dump
+# was ripped with a disc-check patch: at file offset 0xE46A1 (VA 0xF46A1,
+# the jge after the call to sub_000F4469 in the startup code) the disc has
+# 0x7D (jge) and the rip 0xEB (jmp). import, analyze, build and package
+# write that byte into game_files/, so one generated tree,
+# recomp_manual.c and one set of goldens cover both, and the game never
+# takes the check's failure path.
+[[xbe.variant]]
+sha256 = "6f7dcd702f1f72c608c6117c2cdea49457dfae25e6b5aa258bd24e7a38259ec7"
+why = "the clean retail XBE, without the rip's one-byte disc-check patch"
+patch = [{ offset = 0xE46A1, from = 0x7D, to = 0xEB }]
+
 [cli]
 # The xboxrecomp-cli ./blinx1 runs: the bootstrap clones it at this release
 # tag (or commit) when it finds none; with both, the commit locks the tag.
 # `blinx1 pins refresh` prints the newest release.
-tag = "v0.23.0"
-commit = "e40187fceae835266125d77e64bf28070be77b4a"
+tag = "v0.24.0"
+commit = "61c54eb11033c3927b8aa22ba4db9942b547baad"
 url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 
 [toolkit]
@@ -96,9 +109,9 @@ url = "https://github.com/apexJCL/xboxrecomp.git"
 # A public tag with everything BLiNX 1 uses: the in-game menu with its
 # Shaders page, the USB pad source the pad layer reads and the RAM cache
 # partition, plus the merged triangle batches that keep the snow stages fast.
-tag = "blinx2-v0.16.0"
+tag = "blinx2-v0.17.0"
 branch = "blinx2/portability"
-commit = "aa4fdc289af3d808feffa07ec66435da28ab855d"
+commit = "37c06e68865042d4874c0c79c3e7f06a05e312ed"
 
 [toolchain]
 # The llvm-mingw release the windows target cross-compiles with, on every host.
@@ -130,6 +143,16 @@ names = "config/names.toml"
 # the PSGSFD* middleware (reached through function pointers).
 text_only = true
 extra_sections = ["D3D", "D3DX", "XGRPH", "DSOUND", "PSGSFD00", "PSGSFD_I", "PSGSFD_B", "PSGSFD_P", "XPP"]
+
+[mods]
+# The functions a mod hooks, by their config/names.toml names, so each
+# release gets the slot at its own address (NTSC and PAL code differ, so no
+# one VA or signature fits both). The wide mod (src/wide_mod.c, openspec
+# change wide-mod): gfx_sphere_visible gets a pre that widens the cull and a
+# post that puts the projection back; gfx_lens_flare a pre and a post that
+# move its 2D records off the HUD layer. Neither skips. No float return:
+# the sphere test answers in eax.
+hook_functions = ["name:gfx_sphere_visible", "name:gfx_lens_flare"]
 
 [build]
 # The CMake target and file name: build-win/blinx1_recomp.exe

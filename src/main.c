@@ -70,6 +70,8 @@
 #include "diag_clamp.h"
 #include "speed_readout.h"
 #include "soften_mod.h"
+#include "wide_mod.h"
+#include "stage_select.h"
 #include "gen/recomp_names.h"         /* XBR_VA/VAL: config/names.toml for this release */
 #if defined(__has_include)
 #  if __has_include("mod.h")   /* a toolkit with the mod API (draw_distance) */
@@ -1000,11 +1002,12 @@ static void host_enhance_init(void)
 {
 #ifdef RECOMP_ENV_HAVE_ENHANCE_KEYS
 #ifdef BLINX_HAVE_MODS
-    static const struct xbox_mod *mods[5];
+    static const struct xbox_mod *mods[7];
     int n = 0;
 
     /* draw_distance (draw_distance.c), diag_clamp (diag_clamp.c),
-     * speed_readout (speed_readout.c) and soften (soften_mod.c) are mods:
+     * speed_readout (speed_readout.c), soften (soften_mod.c), wide
+     * (wide_mod.c) and stage_select (stage_select.c) are mods:
      * their table goes to the layer before xbox_enhance_init, which runs
      * their inits last and so reads their keys there. A NULL entry ends the
      * table, so a mod is added only when built (each is NULL before the mod
@@ -1016,6 +1019,10 @@ static void host_enhance_init(void)
     if ((mods[n] = speed_readout_mod()) != NULL)
         n++;
     if ((mods[n] = soften_mod()) != NULL)
+        n++;
+    if ((mods[n] = wide_mod()) != NULL)
+        n++;
+    if ((mods[n] = stage_select_mod()) != NULL)
         n++;
     mods[n] = NULL;
     xbox_mod_register_table(mods);

@@ -22,7 +22,7 @@
 #include "recomp_env.h"
 #include <stdint.h>
 #include <stddef.h>   /* ptrdiff_t */
-#include "nv2a_backend_common.h"  /* nv2a_host_opts: display.aspect, the gfx_sphere_visible wrapper */
+#include "nv2a_backend_common.h"  /* nv2a_host_render_scale: the gfx_focus_composite wrapper */
 #include "gen/recomp_names.h"     /* XBR_FN/GEN/VA: config/names.toml for this release */
 
 /* ── ICALL trace ring buffer ───────────────────────────────── */
@@ -104,140 +104,13 @@ recomp_func_t recomp_lookup_manual(uint32_t xbox_va)
     return (recomp_func_t)0;
 }
 
-/* ── Hor+: the visibility test's side planes ─────────────────
+/* ── Hor+: the visibility cull and the lens flare ────────────────────
  *
- * sub_0009AD80(x, y, z, r) is the game's bounding-sphere test: it moves the
- * centre into view space and projects it with the stored projection's _11
- * (0x3AE6A0) and _22 (0x3AE6B4), then keeps the sphere only while the
- * projected centre lies within its projected radius of the +-1 edges
- * (|x| <= 1 + r, the same for y). The model
- * and node draws (sub_0009CE20 and the others) skip whatever it rejects.
- *
- * Hor+ pads the 4:3 targets out to display.aspect on the host, so the screen
- * shows NDC x out to +-A/(4/3), but this test still stops at +-1: objects past
- * the old 4:3 edge are culled and pop in only when they cross it. Scaling _11
- * by s = (4/3)/A for the call turns the test into |x| <= 1/s + r, the padded
- * width, exactly, and scales the projected radius with it. _22 is untouched:
- * Hor+ keeps the vertical extent.
- *
- * The scaled value lives only for the call. sub_00135D60 copied the matrix
- * into the device when sub_00092470 built it, so the GPU projection never
- * sees it, and the other readers of 0x3AE6A0 (sub_0009BF20/BF3A, which place
- * sprites by _11 * 320) run outside it. It is put back only if nothing has
- * rewritten it since, so a projection rebuilt meanwhile wins.
- * The far cull in the same function (0x3AE708 set: vz - r > the cutoff at
- * 0x1D7394, 400 unless the draw-distance mod scales it) reads no _11, so it
- * is unchanged.
- *
- * The main game thread is the only caller and the only reader of 0x3AE6A0:
- * the builder, this test and the sprite placers are all its render code. So
- * although the gen body has back edges where preemption can hand the guest
- * CPU to another thread, no other thread can see the scaled value. The three
- * guest workers (0xF9820, 0xF9860, 0xF98D0) reach no reader by direct calls;
- * their callback ICALL (target from 0x42410C) is the one path not checked.
- * The same reason lets the lazy init go without a lock. A mod that reads the
- * projection from another thread would break this.
- *
- * 4:3, narrower, or a build without the layer (display.aspect stays 0):
- * s_cull_scale stays 0 and the call is the generated body alone, stock.
- *
- * The addresses are config/names.toml's gfx_sphere_visible and cam_proj_11
- * (the ones above are the NTSC release's). A release whose map lacks one
- * of the two builds without the wrapper: stock. */
-static int   s_cull_init;
-static float s_cull_scale;              /* 0: stock */
-
-static void cull_init(void)
-{
-    const struct nv2a_host_opts *o = nv2a_host_opts();
-
-    /* enhance.c's own wide test: it already refuses 4:3 and narrower */
-    if (o && o->aspect_w && o->aspect_h && o->aspect_w * 3u > o->aspect_h * 4u) {
-        s_cull_scale = (float)(4.0 * o->aspect_h / (3.0 * o->aspect_w));
-        fprintf(stderr, "[HORCULL] display.aspect=%u:%u: visibility side planes x%.4f\n",
-                o->aspect_w, o->aspect_h, 1.0 / s_cull_scale);
-    }
-    s_cull_init = 1;
-}
-
-#if XBR_HAVE(gfx_sphere_visible)
-#if XBR_HAVE(cam_proj_11)
-extern void XBR_GEN(gfx_sphere_visible)(void);
-
-void XBR_FN(gfx_sphere_visible)(void)
-{
-    float p11, scaled;
-
-    if (!s_cull_init)
-        cull_init();
-    if (!s_cull_scale) {
-        RECOMP_ABI_CALL(XBR_VA(gfx_sphere_visible), XBR_GEN(gfx_sphere_visible));
-        return;
-    }
-    p11 = MEMF(XBR_VA(cam_proj_11));
-    scaled = p11 * s_cull_scale;
-    MEMF(XBR_VA(cam_proj_11)) = scaled;
-    RECOMP_ABI_CALL(XBR_VA(gfx_sphere_visible), XBR_GEN(gfx_sphere_visible));
-    if (MEMF(XBR_VA(cam_proj_11)) == scaled)
-        MEMF(XBR_VA(cam_proj_11)) = p11;
-}
-#endif
-#endif
-
-/* ── Hor+: the lens flare off the 2D layer ───────────────────
- *
- * sub_00096BB0 draws a light's lens flare: quads along the line from the
- * light's screen position through the centre, in guest pixels, queued
- * through sub_00091D40 as 2D records (0x34 bytes at [0x8EC3E4]: type 1 a
- * header, 2 a vertex, 3 the end; the vertex's x, y, z at +0x10..+0x18).
- * Their program (103842EB) takes oPos.w from the vertex's z, which
- * sub_00091D40 sets to 1.0 here, so the batch lands on one whole w: the
- * toolkit's Hor+ takes it for the HUD layer (nv2a_aspect_layer_w), keeps it
- * in the 4:3 centre and clips it to the 4:3 columns. A flare running into
- * the side bands is cut at the old edge, and a quad that spans the width
- * is stretched as a fade.
- *
- * The flare is part of the scene, not the HUD: its positions are already
- * right relative to the centre, it only must not be clipped. Moving each of
- * its vertices' z one ulp up takes it off the whole-w layer, so the
- * toolkit draws it as 3D: still centred, but over the full padded width.
- * The divide by w moves x and y by under 1e-4 of a pixel; the flare draws
- * without depth, and the fog term moves as little.
- *
- * 4:3 and builds without the layer (s_cull_scale 0): the generated body
- * alone, stock. So is a release whose map lacks gfx_lens_flare or
- * hud_2d_queue_ptr: no wrapper. */
-#if XBR_HAVE(gfx_lens_flare)
-#if XBR_HAVE(hud_2d_queue_ptr)
-extern void XBR_GEN(gfx_lens_flare)(void);
-
-void XBR_FN(gfx_lens_flare)(void)
-{
-    uint32_t p, end;
-
-    if (!s_cull_init)
-        cull_init();
-    if (!s_cull_scale) {
-        RECOMP_ABI_CALL(XBR_VA(gfx_lens_flare), XBR_GEN(gfx_lens_flare));
-        return;
-    }
-    p = MEM32(XBR_VA(hud_2d_queue_ptr));
-    RECOMP_ABI_CALL(XBR_VA(gfx_lens_flare), XBR_GEN(gfx_lens_flare));
-    end = MEM32(XBR_VA(hud_2d_queue_ptr));
-    /* [p, end) is what this call queued: nothing drains or rewinds the
-     * 0x8EC3E4 queue during sub_00096BB0 (sub_00098D00 reads it after the
-     * scene is built). A pointer that went back or jumped means that no
-     * longer holds, and the records are left alone. */
-    if (end < p || end - p > 0x34u * 4096u)
-        return;
-    /* only a positive, finite, non-zero z: +0.0 gives w 0, never the 2D
-     * layer, and a negative or non-finite one is not the flare's */
-    for (; p < end; p += 0x34u)
-        if (MEM32(p) == 2u && MEM32(p + 0x18u) - 1u < 0x7F7FFFFFu)
-            MEM32(p + 0x18u) += 1u;
-}
-#endif
-#endif
+ * gfx_sphere_visible and gfx_lens_flare are not wrapped here: they are
+ * hook slots (game.toml [mods]), and the wide mod (src/wide_mod.c, openspec
+ * change wide-mod) widens the cull and takes the flare off the HUD layer
+ * at a wide display.aspect. A function has one
+ * owner, so neither may be wrapped here again. */
 
 /* ── fx.soften: the full-frame soften (openspec change soften-mod) ──────
  *

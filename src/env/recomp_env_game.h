@@ -10,8 +10,9 @@
 
 /* The pad layer (src/pad_input.c), the draw_distance mod
  * (src/draw_distance.c), the diag_clamp mod (src/diag_clamp.c), the
- * speed_readout mod (src/speed_readout.c) and the soften mod
- * (src/soften_mod.c). */
+ * speed_readout mod (src/speed_readout.c), the soften mod
+ * (src/soften_mod.c), the wide mod (src/wide_mod.c) and the stage_select
+ * mod (src/stage_select.c). */
 #define RECOMP_ENV_GAME_KEYS(X) \
     X(INPUT_SCRIPT,      CONFIG, "RECOMP_INPUT_SCRIPT",      NULL, "scripted pad: @preset, file or inline script") \
     X(INPUT_STRICT,      CONFIG, "RECOMP_INPUT_STRICT",      NULL, "1: a bad input script ends the run") \
@@ -22,6 +23,9 @@
     X(SPEED_READOUT,     CONFIG, "RECOMP_SPEED_READOUT",     NULL, "enhancements: mods.speed_readout.enable, off|on (debug: Blinx's run speed on the status card)") \
     X(SOFTEN,            CONFIG, "RECOMP_SOFTEN",            NULL, "enhancements: fx.soften, on|fine|off (the game's full-frame soften: each pixel blended with its left neighbour; fine is the default)") \
     X(SOFTEN_INTENSITY,  CONFIG, "RECOMP_SOFTEN_INTENSITY",  NULL, "enhancements: fx.soften_intensity, 0..1 step 0.05, the soften's strength (1 is the game's)") \
+    X(WIDE_FIX,          CONFIG, "RECOMP_WIDE_FIX",          NULL, "enhancements: mods.wide.enable, off|on (wide display.aspect: objects and lens flares past the 4:3 edges; on, nothing at 4:3)") \
+    X(STAGE_SELECT,      CONFIG, "RECOMP_STAGE_SELECT",      NULL, "enhancements: mods.stage_select.enable, off|on (the title's unused stage select, opened from the in-game menu at the main menu)") \
+    X(STAGE_SELECT_KEY,  CONFIG, "RECOMP_STAGE_SELECT_KEY",  NULL, "enhancements: [input.actions] stage_select.open, the bindings that open the stage select at the main menu (unbound)") \
     X(INPUT_TRACE,       TRACE, "input",           "RECOMP_INPUT_TRACE",       "pad states, slots, rumble and file opens") \
     X(PAD_PEEK,          DEBUG, "pad_peek",        NULL,                       "=va:n[:x],...: guest dwords on every scripted pad poll")
 

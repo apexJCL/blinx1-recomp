@@ -84,6 +84,10 @@ set(GAME_SOURCES
     src/speed_readout.c
     src/soften.c          # the soften mod: the tap maths, then the mod
     src/soften_mod.c
+    src/wide_fix.c        # the wide mod: the cull factor and flare nudge, then the mod
+    src/wide_mod.c
+    src/stage_select_logic.c   # the stage_select mod: its rules, then the mod
+    src/stage_select.c
 )
 
 # The recomp pipeline also generates a dispatch header and function declarations.

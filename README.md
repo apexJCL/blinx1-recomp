@@ -36,6 +36,12 @@ sweeper; everything the builder makes from it stays on your machines.
 > | Region | NTSC-U |
 > | Version | 6 |
 > | `default.xbe` sha256 | `771b8b6347d6f4348b79911210c1e17f7a1cd1fbfd3356d56bebee74f04bf745` |
+> | or, the retail disc as it comes | `6f7dcd702f1f72c608c6117c2cdea49457dfae25e6b5aa258bd24e7a38259ec7` |
+>
+> The second is the untouched XBE of the original and Platinum Hits discs.
+> The first is the same file with a one-byte disc-check patch that some
+> rips carry; the builder writes that byte into its own copy of a retail
+> XBE, so both build the same game.
 >
 > The wizard checks your copy on its Dump page before it builds; by hand,
 > `./blinx1 fingerprint /path/to/your/disc.iso` says the same. Another

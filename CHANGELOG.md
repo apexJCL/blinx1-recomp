@@ -12,6 +12,40 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.0] - 2026-12-01
+
+**BLiNX 1 builds from a clean retail disc too, and the developers' stage
+select comes back as a mod.**
+
+- **The retail disc is accepted as it comes.** The original and Platinum
+  Hits discs' untouched `default.xbe` (sha256 `6f7dcd70…`) no longer
+  warns "modded code": the builder writes the one byte that told it apart
+  from the supported rip into its own copy, so it builds exactly the same
+  game. Your disc or folder is never changed.
+- **The developers' stage select, as a mod (off by default).** The game
+  hides a stage select that no menu reaches. Turn on the Stage select mod
+  on the menu's Mods page, then pick "Open the stage select" at the
+  title's main menu: any of the 40 stages starts from there, and a card at
+  the top left names the one under the cursor. The cursor skips over the
+  four boss rushes, which hang on the loading screen, and the one empty
+  entry.
+- **Wide screen fixes on the Mods page.** The Hor+ fixes for objects
+  popping in at the old 4:3 edge and lens flares cut there are now the
+  "Wide screen fixes" mod, on by default, with a setting for each.
+
+### For developers
+
+- **Pins:** xboxrecomp-cli v0.24.0 and toolkit blinx2-v0.17.0, up from
+  v0.23.0 and blinx2-v0.16.0 (2026.11.3).
+- **The clean retail XBE needs CLI v0.24.0:** `[[xbe.variant]]` lists it,
+  one byte from the supported dump, and the Hor+ fixes' hook slots are
+  `name:` entries resolved per release.
+- **Toolkit blinx2-v0.17.0:** upstream xboxrecomp v0.18.0 merged (its
+  x86-64 MMIO forms, the `+inf` w rule, heap split and 64 KB VA
+  alignment by default); mod API v11 (`input_watch`, `placement_delta`,
+  `file_watch`); `RECOMP_NT_VA_ALIGN`; Hor+ post passes over the whole
+  wide frame; `RECOMP_TRACE=skip`; `prof_buckets.py --top`.
+
 ## [2026.11.3] - 2026-11-27
 
 **Native Linux and the Steam Deck without Proton, a vsync switch and a
@@ -301,7 +335,8 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.3...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.0...HEAD
+[2026.12.0]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.3...v2026.12.0
 [2026.11.3]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.2...v2026.11.3
 [2026.11.2]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.1...v2026.11.2
 [2026.11.1]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.0...v2026.11.1

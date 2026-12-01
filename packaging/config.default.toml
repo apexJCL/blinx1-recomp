@@ -154,3 +154,11 @@ padrec.stop = "F5"        # stop a recording or its playback
 #                                 # on the Mods page
 # "soften.enable" = "on"          # "off": the game's soften, whatever [fx]
 #                                 # says
+# "wide.enable" = "on"            # "off": on a wide display.aspect the game
+#                                 # culls objects and clips lens flares at the
+#                                 # 4:3 edges; nothing changes at 4:3
+# "wide.cull" = "on"              # "off": objects past the 4:3 edge pop in
+# "wide.flare" = "on"             # "off": lens flares cut at the 4:3 edge
+# "stage_select.enable" = "off"   # "on": the developers' stage select, opened
+#                                 # from the Mods page at the title's main
+#                                 # menu (the boss rushes are blocked)

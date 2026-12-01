@@ -118,6 +118,56 @@ kind = "value"
 value = 0x1C
 note = "offset of t1.u in a vertex"
 
+# ── The stage_select mod ────────────────────────────────────────────────
+
+[[name]]
+name = "game_mode"
+kind = "global"
+addr = 0x0051A0FC
+note = "u32: the game's mode, low 7 bits (1 the title), 0x80 once its init ran (the switch at 0x000AF246)"
+
+[[name]]
+name = "title_substate"
+kind = "global"
+addr = 0x009F6770
+note = "u32: the title's screen (sub_00078A90): 0 PRESS START, 1 the main menu, 2 the unused stage select"
+
+[[name]]
+name = "pad_index"
+kind = "global"
+addr = 0x003FACAC
+note = "u32: the pad the title reads, 0..3, 4 before PRESS START (sub_000A35E0)"
+
+[[name]]
+name = "stage_cursor"
+kind = "global"
+addr = 0x0051A568
+note = "u32: the stage select's cursor, 0..39 (wraps mod 40)"
+
+[[name]]
+name = "stage_enable"
+kind = "global"
+addr = 0x001E8308
+note = "u32[40]: 1 a stage the select starts, 0 a beep (38 only); also the round select's and the unlocks'"
+
+[[name]]
+name = "stage_labels"
+kind = "global"
+addr = 0x001E78F8
+note = "40 UTF-16 names, 0x40 bytes each: the stage select's labels"
+
+[[name]]
+name = "pad_dpad_edge"
+kind = "value"
+value = 0x9A
+note = "offset of a pad state's d-pad edge byte (1 up, 2 down, 4 left, 8 right): the stage select steps -4, +4, -1, +1 on them (0x794E4)"
+
+[[name]]
+name = "pad_dpad_repeat"
+kind = "value"
+value = 0xCE
+note = "offset of a pad state's d-pad repeat byte: the stage select steps -4 on 4, +4 on 8, -1 on 2, +1 on 1 (0x794E4)"
+
 # ── Seeds (config/seed_functions.json) ──────────────────────────────────
 
 [[name]]

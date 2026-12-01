@@ -130,3 +130,59 @@ ref = 0x30
 value = 0x34
 verdict = "reviewed"
 how = "by hand: D3D fence wait sub_00138B30 reads [0x142058] +0x34 (GET) and +0x30 (PUT)"
+
+[[name]]
+name = "game_mode"
+ref = 0x0051A0FC
+addr = 0x0050AADC
+verdict = "reviewed"
+how = "by hand: the mode switch 0x1E390 (NTSC sub_000839E0) opens with mov ecx, [0x50AADC]; the mode table and the title's case match NTSC's"
+
+[[name]]
+name = "title_substate"
+ref = 0x009F6770
+addr = 0x009E82B0
+verdict = "reviewed"
+how = "by hand: the stage select's confirm at 0x14263 (NTSC 0x79667) stores 0xA to [0x9E82B0]; the title's jump table 0x14EC8 has NTSC's 14 cases"
+
+[[name]]
+name = "pad_index"
+ref = 0x003FACAC
+addr = 0x003EAB90
+verdict = "reviewed"
+how = "by hand: the pad bind 0x9F3C0 (NTSC sub_000A35E0) stores its argument to [0x3EAB90]"
+
+[[name]]
+name = "stage_cursor"
+ref = 0x0051A568
+addr = 0x0050AF48
+verdict = "reviewed"
+how = "by hand: the cursor wrap at 0x14204 (NTSC 0x79608), cmp ecx, 0x28 then mov [0x50AF48], ecx"
+
+[[name]]
+name = "stage_enable"
+ref = 0x001E8308
+addr = 0x001D2338
+verdict = "reviewed"
+how = "by hand: the confirm's mov eax, [ecx*4 + 0x1D2338] at 0x14241 (NTSC 0x79645); 39 ones and a 0 at 38, as in NTSC"
+
+[[name]]
+name = "stage_labels"
+ref = 0x001E78F8
+addr = 0x001D1928
+verdict = "reviewed"
+how = "by hand: the label at 0x14080 (NTSC 0x7947B), cursor shl 6 plus 0x1D1928; the same 40 names"
+
+[[name]]
+name = "pad_dpad_edge"
+ref = 0x9A
+value = 0x9A
+verdict = "reviewed"
+how = "by hand: the select's cursor steps at 0x140DE (NTSC 0x794E4) test [pad + 0x9A] for 1, 2, 4, 8 with the same steps"
+
+[[name]]
+name = "pad_dpad_repeat"
+ref = 0xCE
+value = 0xCE
+verdict = "reviewed"
+how = "by hand: the select's cursor steps at 0x140DE (NTSC 0x794E4) test [pad + 0xCE] for 4, 8, 2, 1 with the same steps"
