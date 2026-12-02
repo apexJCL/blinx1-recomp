@@ -34,10 +34,39 @@ scale = 1                 # internal resolution factor: 1 (stock 640x480) to 4
 aniso = 0                 # anisotropic filtering on mipmapped textures: 0 (stock,
                           # off) or 2..16; sharper ground and walls at a distance
                           # (Metal and Direct3D 11)
+snap_2d = false           # true: above scale 1, 2D batches sample their textures
+                          # on the guest grid, as at 1x (no seams between
+                          # tiles, blockier 2D art)
+ao = false                # true: ambient occlusion on the 3D scene before the
+                          # HUD, from the depth buffer (Metal and Direct3D 11;
+                          # the software renderer ignores it). Also on the
+                          # menu's Render page
+ao_strength = 1.5         # with ao: how dark full occlusion gets, 0.0 to 2.0;
+                          # out of range is clamped with a line
+ao_radius = 20.0          # with ao: the occlusion's reach in 480-line guest
+                          # pixels, 2 to 32; out of range is clamped with a line
+ao_suited = true          # false where AO does not suit the game's art
+                          # (cel-shaded): the menu says so and recommends off;
+                          # the option still works
 
 [display]
-aspect = "4:3"            # only 4:3 so far: wider ratios (Hor+) are untested on
-                          # BLiNX
+aspect = "4:3"            # "4:3" (stock) or wider, "16:9", "16:10", "21:9": Hor+
+                          # (Metal and Direct3D 11; the software renderer
+                          # draws 4:3), with the wide mod's cull and flare
+                          # fixes ([mods] below). Not yet checked through the
+                          # whole game, so the default stays 4:3
+movie = "black"           # with a wide aspect, a full-screen movie or still:
+                          # "black" (pillarbox), "fit" (stretch), "fill" (crop).
+                          # Nothing at 4:3
+overscan = 0              # guest px cut from each side edge at present, the top
+                          # and bottom in proportion: 0 (stock) to 64, for a
+                          # border a CRT hid; ignored with a wide aspect, a
+                          # shader or the software renderer
+hud_aspect = "display"    # with a HUD mod and a wide aspect, how far the HUD
+                          # moves: "display" (the frame's edges) or a "W:H"
+                          # from 4:3 up to display.aspect
+hud_margin = 0            # with a HUD mod: guest px the edge elements move in,
+                          # 0..64
 
 [present]
 filter = "nearest"        # "nearest" (stock), "linear", "integer"
@@ -60,6 +89,20 @@ vsync = "stock"           # "on": each frame waits for the display (no tearing,
                           # "crt-lottes-fast", "crt-hyllian", "fsr" (an
                           # upscaler), or a .slangp path; "none" is stock.
                           # Also on the menu's Shaders page
+# profile = "none"        # a shader profile, config/shader-profiles/<name>.toml,
+                          # saved from the menu's Shaders page; "none" is stock.
+                          # When set in the same file it wins over shader
+# shader_lib = ""         # the librashader library, relative to the executable;
+                          # unset: the build's own copy beside it
+shader_lines = "auto"     # what a shader gets: "guest" (the guest's line count),
+                          # "host" (the frame at render.scale) or "auto" (by the
+                          # preset's name, or a profile's own lines)
+
+[audio]
+volume = 100              # the master volume over everything the game mixes,
+                          # 0 to 100 (the square of it as a gain, so the
+                          # steps sound even); 100 is stock and touches no
+                          # sample. Also on the menu's Audio page
 
 [fx]
 soften = "fine"           # "on" (stock), "fine" or "off": the game blends each
@@ -93,6 +136,9 @@ enabled = true            # the in-game menu over the game: F10, Guide+A or
 stats = false             # the stats strip in the window's top right corner (fps,
                           # frame ms, pacing, scale, backend); F3 or the
                           # menu's Stats page toggles it while you play
+ui_scale = 1.0            # the menu's and the overlays' size over the automatic
+                          # scale, 0.75 to 2 in quarter steps: larger for a TV
+                          # across the room. Also on the menu
 
 [storage]
 ram_cache = true          # the cache partition (Z:) in memory, capped at the
@@ -102,6 +148,13 @@ ram_cache = true          # the cache partition (Z:) in memory, capped at the
                           # hdd/Cache and writes nothing back; the game
                           # rebuilds the ring as it plays. Costs up to 750 MB
                           # of RAM. false: the files go to hdd/Cache as stock
+
+[system]
+language = "en"           # the language the game is told the console is set
+                          # to, read at boot: en ja de fr es it ko zh pt. A
+                          # code the game does not ship (game.toml [system]
+                          # languages) gives English. Also on the menu's Game
+                          # page when the game names its languages
 
 [input]
 pad_square_left = true    # Square left stick: on a round pad a full diagonal
@@ -162,3 +215,7 @@ padrec.stop = "F5"        # stop a recording or its playback
 # "stage_select.enable" = "off"   # "on": the developers' stage select, opened
 #                                 # from the Mods page at the title's main
 #                                 # menu (the boss rushes are blocked)
+# "model_colors.enable" = true    # false: models whose data sets no shine
+#                                 # colour light with a stray stack word (the
+#                                 # 2-2 floater turns cyan); was
+#                                 # fix.model_vertex_colors

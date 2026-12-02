@@ -11,8 +11,8 @@
 /* The pad layer (src/pad_input.c), the draw_distance mod
  * (src/draw_distance.c), the diag_clamp mod (src/diag_clamp.c), the
  * speed_readout mod (src/speed_readout.c), the soften mod
- * (src/soften_mod.c), the wide mod (src/wide_mod.c) and the stage_select
- * mod (src/stage_select.c). */
+ * (src/soften_mod.c), the wide mod (src/wide_mod.c), the stage_select mod
+ * (src/stage_select.c) and the model_colors mod (src/model_colors_mod.c). */
 #define RECOMP_ENV_GAME_KEYS(X) \
     X(INPUT_SCRIPT,      CONFIG, "RECOMP_INPUT_SCRIPT",      NULL, "scripted pad: @preset, file or inline script") \
     X(INPUT_STRICT,      CONFIG, "RECOMP_INPUT_STRICT",      NULL, "1: a bad input script ends the run") \
@@ -26,7 +26,10 @@
     X(WIDE_FIX,          CONFIG, "RECOMP_WIDE_FIX",          NULL, "enhancements: mods.wide.enable, off|on (wide display.aspect: objects and lens flares past the 4:3 edges; on, nothing at 4:3)") \
     X(STAGE_SELECT,      CONFIG, "RECOMP_STAGE_SELECT",      NULL, "enhancements: mods.stage_select.enable, off|on (the title's unused stage select, opened from the in-game menu at the main menu)") \
     X(STAGE_SELECT_KEY,  CONFIG, "RECOMP_STAGE_SELECT_KEY",  NULL, "enhancements: [input.actions] stage_select.open, the bindings that open the stage select at the main menu (unbound)") \
+    X(FIX_MODEL_VERTEX_COLORS, CONFIG, "RECOMP_FIX_MODEL_VERTEX_COLORS", NULL, "enhancements: mods.model_colors.enable (was fix.model_vertex_colors), on|off (a model whose command stream sets no specular colour gets 0, not a stale stack word; on is the default)") \
     X(INPUT_TRACE,       TRACE, "input",           "RECOMP_INPUT_TRACE",       "pad states, slots, rumble and file opens") \
+    X(MODEL_COLORS_TRACE, TRACE, "model_colors",   NULL,                       "one [MODELCOL] line per gfx_model_build call: stale colour words, whether the stream set them, batches hit") \
+    X(MODEL_COLORS_OBSERVE, DEBUG, "model_colors_observe", NULL,               "=1: the model_colors mod keeps the stale specular (census of the original)") \
     X(PAD_PEEK,          DEBUG, "pad_peek",        NULL,                       "=va:n[:x],...: guest dwords on every scripted pad poll")
 
 /* RECOMP_DEBUG keys whose values hold commas. */

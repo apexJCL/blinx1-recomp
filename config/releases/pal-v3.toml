@@ -186,3 +186,17 @@ ref = 0xCE
 value = 0xCE
 verdict = "reviewed"
 how = "by hand: the select's cursor steps at 0x140DE (NTSC 0x794E4) test [pad + 0xCE] for 4, 8, 2, 1 with the same steps"
+
+[[name]]
+name = "gfx_model_build"
+ref = 0x000971F0
+addr = 0x00031230
+verdict = "reviewed"
+how = "by hand: sub esp,0x7C, the same command decoder (0x10-0x1F: bit 0 diffuse, bit 2 specular) as NTSC 0x971F0; match placed it unsure (function, calls)"
+
+[[name]]
+name = "gfx_model_build_spec_slot"
+ref = 0x64
+value = 0x20
+verdict = "reviewed"
+how = "by hand: the bit-2 handler at 0x31370 stores specular to [esp+0x6C] after 0x7C and 4 pushes (ebp is pushed at 0x312D5, before the loop): 0x8C - 0x6C; the prologue never writes it"

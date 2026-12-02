@@ -88,6 +88,7 @@ set(GAME_SOURCES
     src/wide_mod.c
     src/stage_select_logic.c   # the stage_select mod: its rules, then the mod
     src/stage_select.c
+    src/model_colors_mod.c     # the model_colors mod: a model's unset specular
 )
 
 # The recomp pipeline also generates a dispatch header and function declarations.

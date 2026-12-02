@@ -12,6 +12,33 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-02
+
+**The 2-2 floater keeps its colours, and the Round 4 (Forgotten City)
+shadows stay whole on wide screens.**
+
+- **The 2-2 floater keeps its colours.** The floater on stage 2-2 and the
+  spiker it turns into came out washed cyan, from a colour the original
+  code never sets (the Xbox happened to leave it near black). It is now
+  the "Model colour fix" mod, on by default; no other model was affected.
+  The [wiki](https://github.com/apexJCL/blinx1-recomp/wiki/Original-bugs-the-Xbox-hid)
+  explains it.
+- **Round 4 (Forgotten City) shadows stay whole on wide screens.** At 16:9
+  and 16:10 the stage shadows in Round 4 broke into panes that flickered
+  as the camera turned. The widescreen view placed parts of each shadow as
+  if they were flat screen overlays; they now draw with the rest of the
+  scene, as at 4:3 ([#5](https://github.com/apexJCL/blinx1-recomp/issues/5)).
+
+### For developers
+
+- **Pins:** toolkit blinx2-v0.17.1, up from blinx2-v0.17.0; the CLI stays
+  at v0.24.0.
+- **Toolkit blinx2-v0.17.1:** shadow volumes that count into destination
+  alpha skip the Hor+ 2D layer test on both backends, and function
+  discovery finds the starts the seed lists carried (22 more functions
+  on BLiNX 1's seeded run, none lost); the recompiler removes a stale
+  `recomp_stubs_unresolved.c` once nothing is left unresolved.
+
 ## [2026.12.1] - 2026-12-02
 
 **Two missed pieces of game code are back: the 2-2 waterfall and the
@@ -347,7 +374,9 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.0...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.2...HEAD
+[2026.12.2]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.1...v2026.12.2
+[2026.12.1]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.0...v2026.12.1
 [2026.12.0]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.3...v2026.12.0
 [2026.11.3]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.2...v2026.11.3
 [2026.11.2]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.1...v2026.11.2

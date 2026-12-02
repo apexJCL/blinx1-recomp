@@ -71,22 +71,22 @@ route: [docs/playing.md](docs/playing.md#build-the-game).
 
 ## Status
 
-**Early days.** The boot logos, the title screen and the attract demo run,
-with sound, at 4:3 as on the Xbox. You can start
-a game, but play past the title is not checked through the game yet:
-expect crashes, and report them.
+**Fully playable.** Several players have played BLiNX 1 through on this
+port, with sound, at 4:3 as on the Xbox. Release 2026.12.1 fixed the last
+two bugs that held the game back: the falling logs on the 2-2 waterfall,
+and the world 8 boss, which now gets back up after a takedown and can be
+beaten. Hit something wrong? [Report it](#report-a-bug).
 
 | You play on | Graphics | State |
 |---|---|---|
-| Windows 10 or 11 | Direct3D 11 | Boots to the title and the attract demo. |
-| Steam Deck, Linux (Proton) | Direct3D 11 (DXVK) | Boots to the title and the attract demo. |
-| Mac (Apple silicon) | Metal | Boots to the title and the attract demo; the screenshots here were taken on it. |
-| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Builds with `blinx1 package linux`; boots to the title and the attract demo. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. `./install.sh --steam` in the unpacked bundle installs it to `~/Games/BLiNX1-linux` with versions, patches and rollback, as the Proton bundle does; `--migrate` first copies the saves, settings, texture packs and launch settings of the Proton install in `~/Games/BLiNX1`, which keeps working (the bundle's README.txt has the details, and the shortcut take-over). Start it from its Steam shortcut: started outside Steam, Steam's desktop controller layout turns the Deck's controls into keys, and the game shows a notice saying so. Not in the wizard yet. |
+| Windows 10 or 11 | Direct3D 11 | Fully playable. |
+| Steam Deck, Linux (Proton) | Direct3D 11 (DXVK) | Fully playable. |
+| Mac (Apple silicon) | Metal | Fully playable; the screenshots here were taken on it. |
+| Steam Deck, Linux (native, testing) | Direct3D 11 (DXVK-native, Vulkan) | Testing: built with `blinx1 package linux`, not in the wizard yet; details in [docs/playing.md](docs/playing.md#platforms). |
 
-Top known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
+Known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 
-- Play past the title is not checked through the game yet.
-- Widescreen is in, but not checked through the game either, so the
+- Widescreen is in, but not checked through the whole game, so the
   default stays 4:3.
 
 ## Saves
@@ -111,8 +111,9 @@ hidden unless both games get the same `RECOMP_HDD_DIR` (`docs/env.md`).
 
 F10 on the keyboard (Guide+A, or Back+L3 held on a pad) opens a menu over
 the game while it keeps running. Its pages: Render (scale, aspect,
-filtering), Shaders, Mods, Stats, Controls, Saves and Files. Most settings
-apply at once; Save keeps what you changed.
+filtering), Shaders, Pack (texture packs), Audio (the master volume), Mods,
+Stats, Controls, Saves and Files. Most settings apply at once; Save keeps
+what you changed.
 
 ![The in-game menu's Render page over the intro movie](docs/images/menu.png)
 
@@ -132,6 +133,7 @@ The wizard also asks for the render scale before it builds.
 | **2D on guest grid** | Render | Keeps 2D art on the Xbox's pixel grid at render scale 2 and up, so tiled menus and HUD show no seams. | off |
 | **Scaling filter** | Render | How the picture is stretched to the window: nearest is crisp, linear smooth, integer whole multiples only. | nearest |
 | **Profile** | Shaders | A shader over the picture: crt-lottes, crt-lottes-fast or crt-hyllian for an old TV's look, fsr to upscale. | Off |
+| **Master volume** | Audio | The whole game's sound, 0 to 100; 100 is as the game mixes it. | 100 |
 | **Draw distance** | Mods | Objects stay on screen further away instead of popping in at the game's cutoff: 1 to 4 times as far. | off (2x once on) |
 | **Clamp diagonal speed** | Mods | Caps full diagonals (keyboard, or a pad with Square left stick) at straight speed, as in BLiNX 2. | off |
 | **Speed readout** | Mods | Shows Blinx's run speed on screen: 1.00 straight, up to 1.69 on a full diagonal. | off |
@@ -263,7 +265,7 @@ The rest: [docs/playing.md](docs/playing.md#troubleshooting).
 ## Report a bug
 
 [Open a bug report](https://github.com/apexJCL/blinx1-recomp/issues/new?template=bug_report.yml):
-the form asks for what we need (your game version, the build version, where
+the form asks for what I need (your game version, the build version, where
 you play, your settings and the logs). Never attach game files, a disc
 image, a save or a built bundle. Problems with the wizard or the `./blinx1`
 commands themselves go to
@@ -275,10 +277,10 @@ commands themselves go to
 |---|---|
 | [docs/playing.md](docs/playing.md) | building by hand, installing, the options, the in-game menu, known issues, troubleshooting |
 | [docs/developers.md](docs/developers.md) | how the port works, building from source, the toolchain and its pins, contributing |
+| [Wiki](https://github.com/apexJCL/blinx1-recomp/wiki) | guides: [custom textures](https://github.com/apexJCL/blinx1-recomp/wiki/Custom-textures), [original bugs the Xbox hid](https://github.com/apexJCL/blinx1-recomp/wiki/Original-bugs-the-Xbox-hid) |
 
 **Sister project.** [BLiNX 2: Masters of Time & Space](https://github.com/apexJCL/blinx2-recomp)
-is recompiled with the same toolkit and build wizard, and is much further
-along.
+is recompiled with the same toolkit and build wizard.
 
 ## Legal
 

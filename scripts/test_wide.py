@@ -147,7 +147,7 @@ def _read(*parts):
 def test_hook_slots_by_name_and_no_wrapper():
     with open(os.path.join(ROOT, "game.toml"), "rb") as f:
         mods = tomllib.load(f)["mods"]
-    assert mods["hook_functions"] == ["name:gfx_sphere_visible", "name:gfx_lens_flare"]
+    assert mods["hook_functions"][:2] == ["name:gfx_sphere_visible", "name:gfx_lens_flare"]
     manual = _read("src", "recomp_manual.c")
     for n in ("gfx_sphere_visible", "gfx_lens_flare"):
         # a function has one owner: a wrap here would be a second sub_X

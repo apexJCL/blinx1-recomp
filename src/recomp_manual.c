@@ -112,6 +112,14 @@ recomp_func_t recomp_lookup_manual(uint32_t xbox_va)
  * at a wide display.aspect. A function has one
  * owner, so neither may be wrapped here again. */
 
+/* ── The model builder's unset specular colour ───────────────────────
+ *
+ * gfx_model_build is not wrapped here: it is a hook slot (game.toml
+ * [mods]), and the model_colors mod (src/model_colors_mod.c, openspec
+ * change model-colors-mod) zeroes its unset specular local (
+ * The tracker item). A function has one owner, so it may not be wrapped here
+ * again. */
+
 /* ── fx.soften: the full-frame soften (openspec change soften-mod) ──────
  *
  * gfx_focus_composite (sub_000A1B70, called once a frame) copies the

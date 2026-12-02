@@ -168,6 +168,66 @@ kind = "value"
 value = 0xCE
 note = "offset of a pad state's d-pad repeat byte: the stage select steps -4 on 4, +4 on 8, -1 on 2, +1 on 1 (0x794E4)"
 
+# ── The model_colors mod (src/model_colors_mod.c) ──────────────────────
+
+[[name]]
+name = "gfx_model_build"
+kind = "function"
+addr = 0x000971F0
+note = "writes a model's 108-byte vertices from its command stream; the specular local [esp+0x28] starts unset"
+
+[[name]]
+name = "gfx_model_build_spec_slot"
+kind = "value"
+value = 0x64
+note = "the specular local below the caller's esp at gfx_model_build's entry: 0x7C + 4 pushes = 0x8C, less [esp+0x28]"
+
+# The census (RECOMP_TRACE=model_colors) only; NTSC alone places
+# them, so another release logs the specular words without them.
+
+[[name]]
+name = "gfx_model_build_diff_slot"
+kind = "value"
+value = 0x60
+note = "the diffuse local below the caller's esp at gfx_model_build's entry: 0x8C less [esp+0x2C]"
+
+[[name]]
+name = "gfx_model_index"
+kind = "global"
+addr = 0x008E4300
+note = "u32: the model slot gfx_model_build fills; its record is 0x897260 + 0x94 * slot (0x97201)"
+
+[[name]]
+name = "gfx_model_batch_count"
+kind = "global"
+addr = 0x009EC490
+note = "u32: the batches built so far; gfx_model_build adds its own after them (0x9722A, 0x97837)"
+
+[[name]]
+name = "gfx_model_batches"
+kind = "global"
+addr = 0x008EC460
+note = "the batch table, 0x20 bytes each: +4 flags (0x100: its vertices got a nonzero specular; 0x200: its primitive takes none)"
+
+[[name]]
+name = "gfx_model_vtx_count"
+kind = "global"
+addr = 0x008EC430
+note = "u32: the vertices used in the current buffer; gfx_model_build writes from here and adds its own (0x9783F)"
+
+[[name]]
+name = "gfx_model_vtx_buf"
+kind = "global"
+addr = 0x0077C5E4
+note = "u32: the current vertex buffer, 0 or 1 (0x97854); its base is gfx_model_vtx_bases[16 * it]"
+
+[[name]]
+name = "gfx_model_vtx_bases"
+kind = "global"
+addr = 0x008E436C
+note = "the vertex buffers' bases, 16 bytes apart (0x97220): 108-byte vertices, +0x14 diffuse, +0x18 specular"
+
+
 # ── Seeds (config/seed_functions.json) ──────────────────────────────────
 
 [[name]]

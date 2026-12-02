@@ -18,10 +18,10 @@ wizard); the developers' side is in [developers.md](developers.md).
 
 | You play on | Bundle | Graphics | Audio | Status |
 |---|---|---|---|---|
-| Steam Deck (stock SteamOS), or a Linux PC with Proton | `steamos` (the Windows build, run under Proton through `umu-run`) | Direct3D 11 (DXVK) | XAudio2 (FAudio) | Boots to the title and the attract demo. |
-| macOS (Apple silicon) | `macos` (`.dmg`) | Metal | SDL3 (CoreAudio) | Boots to the title and the attract demo. |
-| Windows x86-64 | `windows` (a setup program) | Direct3D 11 | XAudio2 | Builds, but **untested on native Windows**. |
-| Steam Deck, or an x86-64 Linux with glibc 2.31+ and Vulkan (testing) | `linux` (the native build, no Proton) | Direct3D 11 over Vulkan (DXVK-native) | SDL3 | Testing; not in the wizard yet. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. |
+| Steam Deck (stock SteamOS), or a Linux PC with Proton | `steamos` (the Windows build, run under Proton through `umu-run`) | Direct3D 11 (DXVK) | XAudio2 (FAudio) | Fully playable. |
+| macOS (Apple silicon) | `macos` (`.dmg`) | Metal | SDL3 (CoreAudio) | Fully playable. |
+| Windows x86-64 | `windows` (a setup program) | Direct3D 11 | XAudio2 | Fully playable. |
+| Steam Deck, or an x86-64 Linux with glibc 2.31+ and Vulkan (testing) | `linux` (the native build, no Proton) | Direct3D 11 over Vulkan (DXVK-native) | SDL3 | Testing; not in the wizard yet. Shader presets work as on Windows, except that in Steam's Game Mode they draw at the game's 640x480 and gamescope scales the result, so CRT presets show moiré there; `RECOMP_PRESENT_SURFACE=window` in `config/launch.env` draws them at the window's size instead. The keyboard is off by default, as on Windows; `RECOMP_KEYBOARD=1` in `config/launch.env` turns it on. `./install.sh --steam` in the unpacked bundle installs it to `~/Games/BLiNX1-linux` with versions, patches and rollback, as the Proton bundle does; `--migrate` first copies the saves, settings, texture packs and launch settings of the Proton install in `~/Games/BLiNX1`, which keeps working (the bundle's README.txt has the details, and the shortcut take-over). Start it from its Steam shortcut: started outside Steam, Steam's desktop controller layout turns the Deck's controls into keys, and the game shows a notice saying so. |
 
 The game draws at 640x480 and 4:3, as on the Xbox; a wide window or screen
 is pillarboxed, never stretched. The render scale draws it sharper (see [Options](#options)).
@@ -95,6 +95,14 @@ there. Defaults that differ from the Xbox:
 - `menu.enabled = true`: the in-game menu below.
 - `present.surface = "auto"`: in SteamOS Game Mode the game hands gamescope
   the frame to scale instead of a window (`"window"` restores that).
+- The "Model colour fix" mod (`mods."model_colors.enable" = true`) is on:
+  the game leaves a model's shine colour unset when its data sets none,
+  and the Xbox happens to hold 0 there where the port held a stray value,
+  so some lit models came out the wrong colour (the floater in stage 2-2
+  turned cyan, with a black patch on its side). Turn it off on the menu's
+  Mods page, or with `"model_colors.enable" = false` under `[mods]`, to run
+  the game's code unchanged. Models are built when a stage loads, so a
+  change applies from the next stage load.
 
 ### The in-game menu
 
@@ -157,10 +165,8 @@ textures, as on the Xbox.
 
 ## Known issues
 
-- Play past the title and the attract demo is not checked through the
-  game yet: expect crashes, and report them.
 - Widescreen (a wide aspect ratio) is in, but not yet checked through the
-  game, so the default stays 4:3.
+  whole game, so the default stays 4:3.
 
 ## Troubleshooting
 
