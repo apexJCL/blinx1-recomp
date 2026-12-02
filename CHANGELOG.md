@@ -12,6 +12,18 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-02
+
+**Two missed pieces of game code are back: the 2-2 waterfall and the
+world 8 boss play as on the console.**
+
+- **The logs on the 2-2 waterfall are back.** Two of the stage's three log
+  spawners never ran, so logs only fell at the far end of the stage; now
+  they also drop past Blinx by the clock.
+- **The level 8 boss gets back up after a takedown and can be beaten.**
+  Knocked down with trash, the boss stayed on its back with stars
+  forever; now it recovers once the stun ends and the fight goes on.
+
 ## [2026.12.0] - 2026-12-01
 
 **BLiNX 1 builds from a clean retail disc too, and the developers' stage

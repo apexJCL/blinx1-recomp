@@ -182,6 +182,24 @@ kind = "function"
 addr = 0x000F98D0
 note = "a thread start routine (PsCreateSystemThreadEx ctx1)"
 
+[[name]]
+name = "stage_emitter_c8_tick"
+kind = "function"
+addr = 0x000B1400
+note = "class-8 stage object tick (+0x6C, set by 0xB3140), a 16-byte-aligned jump stub into 0x1ED294[+0x60]: the 2-2 waterfall log emitters by the clock"
+
+[[name]]
+name = "boss_hit_state2"
+kind = "function"
+addr = 0x0005E540
+note = "stage 35 (rd8 boss) hit logic for state 0x80000002: 0x1E1D38[2], called by 0x61380; tail-jumps to 0x5AB30 (flags & 0x40) or 0x5AAA0"
+
+[[name]]
+name = "stage_obj_c60_tick"
+kind = "function"
+addr = 0x000B8740
+note = "class-60 stage object tick (+0x6C, set by 0xBA860, constructor table 0x1E5210[60]), a jump stub into 0x1EDEDC[+0x60]: the world 8 stage props (stage records in stages 32-34); found statically, it follows a jmp at 0xB873B with no int3 padding"
+
 # ── The D3D fence (main.c) ──────────────────────────────────────────────
 
 [[name]]
