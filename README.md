@@ -264,6 +264,9 @@ The rest: [docs/playing.md](docs/playing.md#troubleshooting).
 
 ## Report a bug
 
+If the Windows linker reports an undefined symbol such as `sub_0009AD80_gen`, use the
+[Windows build diagnostics](docs/windows-build-diagnostics.md) to identify the disc and the missing function.
+
 [Open a bug report](https://github.com/apexJCL/blinx1-recomp/issues/new?template=bug_report.yml):
 the form asks for what I need (your game version, the build version, where
 you play, your settings and the logs). Never attach game files, a disc
