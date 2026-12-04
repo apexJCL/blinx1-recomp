@@ -1,0 +1,14 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "BLiNX: the time sweeper",
+  "system": "Xbox",
+  "type": "recomp",
+  "project": "blinx1-recomp",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "toolchain": "xboxrecomp"
+}

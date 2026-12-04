@@ -37,8 +37,27 @@ set(XBOXRECOMP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../xboxrecomp" CACHE PATH
 # own subdirectory, where the imported target stays invisible to this
 # executable ("target not found" for OpenSSL::Crypto). Finding it here first
 # puts it in scope for both.
-if(NOT WIN32)
+if(NOT WIN32 AND NOT IOS)
     find_package(OpenSSL REQUIRED)
+endif()
+
+# iPadOS (the ipados-port change): `blinx1 setup --ios` builds the pinned
+# SDL3 static into external/sdl3-ios/<sdk>, one per SDK, so the SDK is
+# chosen when configuring (-DCMAKE_OSX_SYSROOT=iphoneos or
+# iphonesimulator), and the toolkit's find_package(SDL3) finds that build.
+if(IOS)
+    if(CMAKE_OSX_SYSROOT MATCHES "simulator")
+        set(_ios_sdk iphonesimulator)
+    else()
+        set(_ios_sdk iphoneos)
+    endif()
+    set(_sdl3_ios ${CMAKE_CURRENT_SOURCE_DIR}/external/sdl3-ios/${_ios_sdk})
+    if(NOT EXISTS ${_sdl3_ios}/lib/cmake/SDL3/SDL3Config.cmake)
+        message(FATAL_ERROR "no SDL3 for ${_ios_sdk} in ${_sdl3_ios}: run './blinx1 setup --ios'")
+    endif()
+    list(PREPEND CMAKE_PREFIX_PATH ${_sdl3_ios})
+    # The SDK's root is searched first otherwise, and holds no SDL3.
+    set(SDL3_DIR ${_sdl3_ios}/lib/cmake/SDL3 CACHE PATH "SDL3 for ${_ios_sdk}" FORCE)
 endif()
 
 # The toolkit's enhancements layer (render scale, present filter,
@@ -106,6 +125,26 @@ add_executable(${PROJECT_NAME} WIN32
 
 # Link against the xboxrecomp umbrella target (all 6 runtime libraries)
 target_link_libraries(${PROJECT_NAME} PRIVATE xboxrecomp)
+
+# iPadOS: the app bundle and the toolkit's entry (cmake/ios_app.cmake), which
+# calls main.c's recomp_title_main. Self-built only: the bundle id is a
+# placeholder to override with your own, and the signing team is given on
+# the configure line (-DCMAKE_XCODE_ATTRIBUTE_DEVELOPMENT_TEAM=...).
+# IOS_EVA signs with Extended Virtual Addressing (paid teams only).
+if(IOS)
+    set(IOS_BUNDLE_ID "com.example.blinx1" CACHE STRING "the iPadOS app's bundle id")
+    option(IOS_EVA "sign with the Extended Virtual Addressing entitlement (paid team)" OFF)
+    set(_ios_eva)
+    if(IOS_EVA)
+        set(_ios_eva EVA)
+    endif()
+    xboxrecomp_ios_app(${PROJECT_NAME}
+        NAME "BLiNX1"
+        BUNDLE_ID ${IOS_BUNDLE_ID}
+        LAUNCH_ENV ${CMAKE_CURRENT_SOURCE_DIR}/packaging/ios/launch.env.default.ios
+        CONFIG_DEFAULT ${CMAKE_CURRENT_SOURCE_DIR}/packaging/config.default.toml
+        ${_ios_eva})
+endif()
 
 # The toolkit's opt-in enhancements layer (render scale, present filter,
 # fullscreen; config/config.toml over config.default.toml beside the

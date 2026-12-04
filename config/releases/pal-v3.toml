@@ -27,6 +27,13 @@ verdict = "reviewed"
 how = "function (order)"
 
 [[name]]
+name = "gfx_shutter"
+ref = 0x000A91C0
+addr = 0x000A4EC0
+verdict = "reviewed"
+how = "by hand: match placed it unsure (function, calls); sub esp,0x58 then push 0x23B700, the texture group whose names start h_flame_all_1layer, as NTSC 0xA91C0 pushes 0x24AA88"
+
+[[name]]
 name = "cam_proj_11"
 ref = 0x003AE6A0
 addr = 0x0039DE50
@@ -95,20 +102,6 @@ ref = 0x30
 value = 0x30
 verdict = "reviewed"
 how = "by hand: 0xD4C10 stores (length - 0.4) x 5/3 (0x18A920, 0x18AC28) to [esi+0x30] at 0xD5BDD, as NTSC 0xD4D46"
-
-[[name]]
-name = "sys_thread_start_1"
-ref = 0x000F9860
-addr = 0x000FA350
-verdict = "reviewed"
-how = "code pointer (pushed by a matched function)"
-
-[[name]]
-name = "sys_thread_start_2"
-ref = 0x000F98D0
-addr = 0x000FA3C0
-verdict = "reviewed"
-how = "code pointer (pushed by a matched function)"
 
 [[name]]
 name = "d3d_device_ptr"
@@ -200,3 +193,38 @@ ref = 0x64
 value = 0x20
 verdict = "reviewed"
 how = "by hand: the bit-2 handler at 0x31370 stores specular to [esp+0x6C] after 0x7C and 4 pushes (ebp is pushed at 0x312D5, before the loop): 0x8C - 0x6C; the prologue never writes it"
+
+[[name]]
+name = "gfx_focus_composite"
+ref = 0x000A1B70
+addr = 0x0009D8C0
+verdict = "reviewed"
+how = "by hand: sub esp,0x40 at 0x9D8C0, the same 0x380 bytes as NTSC 0xA1B70 but for address operands; its quad draw at 0x9DBCB pushes 0x24, 0x1DBBD0, 4, 6 as NTSC 0xA1E7B"
+
+[[name]]
+name = "focus_base_quad"
+ref = 0x001ECA20
+addr = 0x001DBBD0
+verdict = "reviewed"
+how = "by hand: pushed by gfx_focus_composite at 0x9DBCB (NTSC 0xA1E7B); its 0x90 bytes (4 vertices, t1.u = t0.u - 1) equal NTSC 0x1ECA20's"
+
+[[name]]
+name = "focus_quad_stride"
+ref = 0x24
+value = 0x24
+verdict = "reviewed"
+how = "by hand: gfx_focus_composite pushes stride 0x24 with focus_base_quad at 0x9DBCB, as NTSC 0xA1E7B"
+
+[[name]]
+name = "focus_quad_t0u"
+ref = 0x14
+value = 0x14
+verdict = "reviewed"
+how = "by hand: focus_base_quad's bytes equal NTSC's, t0.u at +0x14 of each 0x24 vertex"
+
+[[name]]
+name = "focus_quad_t1u"
+ref = 0x1C
+value = 0x1C
+verdict = "reviewed"
+how = "by hand: focus_base_quad's bytes equal NTSC's, t1.u at +0x1C of each 0x24 vertex (t0.u - 1)"

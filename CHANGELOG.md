@@ -12,6 +12,67 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.3] - 2026-12-03
+
+**A reworked in-game menu, the loading frame over the whole wide screen,
+wide screen fixes that follow the aspect ratio, and PAL builds again.**
+
+- **A reworked in-game menu:** sections sit on an icon rail with a help
+  pane beside them, and the pad drives it all (LT and RT page between
+  sections, the right stick scrolls the help, Start closes). Resetting
+  settings on the Files page asks first, and the stock theme is clearer,
+  with the Atkinson Hyperlegible face. The Render page's "Menu colours"
+  row switches to a theme in the game's own colours; stock stays the
+  default.
+- **Windows builds get past a broken download mirror:** the wizard's
+  setup fetched NSIS from whichever SourceForge mirror it was sent to,
+  and one with an expired certificate stopped Windows builds in France.
+  It now tries four named mirrors, each checked against the same
+  sha256.
+- **The loading frame closes over the whole wide screen.** At 16:9 and
+  16:10 the metal frame that closes for NOW LOADING, and opens again on
+  the title's menus and each stage, covered only the 4:3 middle, so the
+  screen behind it showed at the sides. It now spans the whole width, its
+  art stretched to fit. The "Wide screen fixes" mod does it ("Loading
+  frame at the sides", on by default); nothing changes at 4:3.
+- **The PAL disc builds again.** Since the soften filter mod, a PAL
+  (version 3) dump stopped at the first build step with "uses names
+  release pal-v3 cannot build". The filter now knows where the PAL game
+  keeps its full-frame copy, so PAL builds and gets the same "Soften
+  filter" setting as NTSC.
+- **The wide screen fixes follow the aspect ratio.** The "Wide screen
+  fixes" mod is now on whenever the aspect ratio is wider than 4:3 and off
+  at 4:3, with nothing to switch: its row on the Mods page shows what the
+  aspect decides. A new aspect applies at the next start, and the mod's
+  state says so until then. Its three parts (objects, lens flares and the
+  loading frame at the sides) can still be turned off one by one.
+- **The Mac wizard has a new file name:**
+  `blinx1-wizard-<version>-macos-arm64.zip` (it was `-macos.zip`), the
+  name game launchers look for. A wizard you already have still finds
+  new releases.
+
+### For developers
+
+- **Pins:** xboxrecomp-cli v0.25.0 and toolkit blinx2-v0.17.2, up from
+  v0.24.0 and blinx2-v0.17.1.
+- **Toolkit blinx2-v0.17.2:** the menu rework (icon rail, help pane,
+  pad-first focus, reset dialog, Atkinson Hyperlegible Bold, an opt-in
+  game colour theme from `[overlay.theme]`), on-screen touch controls
+  for iOS and Android, iPadOS and iPhone builds, `textures.edits` edit
+  packs, mod API v12 (entry registers for hooks),
+  `XBOX_SET_FOLLOWS_ASPECT`, the HUD table's `[[projection]]` and
+  `[[split]]` rows, fixed-function lit colours under vertex programs,
+  and a POSIX contiguous-RAM mapping leak fixed.
+- **CLI v0.25.0:** launcher listings (`.decompbuddy.json` at every public
+  export, `recomplauncher.json` from `[wizard.launcher]`), `enhance
+  textures unpack` and `repack`, doctor notes for missing
+  `config.default.toml` rows, a WARNING naming unresolved indirect calls
+  in golden and bench runs, and goldens must pin the menu and the stats
+  overlay off; `setup` falls back to four named SourceForge mirrors when
+  the NSIS download fails, `hud-map` knows `[[projection]]` and
+  `[[split]]`, and `enhance overlay` makes the menu's game colour
+  theme from the owner's dump.
+
 ## [2026.12.2] - 2026-12-02
 
 **The 2-2 floater keeps its colours, and the Round 4 (Forgotten City)
@@ -374,7 +435,8 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.2...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.3...HEAD
+[2026.12.3]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.2...v2026.12.3
 [2026.12.2]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.1...v2026.12.2
 [2026.12.1]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.0...v2026.12.1
 [2026.12.0]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.11.3...v2026.12.0

@@ -17,7 +17,7 @@ no disc in a drive once it is built.
 > | Your computer | Download |
 > |---|---|
 > | Windows 10 or 11 (x86-64) | `blinx1-wizard-<version>-windows-x64.zip` |
-> | Mac (Apple silicon) | `blinx1-wizard-<version>-macos.zip` |
+> | Mac (Apple silicon) | `blinx1-wizard-<version>-macos-arm64.zip` |
 > | Steam Deck or Linux PC | `blinx1-wizard-<version>-linux-x64.tar.gz` |
 <!-- /xbr:readme:download -->
 
@@ -88,6 +88,12 @@ Known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 
 - Widescreen is in, but not checked through the whole game, so the
   default stays 4:3.
+
+**iPad and iPhone (testing).** You can also build the game for your own
+iPad or iPhone on your own Mac with Xcode, sign it with your own Apple
+account, and play it with a game controller. It is self-build only: no App Store, TestFlight or app
+file from this project, and the build never leaves your devices.
+[docs/ipad.md](docs/ipad.md) has the steps.
 
 ## Saves
 
@@ -276,6 +282,7 @@ commands themselves go to
 | Document | For |
 |---|---|
 | [docs/playing.md](docs/playing.md) | building by hand, installing, the options, the in-game menu, known issues, troubleshooting |
+| [docs/ipad.md](docs/ipad.md) | building for your own iPad or iPhone, copying the game files, saves there |
 | [docs/developers.md](docs/developers.md) | how the port works, building from source, the toolchain and its pins, contributing |
 | [Wiki](https://github.com/apexJCL/blinx1-recomp/wiki) | guides: [custom textures](https://github.com/apexJCL/blinx1-recomp/wiki/Custom-textures), [original bugs the Xbox hid](https://github.com/apexJCL/blinx1-recomp/wiki/Original-bugs-the-Xbox-hid) |
 

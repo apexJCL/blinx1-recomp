@@ -28,12 +28,34 @@
  *   the records it queued gets its z one ulp up (wide_fix.c), so it draws
  *   as 3D: still centred, over the full width, moved by under 1e-4 px.
  *
- * Both are the game's behaviour at a wide aspect, not a stock-game fix, so
- * they are a mod. At 4:3 (or narrower, or without the layer) the factor is
- * 0 and both hooks return at their first test: the run is stock and the
- * mods= line leaves the mod out. That is why it is on by default, as the
- * wrappers were before (mod-connectivity rules: a mod that does nothing on
- * the stock configuration may default on).
+ * - frame: gfx_shutter draws the metal frame (h_flame_all_1layer) that
+ *   closes over the screen for NOW LOADING and opens again on the next
+ *   screen, with its fade. Its pieces are 2D records like the flare's, so
+ *   the toolkit centres them and clips them to the 4:3 columns: the frame
+ *   closed over the middle only and the screen behind stayed in the pads
+ *  . Its x is centred on the screen (its fade quad is
+ *   -320..320), so each record's x is scaled by the wide frame's width
+ *   over 4:3 and its z moved off both 2D layers (wide_shutter_stretch):
+ *   the frame closes over the whole width, its art stretched with it, as
+ *   BLiNX 2's loading bands are (hud-anchors' stretch kind). The animation
+ *   stays the game's: where each piece lands is scaled, never when.
+ *
+ * All three are the game's behaviour at a wide aspect, not a stock-game
+ * fix, so they are a mod. At 4:3 (or narrower, or without the layer) the
+ * factor is 0 and every hook returns at its first test: the run is stock
+ * and the mods= line leaves the mod out.
+ *
+ * Its switch follows display.aspect (openspec change
+ * wide-follows-aspect): on whenever the aspect is wider than 4:3, off at
+ * 4:3, read-only on the Mods page. The toolkit decides it at start
+ * (XBOX_SET_FOLLOWS_ASPECT) and leaves the mod uninited at 4:3, so a 4:3
+ * run never registers the hooks; the aspect is a restart item, and the
+ * menu's State says what the next start does. RECOMP_WIDE_FIX still
+ * forces it, for A/B runs. The three parts (cull, flare, frame) stay the
+ * player's switches and all hang off it, so the frame too is on at a wide
+ * aspect and idle at 4:3. A toolkit before the flag reads the switch as
+ * before: on by default, as the wrappers were (a mod that does nothing at
+ * stock may default on).
  *
  * The main game thread is the only caller of both functions and the only
  * reader of cam_proj_11, so the pre and post share plain statics: the
@@ -72,22 +94,35 @@
 #  define WIDE_FLARE 1
 #endif
 #endif
+#if XBR_HAVE(gfx_shutter)
+#if XBR_HAVE(hud_2d_queue_ptr)
+#  define WIDE_FRAME 1
+#endif
+#endif
 
-#if defined(WIDE_MOD) && (defined(WIDE_CULL) || defined(WIDE_FLARE))
+#if defined(WIDE_MOD) && (defined(WIDE_CULL) || defined(WIDE_FLARE) || defined(WIDE_FRAME))
 
 #include "enhance_menu.h"
 
-enum { SET_ENABLE, SET_CULL, SET_FLARE, SET_N };
+enum { SET_ENABLE, SET_CULL, SET_FLARE, SET_FRAME, SET_N };
 
 static const char *const k_offon[] = { "off", "on", NULL };
+
+/* The toolkit's follows-aspect switch, where it has one (above). */
+#ifdef XBOX_SET_FOLLOWS_ASPECT
+#  define WIDE_FOLLOWS XBOX_SET_FOLLOWS_ASPECT
+#else
+#  define WIDE_FOLLOWS 0
+#endif
 
 /* Each help fits the menu's 160-byte tooltip (enhance_menu.c). */
 static const struct xbox_mod_setting k_set[SET_N] = {
     /* name, key, env, aliases, label, help, unit, kind, live, flags,
      * def, lo, hi, step, choices */
     [SET_ENABLE] = { "enable", NULL, "RECOMP_WIDE_FIX", NULL, "Wide screen fixes",
-      "Apply the two settings below on a wide screen. Does nothing at 4:3.",
-      NULL, XBOX_SET_ENUM, ENHANCE_LIVE, XBOX_SET_ENABLE, 1, 0, 0, 0, k_offon },
+      "Follows the aspect ratio: on when it is wider than 4:3, off at 4:3."
+      " Applies the settings below.",
+      NULL, XBOX_SET_ENUM, ENHANCE_LIVE, XBOX_SET_ENABLE | WIDE_FOLLOWS, 1, 0, 0, 0, k_offon },
     [SET_CULL] = { "cull", NULL, NULL, NULL, "Objects at the sides",
       "Draw objects past the old 4:3 edge. Off: the game culls them there,"
       " so they pop in at the edge.",
@@ -96,12 +131,17 @@ static const struct xbox_mod_setting k_set[SET_N] = {
       "Let a lens flare run past the old 4:3 edge. Off: it is cut there,"
       " like the HUD.",
       NULL, XBOX_SET_ENUM, ENHANCE_LIVE, 0, 1, 0, 0, 0, k_offon },
+    [SET_FRAME] = { "frame", NULL, NULL, NULL, "Loading frame at the sides",
+      "Close the NOW LOADING frame over the whole width. Off: it covers"
+      " only the 4:3 middle.",
+      NULL, XBOX_SET_ENUM, ENHANCE_LIVE, 0, 1, 0, 0, 0, k_offon },
 };
 
 static const struct xbox_mod_desc k_desc = {
     XBOX_MOD_DESC_VERSION, sizeof k_desc, "Wide screen fixes",
-    "On a wide screen BLiNX 1 still culls objects and clips lens flares at"
-    " the 4:3 edges. This draws them across the whole width.",
+    "On a wide screen BLiNX 1 still culls objects, clips lens flares and"
+    " closes its loading frame at the 4:3 edges. This draws them across the"
+    " whole width.",
     NULL, "1", k_set, SET_N, NULL, 0
 };
 
@@ -111,7 +151,7 @@ static const struct xbox_mod_api *s_api;
 /* Guest main thread only (see the top). */
 static int   s_init;
 static float s_scale;           /* 0: 4:3, nothing to do */
-static int   s_on, s_cull, s_flare;
+static int   s_on, s_cull, s_flare, s_frame;
 
 static void scale_init(void)
 {
@@ -127,7 +167,7 @@ static void scale_init(void)
 /* The mods= line: listed only while it changes something. */
 static void report(void)
 {
-    s_api->active(&s_mod, s_on && s_scale && (s_cull || s_flare));
+    s_api->active(&s_mod, s_on && s_scale && (s_cull || s_flare || s_frame));
 }
 
 #ifdef WIDE_CULL
@@ -191,6 +231,37 @@ static void post_flare(struct xbox_mod_call *c, void *user)
 }
 #endif
 
+#ifdef WIDE_FRAME
+static uint32_t s_frame_p;
+static int      s_frame_armed;
+
+static void pre_frame(struct xbox_mod_call *c, void *user)
+{
+    (void)c;
+    (void)user;
+    if (!s_init)
+        scale_init();
+    s_frame_armed = s_on && s_scale && s_frame;
+    if (s_frame_armed)
+        s_frame_p = XBOX_MOD_MEM32(s_api, XBR_VA(hud_2d_queue_ptr));
+}
+
+/* As the flare's: gfx_shutter only queues, and the 2D pass reads the queue
+ * after it returns. The queue is rebuilt every frame, so the scaled
+ * records need no undo, and a call the switch-off mutes keeps the 4:3
+ * frame. */
+static void post_frame(struct xbox_mod_call *c, void *user)
+{
+    (void)c;
+    (void)user;
+    if (!s_frame_armed)
+        return;
+    s_frame_armed = 0;
+    (void)wide_shutter_stretch((uint8_t *)s_api->mem, s_frame_p,
+                               XBOX_MOD_MEM32(s_api, XBR_VA(hud_2d_queue_ptr)),
+                               1.0f / s_scale);
+}
+#endif
 
 static void on_setting(uint32_t idx, double value, void *user)
 {
@@ -199,10 +270,12 @@ static void on_setting(uint32_t idx, double value, void *user)
         s_cull = value != 0;
     else if (idx == SET_FLARE)
         s_flare = value != 0;
+    else if (idx == SET_FRAME)
+        s_frame = value != 0;
     else
         return;
     report();
-    s_api->log(&s_mod, "%s %s", idx == SET_CULL ? "cull" : "flare", value != 0 ? "on" : "off");
+    s_api->log(&s_mod, "%s %s", k_set[idx].name, value != 0 ? "on" : "off");
 }
 
 /* The toolkit mutes the hooks while the mod is off, and they test s_on as
@@ -226,7 +299,7 @@ static void on_enable(int on, void *user)
     }
 #endif
     report();
-    s_api->log(&s_mod, "%s", on ? "on" : "off (the game's 4:3 cull and flare)");
+    s_api->log(&s_mod, "%s", on ? "on" : "off (the game's 4:3 cull, flare and frame)");
 }
 
 static int init(const struct xbox_mod_api *api)
@@ -235,6 +308,7 @@ static int init(const struct xbox_mod_api *api)
     s_on = api->setting(&k_desc, SET_ENABLE) != 0;
     s_cull = api->setting(&k_desc, SET_CULL) != 0;
     s_flare = api->setting(&k_desc, SET_FLARE) != 0;
+    s_frame = api->setting(&k_desc, SET_FRAME) != 0;
     /* display.aspect is fixed by now (enhance init): the first mods= line
      * already leaves the mod out at 4:3 */
     scale_init();
@@ -245,6 +319,10 @@ static int init(const struct xbox_mod_api *api)
 #endif
 #ifdef WIDE_FLARE
     if (!api->hook(XBR_VA(gfx_lens_flare), pre_flare, post_flare, 0, NULL))
+        return 1;
+#endif
+#ifdef WIDE_FRAME
+    if (!api->hook(XBR_VA(gfx_shutter), pre_frame, post_frame, 0, NULL))
         return 1;
 #endif
     api->on_enable(on_enable, NULL);
@@ -261,7 +339,7 @@ const void *wide_mod(void)
 {
     return &s_mod;
 }
-#else /* no mod API v4, or neither part's names: the game's own code */
+#else /* no mod API v4, or no part's names: the game's own code */
 const void *wide_mod(void)
 {
     return NULL;

@@ -35,5 +35,11 @@
     "size": 2363925,
     "url": "https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download",
     "version": "3.13"
+  },
+  "sdl3": {
+    "sha256": "9c75cf16330322c217dedd2e0609f1124f1b54b8633e763467b4684d0f4334a3",
+    "size": 15651004,
+    "url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-3.4.18.tar.gz",
+    "version": "3.4.18"
   }
 }

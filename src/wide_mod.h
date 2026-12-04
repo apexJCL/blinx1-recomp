@@ -1,7 +1,8 @@
 /*
  * wide_mod.h - the wide mod: the game's own culls and layers at a wide
  * display.aspect, on the menu's Mods page as "Wide screen fixes" (openspec
- * change wide-mod). On by default: at 4:3 it does nothing.
+ * change wide-mod). Its switch follows display.aspect: on when wider than
+ * 4:3, off at 4:3 (openspec change wide-follows-aspect).
  *
  * Without the layer, with a toolkit before mod API v4, or in a release
  * whose map lacks both functions, wide_mod is NULL and the game's code

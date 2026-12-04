@@ -50,6 +50,9 @@
 #include <unistd.h>
 #include <pthread.h>
 #endif
+#if defined(__APPLE__)
+#include <TargetConditionals.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -1062,8 +1065,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
  * event loop there, so xbox_HostWindowMain (toolkit fb_present_sdl.c) opens
  * an SDL window here and runs host_main -- the whole boot and the guest --
  * on a "guest-main" pthread. RECOMP_HEADLESS=1 keeps the guest on this
- * thread with no window. */
+ * thread with no window.
+ *
+ * iOS: the toolkit's ios_host.m owns main (the early guest window, the
+ * Documents layout and launch.env, then SDL_RunApp) and calls this as the
+ * title's entry, on the main thread, with the same body. */
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+int recomp_title_main(int argc, char **argv);
+int recomp_title_main(int argc, char **argv)
+#else
 int main(int argc, char **argv)
+#endif
 {
     (void)argc;
     (void)argv;

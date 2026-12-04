@@ -1,4 +1,9 @@
-## ADDED Requirements
+# stage-select-mod Specification
+
+## Purpose
+TBD - created by archiving change stage-select-mod. Update Purpose after archive.
+
+## Requirements
 
 ### Requirement: The stage select is opt-in
 The `stage_select` mod SHALL default to off and, off, SHALL neither read
@@ -42,6 +47,10 @@ mod SHALL NOT write the game's enable table.
 ### Requirement: The card names the stage
 While the select shows, the status card SHALL show the index and label
 of the entry under the cursor.
+
+#### Scenario: Cursor moves
+- **WHEN** the select shows and the cursor moves to an entry
+- **THEN** the status card shows that entry's index and label
 
 ### Requirement: The details text explains refused entries
 The mod's details text on the Mods page (its descriptor summary) and the enable row's help, whole, SHALL
