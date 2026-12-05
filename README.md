@@ -57,8 +57,8 @@ sweeper; everything the builder makes from it stays on your machines.
 - Checks your disc image or game folder, and says before building when it
   is another release or a modded copy.
 - Builds an installer for this computer, or for another one: a Windows setup
-  program, a Mac app (`.dmg`) or a Steam Deck bundle that adds the game to
-  Steam.
+  program, a Mac app (`.dmg`), a Steam Deck bundle that adds the game to
+  Steam, or an Android app that it installs on your phone over USB.
 - Lets you pick the basic options before building:
   - Render scale
   - Start fullscreen
@@ -94,6 +94,12 @@ iPad or iPhone on your own Mac with Xcode, sign it with your own Apple
 account, and play it with a game controller. It is self-build only: no App Store, TestFlight or app
 file from this project, and the build never leaves your devices.
 [docs/ipad.md](docs/ipad.md) has the steps.
+
+**Android (early).** The same self-build route works for an arm64 Android
+11+ phone or tablet, from your Windows PC, Mac or Linux PC: pick "Android
+phone or tablet" in the wizard. It draws with OpenGL ES 3 where the device
+has it, else with the much slower CPU renderer. There is no APK to download:
+you build it from your own copy of the game. [docs/android.md](docs/android.md) has the steps.
 
 ## Saves
 
@@ -283,6 +289,7 @@ commands themselves go to
 |---|---|
 | [docs/playing.md](docs/playing.md) | building by hand, installing, the options, the in-game menu, known issues, troubleshooting |
 | [docs/ipad.md](docs/ipad.md) | building for your own iPad or iPhone, copying the game files, saves there |
+| [docs/android.md](docs/android.md) | building for your own Android device, copying the game files, logs |
 | [docs/developers.md](docs/developers.md) | how the port works, building from source, the toolchain and its pins, contributing |
 | [Wiki](https://github.com/apexJCL/blinx1-recomp/wiki) | guides: [custom textures](https://github.com/apexJCL/blinx1-recomp/wiki/Custom-textures), [original bugs the Xbox hid](https://github.com/apexJCL/blinx1-recomp/wiki/Original-bugs-the-Xbox-hid) |
 

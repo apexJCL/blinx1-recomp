@@ -27,7 +27,7 @@ variable still wins.
 | Name | Meaning | Read at |
 |---|---|---|
 | `RECOMP_HDD_DIR` | the emulated hard disk: partition images, `TitleData/`, `UserData/`, `Cache/` and the UDATA/TDATA saves. An installed game's launcher sets it to the `hdd/` folder in the game's data folder. Unset, the toolkit's save root, one per title: `%LOCALAPPDATA%\xboxrecomp\<title id>` (inside the Wine prefix under Proton) or `$XDG_DATA_HOME/xboxrecomp/<title id>` (`~/.local/share/xboxrecomp/<title id>`) elsewhere, the id from the XBE certificate as 8 lower-case hex digits. Older toolkits shared `<data>/xboxrecomp` among all games; the first run with the per-title root copies this title's `UDATA/<title id>` and `TDATA/<title id>` from there once (a `.legacy-saves` marker records it) and leaves the shared root untouched; a copy that fails writes no marker and a `.legacy-saves-failed-<UDATA|TDATA>` note, and the next run tries again while that folder in the new root is missing or empty; once the player has saved into it, it is never overwritten and each run logs that the old saves wait in the shared root for a copy by hand (then delete the note); caches and partition images start empty. The copy is skipped with `RECOMP_SAVE_DIR` set. Each title sees only its own root, so another title's `UDATA` (a prequel save a game may look for to unlock a bonus) is hidden unless both games get the same `RECOMP_HDD_DIR`. | `src/main.c:725`, `toolkit:src/kernel/kernel_path.c` |
-| `LOG_KEEP` | how many game logs (`logs/game-*.log`) the launcher keeps, the new run's included: before a run it deletes the oldest so that `LOG_KEEP - 1` remain (default `10`; empty is the default; `1` or less leaves only the new one). Set in `launch.env.default`; the player's `config/launch.env` or the environment wins. The shell launchers read it themselves; the iPadOS entry reads it through the toolkit's `recomp_env` config row | `packaging/macos/BLiNX1.in`, `toolkit:src/platform/ios_host.m` |
+| `LOG_KEEP` | how many game logs (`logs/game-*.log`) the launcher keeps, the new run's included: before a run it deletes the oldest so that `LOG_KEEP - 1` remain (default `10`; empty is the default; `1` or less leaves only the new one). Set in `launch.env.default`; the player's `config/launch.env` or the environment wins. The shell launchers read it themselves; the iPadOS and Android entries read it through the toolkit's `recomp_env` config row | `packaging/macos/BLiNX1.in`, `toolkit:src/platform/ios_host.m`, `toolkit:src/platform/android_host.c` |
 
 ### iPadOS
 
@@ -45,6 +45,25 @@ unset. It keeps the newest `LOG_KEEP` game logs and starts the game in
 `RECOMP_PRESENT_VSYNC=0` does nothing there. `LOG_KEEP` is now a toolkit
 config row (above), so the entry reads it through `recomp_env` like every
 other key; no other key is new.
+
+### Android
+
+There is no launcher script on Android either: the toolkit's entry
+(`src/platform/android_host.c`, the title's `SDL_main` in `libmain.so`) does
+the same work in the app's external files dir
+(`/sdcard/Android/data/<package>/files`, the app's internal files dir when
+there is no external storage). Its keys come in this order, each set only
+when unset: the `xbr.env` intent extra (`KEY=value` lines; `adb shell am
+start ... --es xbr.env '...'` or `blinx1 android run --env`, applied by the
+app's activity before the game starts), then `files/config/launch.env`,
+then the app's `launch.env.default` (from
+`packaging/android/launch.env.default.android`). That default leaves
+`RECOMP_PB_BACKEND` unset, so the build picks the renderer: OpenGL ES
+(`gles`) where the device has ES 3, else the CPU renderer (`cpu`, with
+one `[GPU]` line). Then it sets `RECOMP_GAME_FILES=files/game_files`,
+`RECOMP_HDD_DIR=files/hdd`, `RECOMP_CONFIG=files/config/config.toml` and
+`RECOMP_STDIO_LOG=files/logs/game-<time>.log`, keeps the newest `LOG_KEEP`
+logs and starts the game in `files/logs`. No key is new.
 
 ## Config
 

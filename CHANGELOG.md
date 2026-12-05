@@ -12,6 +12,56 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.4] - 2026-12-04
+
+**BLiNX on your own Android phone or tablet, built from your own copy of
+the game on a Windows PC, Mac or Linux PC.**
+
+- **Android, early:** the wizard has a new "Android phone or tablet"
+  card. Tick the Android SDK licence on Review, build, then plug the
+  phone in and tap "Look for my phone" and "Install and copy the game".
+  The app draws with OpenGL ES 3 on phones that have it (the test phone
+  runs the game at its full 30 frames a second) and with the much slower
+  CPU renderer on the rest. A controller is best; on-screen touch
+  controls show while no controller is connected and no keyboard is in
+  use, hide the moment a pad connects and come back when it disconnects.
+  Back opens the game menu. Texture packs do not apply on the phone yet.
+  The first launch opens a Start page with the common settings. Needs an
+  arm64 device on Android 11 or later. There is no APK to download, and
+  there never will be: each player builds the app from their own dump,
+  and it stays on their own devices. The first Android build downloads
+  about 2 GB and needs about 6 GB more disk; [docs/android.md](docs/android.md)
+  has the steps by hand.
+- **Fewer draw calls in busy scenes:** batches of triangles stay merged
+  when the game sets the same state again, on every renderer.
+- **Texture packs find more textures:** a pack made from the game's files
+  now also matches the textures the game rebuilds as it loads them, with no
+  texture dump needed.
+
+### For developers
+
+- **A safer memory fill:** a block fill that reached the hardware or
+  wrapped past the end of memory now takes a checked path instead of
+  stopping the game. Generated code changes, so the next build
+  regenerates it.
+- **Pins:** xboxrecomp-cli v0.27.0 and toolkit blinx2-v0.17.4, up from
+  v0.25.0 and blinx2-v0.17.2. v0.27.0 is the first CLI that knows the
+  `android` target, `package android` and the wizard's Android flow.
+- **`android` in every target list:** `[build]`, `[package]` and
+  `[wizard] targets`. The `[android]` defaults fit (package
+  `com.example.blinx1`, label `BLiNX1`), so there is no table. The APK is
+  self-built and debug-signed with the builder's own key, and is never
+  published or attached to a release.
+- **Toolkit blinx2-v0.17.3 and v0.17.4:** the OpenGL ES 3 backend (the
+  default on Android), the launch page (`prelaunch.show`, on for Android
+  and iOS, off on desktops), the Android APK on Windows and Linux hosts,
+  mod API v13 and v14 (BLiNX 1's mods build unchanged, with no mod
+  packages), level-0 texture pack matching, and the `rep stos` lifter fix.
+- **CLI v0.26.0 and v0.27.0:** `package android`, `setup --android` on
+  Windows and Linux, `android devices`, the wizard's `--headless`, the
+  per-stage generation key (every build folder regenerates once), and
+  `--ccache`.
+
 ## [2026.12.3] - 2026-12-03
 
 **A reworked in-game menu, the loading frame over the whole wide screen,

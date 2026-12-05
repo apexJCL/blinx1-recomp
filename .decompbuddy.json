@@ -1,5 +1,5 @@
 {
   "title": "BLiNX: the time sweeper",
-  "description": "A native port of BLiNX: the time sweeper (original Xbox) for Windows, the Steam Deck and macOS, made by static recompilation.",
+  "description": "A native port of BLiNX: the time sweeper (original Xbox) for Windows, the Steam Deck, macOS and android, made by static recompilation.",
   "install_notes": "Download the BLiNX: the time sweeper build wizard for your system from the releases page and run it. It builds the game on your computer from your own BLiNX: the time sweeper disc: an Xbox disc image (.iso) or its extracted folder. No game files are included or downloaded: you need your own copy."
 }

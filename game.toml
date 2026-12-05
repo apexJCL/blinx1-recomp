@@ -99,9 +99,11 @@ patch = [{ offset = 0xE46A1, from = 0x7D, to = 0xEB }]
 [cli]
 # The xboxrecomp-cli ./blinx1 runs: the bootstrap clones it at this release
 # tag (or commit) when it finds none; with both, the commit locks the tag.
-# `blinx1 pins refresh` prints the newest release.
-tag = "v0.25.0"
-commit = "4bdc6ea5444d72f7ff8d6d871b8a8da0310ca619"
+# `blinx1 pins refresh` prints the newest release. v0.27.0 is the first
+# release that knows the android target, its setup and the wizard's
+# Android card.
+tag = "v0.27.0"
+commit = "ed7cce00da2a8cca0c32f0b5b685ba34fb6a771c"
 url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 
 [toolkit]
@@ -111,9 +113,12 @@ url = "https://github.com/apexJCL/xboxrecomp.git"
 # A public tag with everything BLiNX 1 uses: the in-game menu with its
 # Shaders page, the USB pad source the pad layer reads and the RAM cache
 # partition, plus the merged triangle batches that keep the snow stages fast.
-tag = "blinx2-v0.17.2"
+# blinx2-v0.17.4 adds what the Android build needs: the OpenGL ES backend,
+# android_app on Windows and Linux hosts, and the touch launch page; and
+# mod API v14, level-0 pack matching and the rep stos lifter fix.
+tag = "blinx2-v0.17.4"
 branch = "blinx2/portability"
-commit = "05d167df4958b1e6558c1abf979fceaa66a23d19"
+commit = "57559ae0b57b8d2e3f75e17ceff841fd23c31d75"
 
 [toolchain]
 # The llvm-mingw release the windows target cross-compiles with, on every host.
@@ -177,9 +182,10 @@ enhance_stock = { "mods.model_colors.enable" = "on" }
 exe = "blinx1_recomp"
 # windows builds on every host (llvm-mingw); macos builds on a Mac (Apple
 # clang); linux is the native Linux build (DXVK-native), cross-built
-# against the Steam Runtime 3.0 (sniper) sysroot. Drop one to stop `build`
-# offering it.
-targets = ["windows", "macos", "linux"]
+# against the Steam Runtime 3.0 (sniper) sysroot; android is the arm64 APK,
+# self-built from the player's own dump and never published
+# (docs/android.md). Drop one to stop `build` offering it.
+targets = ["windows", "macos", "linux", "android"]
 linux_dir = "build-linux"
 # Passed on every packaging configure so a cache cannot keep a non-stock
 # value: the enhancements layer on, every key stock unless a player's
@@ -204,7 +210,7 @@ game_files = "game_files"
 [package]
 app = "BLiNX1"
 product = "blinx1-recomp"
-targets = ["windows", "steamos", "macos", "linux"]
+targets = ["windows", "steamos", "macos", "linux", "android"]
 # The toolkit links SDL3 directly (window, input, audio); sdl2 stays for
 # hosts whose SDL2 is sdl2-compat over SDL3, as BLiNX 2 lists both.
 brew = ["sdl2", "sdl3", "openssl", "libepoxy"]
@@ -235,7 +241,9 @@ targets = ["Windows", "macOS", "Linux"]
 # .github/workflows/release-wizard.yml attaches them to the release.
 [wizard]
 repo = "https://github.com/apexJCL/blinx1-recomp.git"
-targets = ["windows", "steamos", "macos"]
+# android: the "Android phone or tablet" card (the CLI's docs/wizard.md,
+# Android): the player ticks the SDK licence, and the APK stays theirs.
+targets = ["windows", "steamos", "macos", "android"]
 # No icon: the CLI's generic gamepad glyph, as BLiNX 2's wizard. The game's
 # art and the Microsoft and Artoon marks are not mine to publish; the
 # bundle's own icon comes from the player's XBE ([package] icon).

@@ -37,7 +37,7 @@ set(XBOXRECOMP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../xboxrecomp" CACHE PATH
 # own subdirectory, where the imported target stays invisible to this
 # executable ("target not found" for OpenSSL::Crypto). Finding it here first
 # puts it in scope for both.
-if(NOT WIN32 AND NOT IOS)
+if(NOT WIN32 AND NOT IOS AND NOT ANDROID)
     find_package(OpenSSL REQUIRED)
 endif()
 
@@ -58,6 +58,21 @@ if(IOS)
     list(PREPEND CMAKE_PREFIX_PATH ${_sdl3_ios})
     # The SDK's root is searched first otherwise, and holds no SDL3.
     set(SDL3_DIR ${_sdl3_ios}/lib/cmake/SDL3 CACHE PATH "SDL3 for ${_ios_sdk}" FORCE)
+endif()
+
+# Android (the android-port change): `blinx1 setup --android` builds the
+# pinned SDL3 shared for arm64-v8a into external/sdl3-android/arm64-v8a, and
+# `blinx1 build android` configures with the NDK's toolchain and names it
+# (XBOXRECOMP_ANDROID_SDL3); the toolkit's find_package(SDL3) finds it here.
+if(ANDROID)
+    set(XBOXRECOMP_ANDROID_SDL3 ${CMAKE_CURRENT_SOURCE_DIR}/external/sdl3-android/${ANDROID_ABI}
+        CACHE PATH "SDL3 built for Android (its install prefix)")
+    if(NOT EXISTS ${XBOXRECOMP_ANDROID_SDL3}/lib/cmake/SDL3/SDL3Config.cmake)
+        message(FATAL_ERROR "no SDL3 for Android in ${XBOXRECOMP_ANDROID_SDL3}: "
+            "run './blinx1 setup --android'")
+    endif()
+    # The NDK's toolchain searches its sysroot only, which holds no SDL3.
+    set(SDL3_DIR ${XBOXRECOMP_ANDROID_SDL3}/lib/cmake/SDL3 CACHE PATH "SDL3 for Android" FORCE)
 endif()
 
 # The toolkit's enhancements layer (render scale, present filter,
@@ -118,10 +133,22 @@ set(GAME_SOURCES
 
 # WIN32 selects the GUI subsystem on Windows and is ignored elsewhere, so the
 # macOS build is a plain console executable.
-add_executable(${PROJECT_NAME} WIN32
-    ${GAME_SOURCES}
-    ${RECOMP_GEN_SOURCES}
-)
+#
+# Android: SDL's Java side loads the title as libmain.so and calls its
+# SDL_main, so there the same sources make a shared library
+# (xboxrecomp_android_app names it and builds the APK below). A target
+# cannot change kind once made, hence the two calls.
+if(ANDROID)
+    add_library(${PROJECT_NAME} SHARED
+        ${GAME_SOURCES}
+        ${RECOMP_GEN_SOURCES}
+    )
+else()
+    add_executable(${PROJECT_NAME} WIN32
+        ${GAME_SOURCES}
+        ${RECOMP_GEN_SOURCES}
+    )
+endif()
 
 # Link against the xboxrecomp umbrella target (all 6 runtime libraries)
 target_link_libraries(${PROJECT_NAME} PRIVATE xboxrecomp)
@@ -144,6 +171,22 @@ if(IOS)
         LAUNCH_ENV ${CMAKE_CURRENT_SOURCE_DIR}/packaging/ios/launch.env.default.ios
         CONFIG_DEFAULT ${CMAKE_CURRENT_SOURCE_DIR}/packaging/config.default.toml
         ${_ios_eva})
+endif()
+
+# Android: the APK (cmake/android_app.cmake): libmain.so, SDL3, the
+# toolkit's entry, the launcher icon from `blinx1 setup --android`
+# (build-android-icon/res, game art, never committed) and the defaults.
+# Self-built only: the package id is game.toml's [android] package, a
+# placeholder by default; `blinx1 build android` passes it and the label.
+if(ANDROID)
+    set(XBOXRECOMP_ANDROID_PACKAGE "com.example.blinx1" CACHE STRING "the Android package id")
+    set(XBOXRECOMP_ANDROID_LABEL "BLiNX1" CACHE STRING "the Android launcher label")
+    xboxrecomp_android_app(${PROJECT_NAME}
+        NAME "${XBOXRECOMP_ANDROID_LABEL}"
+        PACKAGE ${XBOXRECOMP_ANDROID_PACKAGE}
+        LAUNCH_ENV ${CMAKE_CURRENT_SOURCE_DIR}/packaging/android/launch.env.default.android
+        CONFIG_DEFAULT ${CMAKE_CURRENT_SOURCE_DIR}/packaging/config.default.toml
+        ICON_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build-android-icon/res)
 endif()
 
 # The toolkit's opt-in enhancements layer (render scale, present filter,

@@ -1069,8 +1069,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
  *
  * iOS: the toolkit's ios_host.m owns main (the early guest window, the
  * Documents layout and launch.env, then SDL_RunApp) and calls this as the
- * title's entry, on the main thread, with the same body. */
-#if defined(__APPLE__) && TARGET_OS_IPHONE
+ * title's entry, on the main thread, with the same body. Android: the
+ * toolkit's android_host.c is SDL_main in libmain.so (the early guest
+ * window, the app's files dir and launch.env) and calls this the same way. */
+#if (defined(__APPLE__) && TARGET_OS_IPHONE) || defined(__ANDROID__)
 int recomp_title_main(int argc, char **argv);
 int recomp_title_main(int argc, char **argv)
 #else

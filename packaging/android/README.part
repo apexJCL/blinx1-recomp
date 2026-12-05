@@ -1,0 +1,18 @@
+Install and update (Android)
+----------------------------
+BLiNX1-@VERSION@-android.apk is built on your computer from your own copy
+of the game and signed with your own debug key (~/.android). It is yours
+alone: never share or upload it.
+
+Install it with USB debugging on and the phone plugged in:
+"./blinx1 android install", then "./blinx1 android push-files" to copy
+game_files/ to Android/data/com.example.blinx1/files/game_files/ (the
+wizard's "Install and copy the game" does both). Installing a newer APK keeps
+the game files and saves; uninstalling the app deletes them.
+docs/android.md in the source has every step.
+
+Options
+-------
+The first launch opens the Start page with the common settings. Back
+opens the in-game menu while you play. More options go in
+files/config/launch.env, as described in docs/android.md.
