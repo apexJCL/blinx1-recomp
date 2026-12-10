@@ -79,6 +79,18 @@ build folder, or by hand `git pull` and then `./blinx1` in this folder.
 **A bundle is private.** It contains your copy of the game and code generated
 from it. Keep it on your own machines; never share, upload or publish it.
 
+### Saves
+
+An installed game keeps its saves in its own `hdd/` folder (its launcher sets
+`RECOMP_HDD_DIR`). Run without the launcher, the game uses the toolkit's
+hard disk, one per title: `%LOCALAPPDATA%\xboxrecomp\<title id>` on Windows
+(inside the Wine prefix under Proton), `~/.local/share/xboxrecomp/<title id>`
+(`$XDG_DATA_HOME`) elsewhere. Its first run copies this game's saves once
+from the shared `xboxrecomp` folder that older builds used, and leaves that
+folder as it was. Each game then sees only its own disk, so another game's
+saves (a prequel's, which a sequel may look for to unlock a bonus) are
+hidden unless both games get the same `RECOMP_HDD_DIR` ([env.md](env.md)).
+
 ## Options
 
 The game reads its options from `config/config.toml` in the data folder

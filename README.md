@@ -1,12 +1,67 @@
 # BLiNX: the time sweeper
 
-*BLiNX: the time sweeper* is a 2002 Xbox action game: you play Blinx, a cat
-who sweeps up time glitches with a vacuum cleaner, and who can stop, slow,
-rewind and record time. This project turns your own copy of the Xbox disc
-into a game that runs on Windows, a Mac or a Steam Deck. No emulator, and
-no disc in a drive once it is built.
+<!-- xbr:badges -->
+[![Release](https://img.shields.io/github/v/release/apexJCL/blinx1-recomp)](https://github.com/apexJCL/blinx1-recomp/releases/latest) ![Windows](https://img.shields.io/badge/Windows-x64-0078D6) ![macOS](https://img.shields.io/badge/macOS-Apple%20silicon-000000?logo=apple) ![Linux](https://img.shields.io/badge/Linux-testing-FCC624?logo=linux&logoColor=black) ![Steam Deck](https://img.shields.io/badge/Steam%20Deck-Proton-1A9FFF?logo=steamdeck) ![Android](https://img.shields.io/badge/Android-arm64-3DDC84?logo=android&logoColor=white)
+<!-- /xbr:badges -->
 
 ![Blinx stops time with the Pause power in the attract demo](docs/images/hero.png)
+
+A static recompilation of the 2002 Xbox game, where a cat with a vacuum
+cleaner stops, slows, rewinds and records time. Its code is recompiled into
+a program, built from your own disc, that runs natively on Windows, Apple
+silicon Macs and Android phones (early), and through Proton on a Steam Deck or
+Linux PC (a native Linux build is in testing): the whole game plays
+through, sharper, wider and with mods the Xbox never had.
+
+## Highlights
+
+- **The whole game plays through:** several players have finished it on
+  this port, with sound and saves; the 2-2 waterfall logs and the world 8
+  boss play as on the console.
+- **The developers' stage select, restored:** a hidden stage select no menu
+  reaches, back as a mod; start any stage from the title's main menu.
+- **Bugs the Xbox hid, fixed:** the 2-2 floater keeps its colours with the
+  Model colour fix, on by default
+  ([the wiki](https://github.com/apexJCL/blinx1-recomp/wiki/Original-bugs-the-Xbox-hid)
+  explains it).
+- **A sharp picture above 1x:** the game blends every frame with a copy one
+  pixel to the left; the Soften filter keeps that blend one screen pixel
+  wide, so upscaled frames don't smear.
+- **Full diagonal speed on today's pads:** Square left stick gives a round
+  stick the original pad's square gate, so diagonals run as on the Xbox;
+  Clamp diagonal speed caps them as BLiNX 2 does.
+- **Render scale with no fixed top:** the 3D at 2560x1920 at 4x, and
+  higher where your GPU allows, instead of 640x480
+  ([pictures](#render-scale)).
+- **Widescreen (Hor+), optional:** 16:9, 16:10 or 21:9 show more of the
+  stage at the sides, with fixes for culling, lens flares and the loading
+  frame; not checked through the whole game, so 4:3 stays the default
+  ([pictures](#aspect-ratio)).
+- **Draw distance:** objects stay on screen up to 4 times further, so less
+  pops in at high render scales.
+- **CRT shaders and FSR:** crt-lottes, crt-hyllian or AMD's fsr upscaler,
+  tuned live and saved as your own profiles ([pictures](#profile)).
+- **Filtering:** anisotropic filtering up to 16x, and nearest, linear or
+  integer scaling to the window ([pictures](#anisotropic-filtering)).
+- **Texture packs you make yourself:** upscale the game's textures from
+  your own files and pick the pack in the menu
+  ([how](docs/playing.md#texture-pack)).
+- **The real Xbox sound:** the game's own sound programs run on the
+  emulated audio DSP, with its reverb and effects mix.
+- **An in-game menu:** F10, or Back+L3 on a pad, opens it over the running
+  game: render options, shaders, texture packs, volume, vsync, mods,
+  controls and saves ([picture](#the-in-game-menu)).
+- **Gamepads:** hot-plug and rumble, with Steam Deck controls in Game Mode
+  and touch controls on Android.
+- **Saves that travel:** export your saves to a zip on the menu's Saves
+  page and import them on another machine.
+- **Easy on your SSD:** the game's cache partition lives in memory instead
+  of rewriting about 7 GB an hour on your disk.
+
+## Get started
+
+You need your own copy of the game: there is no game data or game code in
+this repository or its releases.
 
 <!-- xbr:readme:download -->
 > [!TIP]
@@ -20,9 +75,6 @@ no disc in a drive once it is built.
 > | Mac (Apple silicon) | `blinx1-wizard-<version>-macos-arm64.zip` |
 > | Steam Deck or Linux PC | `blinx1-wizard-<version>-linux-x64.tar.gz` |
 <!-- /xbr:readme:download -->
-
-**No game is included.** You need your own copy of BLiNX: the time
-sweeper; everything the builder makes from it stays on your machines.
 
 <!-- xbr:readme:release -->
 > [!IMPORTANT]
@@ -71,11 +123,10 @@ route: [docs/playing.md](docs/playing.md#build-the-game).
 
 ## Status
 
-**Fully playable.** Several players have played BLiNX 1 through on this
-port, with sound, at 4:3 as on the Xbox. Release 2026.12.1 fixed the last
-two bugs that held the game back: the falling logs on the 2-2 waterfall,
-and the world 8 boss, which now gets back up after a takedown and can be
-beaten. Hit something wrong? [Report it](#report-a-bug).
+**Fully playable**, at 4:3 as on the Xbox. Release 2026.12.1 fixed the
+last two bugs that held the game back: the falling logs on the 2-2
+waterfall, and the world 8 boss, which now gets back up after a takedown
+and can be beaten. Hit something wrong? [Report it](#report-a-bug).
 
 | You play on | Graphics | State |
 |---|---|---|
@@ -91,29 +142,24 @@ Known issues (all of them: [docs/playing.md](docs/playing.md#known-issues)):
 
 **iPad and iPhone (testing).** You can also build the game for your own
 iPad or iPhone on your own Mac with Xcode, sign it with your own Apple
-account, and play it with a game controller. It is self-build only: no App Store, TestFlight or app
-file from this project, and the build never leaves your devices.
+account, and play it with a game controller. It is self-build only: no
+App Store, TestFlight or app file from this project, and the build never
+leaves your devices.
 [docs/ipad.md](docs/ipad.md) has the steps.
 
 **Android (early).** The same self-build route works for an arm64 Android
 11+ phone or tablet, from your Windows PC, Mac or Linux PC: pick "Android
 phone or tablet" in the wizard. It draws with OpenGL ES 3 where the device
-has it, else with the much slower CPU renderer. There is no APK to download:
-you build it from your own copy of the game. [docs/android.md](docs/android.md) has the steps.
+has it, else with the much slower CPU renderer. There is no APK to
+download: you build it from your own copy of the game.
+[docs/android.md](docs/android.md) has the steps.
 
 ## Saves
 
-An installed game keeps its saves in its own `hdd/` folder (its launcher sets
-`RECOMP_HDD_DIR`). Run without the launcher, the game uses the toolkit's
-hard disk, one per title: `%LOCALAPPDATA%\xboxrecomp\<title id>` on Windows
-(inside the Wine prefix under Proton), `~/.local/share/xboxrecomp/<title id>`
-(`$XDG_DATA_HOME`) elsewhere. Its first run copies this game's saves once
-from the shared `xboxrecomp` folder that older builds used, and leaves that
-folder as it was. Each game then sees only its own disk, so another game's
-saves (a prequel's, which a sequel may look for to unlock a bonus) are
-hidden unless both games get the same `RECOMP_HDD_DIR` (`docs/env.md`).
+Where the saves live, with and without the launcher, and how two games can
+share them: [docs/playing.md](docs/playing.md#saves).
 
-## Showcase
+## Features in detail
 
 ![The title screen](docs/images/title.png)
 
@@ -132,13 +178,15 @@ what you changed.
 ### Mods and enhancements
 
 Every mod is off, or at the Xbox's setting, unless the table says
-otherwise. Open the in-game menu, go to the page in the table and change
-the option; most apply at once, and Save keeps them for the next start.
+otherwise; the rest of the options are in
+[docs/playing.md](docs/playing.md#options). Open the in-game menu, go to
+the page in the table and change the option; most apply at once, and Save
+keeps them for the next start.
 The wizard also asks for the render scale before it builds.
 
 | Mod | Menu page | What it does | Default |
 |---|---|---|---|
-| **Render scale** | Render | Draws the 3D at 1 to 4 times the Xbox's 640x480: sharper, slower. | 1 |
+| **Render scale** | Render | Draws the 3D at a whole multiple of the Xbox's 640x480, with no fixed top: sharper, slower. | 1 |
 | **Aspect ratio** | Render | Widescreen: 16:9, 16:10 or 21:9 show more of the stage at the sides instead of stretching it (from the next start). | 4:3 |
 | **Anisotropic filtering** | Render | Sharper ground and walls seen at a slant: 2, 4, 8 or 16. | 0 |
 | **Overscan crop** | Render | Crops the border an old TV hid, and zooms the rest (4:3 only). | 0 |
@@ -146,6 +194,10 @@ The wizard also asks for the render scale before it builds.
 | **Scaling filter** | Render | How the picture is stretched to the window: nearest is crisp, linear smooth, integer whole multiples only. | nearest |
 | **Profile** | Shaders | A shader over the picture: crt-lottes, crt-lottes-fast or crt-hyllian for an old TV's look, fsr to upscale. | Off |
 | **Master volume** | Audio | The whole game's sound, 0 to 100; 100 is as the game mixes it. | 100 |
+| **Soften filter** | Mods | The game's blend of each pixel with its left neighbour: fine keeps it one screen pixel wide above 1x, on is the game's at every scale, off drops it. | fine |
+| **Wide screen fixes** | Mods | Objects, lens flares and the loading frame drawn across the whole wide screen; each part can be turned off. | on when the aspect is wider than 4:3 |
+| **Model colour fix** | Mods | Sets the shine colour the game leaves unset, so the 2-2 floater keeps its colours (from the next stage load). | on |
+| **Stage select** | Mods | Adds "Open the stage select" to the title's main menu: the developers' hidden stage select. | off |
 | **Draw distance** | Mods | Objects stay on screen further away instead of popping in at the game's cutoff: 1 to 4 times as far. | off (2x once on) |
 | **Clamp diagonal speed** | Mods | Caps full diagonals (keyboard, or a pad with Square left stick) at straight speed, as in BLiNX 2. | off |
 | **Speed readout** | Mods | Shows Blinx's run speed on screen: 1.00 straight, up to 1.69 on a full diagonal. | off |
@@ -212,6 +264,14 @@ of them as a profile of your own.
 
 ![Blinx's face without a shader and with crt-lottes: scanlines and a shadow mask](docs/images/pair-crt.png)
 
+#### Stage select
+
+The game hides a stage select that no menu reaches. Turn on Mods > Stage
+select, then pick "Open the stage select" at the title's main menu: any of
+the 40 stages starts from there, and a card at the top left names the one
+under the cursor. The cursor skips the four boss rushes, which hang on the
+loading screen, and the one empty entry.
+
 #### Draw distance
 
 The game drops objects more than 400 units in front of the camera. At
@@ -231,8 +291,8 @@ No picture: it changes speed. BLiNX 1 runs full diagonals 1.69 times as
 fast as straight, on the keyboard and on a pad with Square left stick (on
 by default), because the game takes the speed from the stick's length and
 a square's corner is longer than its side. BLiNX 2 capped that; this mod
-caps it here too. One side effect: a diagonal tapped from the centre no longer counts
-as shaking the stick.
+caps it here too. One side effect: a diagonal tapped from the centre no
+longer counts as shaking the stick.
 
 #### Speed readout
 

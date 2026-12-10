@@ -12,6 +12,68 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.5] - 2026-12-09
+
+**The Round 1 boss is random again, wheels and joysticks, and a smoother
+game on Android phones.**
+
+- **Round 1 boss:** the Dust Keeper now picks which way to hop at
+  random, as on the console, so it starts its attack from a different
+  spot from one fight to the next. Before, it hopped the same way every
+  time. The fix is in the recompiler, so the game regenerates with it
+  when it builds.
+- **Wheels and joysticks:** a wheel, pedal set or flight stick that is
+  not a gamepad can now drive the game. On the menu's "Wheels and
+  joysticks" page, turn the wheel or press a pedal to bind it, then set
+  its range, dead zone and direction. On macOS, Linux (the Steam Deck
+  included) and Android for now; Windows comes later. A device you never
+  bind is left alone.
+- **Render scale past 4x:** the menu's Render scale is no longer capped
+  at 4x; the factor is yours to pick. Only your GPU's limits lower it
+  (its largest texture size), and each step costs more video memory and
+  speed.
+- **Smoother on Android:** shaders are prepared ahead from a list the
+  game keeps, so a stage you have visited before loads without hitches;
+  frames reach the screen without a copy; the touch controls no longer
+  cost frames while you steer; and the APK is a release build, so the
+  app's Java side runs compiled.
+- **Android builds made on Windows:** the APK left out its bundled
+  defaults, so it had no Start page, no menu and the stock touch layout.
+  It now has them.
+- **The wizard builds on exFAT and FAT32 drives:** a build folder on
+  such a drive (a USB stick or an SD card, say) made the wizard stop and
+  say the release had moved. It now builds there.
+- **Closer to the console:** when the game tests for zero right after
+  two code paths meet, the recompiler now reads the result instead of a
+  register the game has just overwritten, so the choices made that way
+  come out as on the Xbox. It also locks `xchg` on memory as the console
+  does, leaves the flags alone after a shift by zero, and fills memory
+  in checked blocks. The game regenerates with these fixes when it
+  builds.
+
+### For developers
+
+- **Pins:** xboxrecomp-cli v0.28.0 and toolkit blinx2-v0.17.5, up from
+  v0.27.0 and blinx2-v0.17.4 (2026.12.4). The lifter changes the
+  generated code (46 sites, 9 of them decided differently), so gen/
+  regenerates on the next build.
+- **Toolkit blinx2-v0.17.5:** the lifter fixes (the zero-flag join,
+  atomic `xchg` on memory, shifts by `cl` at a zero count, single reads
+  for memory read-modify-write and `div`), wheels and joysticks on the
+  SDL hosts (`input.joysticks`), tilt steering for games that opt in
+  (mod API v15), hidden mods (mod API v16), one wake per guest CPU
+  hand-off, and for the GLES backend shader warm-up, shared occlusion
+  fences, ranged draws, a zero-copy present on Android and the opt-in
+  ASTC stock-texture cache (`textures.stock`); and `render.scale` with
+  no fixed top (only the GPU's limits lower it).
+- **CLI v0.28.0:** drop-in mod packages (`mods`), `enhance textures
+  stock` (the ASTC cache for phones), release APKs by default (`build
+  android --debuggable` on request), exact 0 and 255 alpha after the
+  upscale, the wizard's headless `--prepare` and `--play` for
+  RecompLauncher, and the wizard on drives that record no owner.
+- `[pipeline] adx_notice = false`: `analyze` prints only the one-line
+  CRI ADX finding, since this game's guest threading is settled.
+
 ## [2026.12.4] - 2026-12-04
 
 **BLiNX on your own Android phone or tablet, built from your own copy of
@@ -485,7 +547,9 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.3...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.5...HEAD
+[2026.12.5]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.4...v2026.12.5
+[2026.12.4]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.3...v2026.12.4
 [2026.12.3]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.2...v2026.12.3
 [2026.12.2]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.1...v2026.12.2
 [2026.12.1]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.0...v2026.12.1

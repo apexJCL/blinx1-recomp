@@ -1,5 +1,6 @@
 {
   "title": "BLiNX: the time sweeper",
-  "description": "A native port of BLiNX: the time sweeper (original Xbox) for Windows, the Steam Deck, macOS and android, made by static recompilation.",
+  "description": "BLiNX: the time sweeper, the 2002 Xbox game where a cat with a vacuum cleaner stops, slows, rewinds and records time, as a native program for Windows, Apple silicon Macs and Android phones, and through Proton on a Steam Deck or Linux PC. A static recompilation built from your own disc, and the whole game plays through. On top: up to 4x render scale, optional widescreen, the developers' hidden stage select back as a mod, fixes for bugs the Xbox hid, the game's own DSP sound, CRT shaders and FSR, texture packs you make yourself, and an in-game menu.",
+  "art": "docs/images/hero.png",
   "install_notes": "Download the BLiNX: the time sweeper build wizard for your system from the releases page and run it. It builds the game on your computer from your own BLiNX: the time sweeper disc: an Xbox disc image (.iso) or its extracted folder. No game files are included or downloaded: you need your own copy."
 }
