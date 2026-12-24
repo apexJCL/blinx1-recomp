@@ -1,0 +1,565 @@
+{
+  "about": "Golden frames for blinx1 golden run (Metal, the Mac) and blinx1 bench golden (D3D11, native Windows on the PC; Proton too). Stock runs only: 4:3 at 640x480, render scale 1, the game's own frame rate, RECOMP_CONFIG=none, every mod at its stock value (model_colors on, the rest off; game.toml [golden] enhance_stock). Each frame carries one reference per backend, labelled metal and d3d11, and passes on an exact pixel hash or within the limits against either; the pace check reads its own backend's. Reference PNGs live in analysis/golden/frames/<name>.<label>.png (gitignored: game frames, never published). Hashes are SHA-256 of width,height (LE u32) + RGB rows top-down. Every frame is anchored on its scenario's first 3D frame (the run's flips from there, as cat's), except attract-title, which the title movie reaches at the same flip in every run. No audio scenarios: BLiNX 2's audio.json checks against xemu captures BLiNX 1 does not have yet, and the Mac runs stay silent. Not checked: the wide mod's lens-flare and cull hooks at 4:3 are a no-op on frames that do show the street lamps, but no frame is placed on a flare at a screen edge (that only differs at wide aspects), and speed_readout and stage_select draw only when on (a card the toolkit drops while a mod is off, and a menu screen no stock path opens), so their on paths need their own A/B, as dropin-mods task 4.9 has it; draw_distance's on path writes the cull constant, which no stock frame sees either.",
+  "compare": {
+    "method": "exact pixel hash, else per-channel mean abs diff and share of pixels off by more than pixel_tol in any channel; also the worst 64x64 tile's share of such pixels",
+    "pixel_tol": 8,
+    "max_channel_mae": 1.0,
+    "max_bad_fraction": 0.01,
+    "max_tile_bad_fraction": 0.6,
+    "max_pace_diff": 0.1,
+    "max_pace_diff_why": "the run's flips per wall second from its anchor to the frame against its own backend's reference (the metal or d3d11 label's pace; all of them for a backend with none). Off by more than this share, a frame within its limits still passes (CLOSE, noted), one outside them is INCOMPLETE (pace mismatch) rather than FAIL, and one off at every reference by pace_fail_bad (0.5) of its pixels or more FAILs. BLiNX 1's demo and stage run by flips (the demo replays its own record, the stage1 route counts polls and flips), so here a mismatch mostly marks a slowed host"
+  },
+  "env": {
+    "RECOMP_PB_BACKEND": "d3d11",
+    "RECOMP_TRACE": "flip",
+    "RECOMP_HOST_PAD": "0",
+    "RECOMP_KEYBOARD": "0",
+    "RECOMP_MOUSE": "0",
+    "RECOMP_INPUT_STRICT": "1",
+    "RECOMP_CONFIG": "none",
+    "RECOMP_MENU": "0",
+    "RECOMP_OVERLAY_STATS": "0",
+    "RECOMP_RENDER_SCALE": "1",
+    "RECOMP_PRESENT_PACING": "spin",
+    "RECOMP_PRESENT_SURFACE": "window"
+  },
+  "scenarios": {
+    "attract": {
+      "env": {
+        "RECOMP_INPUT_SCRIPT": "@attract"
+      },
+      "seconds": 100,
+      "anchors": {
+        "first-3d": {
+          "after_flip": 300,
+          "min_batches": 1000,
+          "why": "the demo's first 3D frame: 4000+ batches after the title's 3-32; flip 1651-1652 in Metal runs (2026-12-04). The title shows from flip ~150 and the demo starts on the title's own timer, ~1500 flips later"
+        }
+      },
+      "dump_slack": 60,
+      "frames": [
+        {
+          "name": "attract-title",
+          "dump": 10,
+          "note": "title screen: the BLiNX logo, ONLY ON XBOX and the copyright line over the title movie (h_title02a.sfd); exact across the first Metal runs, but the movie follows wall time (judged split: see split). The blinking \"Press START to begin.\" (y 320-340) lies outside the split panel, so only the loose background judges it: unchecked in practice",
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "a8a467b92df27c60967dcd3229e886610ea806fd2792e80176dfd39c079d296e",
+              "size": [
+                640,
+                480
+              ]
+            },
+            {
+              "label": "metal",
+              "sha256": "2026950272c64daa4049d11a4b9d78c02cdaa773c0957286d9d60132a5cdfb33",
+              "size": [
+                640,
+                480
+              ]
+            }
+          ],
+          "split": {
+            "why": "the title movie (h_title02a.sfd) behind the logo runs on wall time, so its frame at a fixed flip moves from run to run: native Windows D3D11 runs (2026-12-23) landed it 2 to ~15 flips (1 to 7 movie frames) off the reference; the logo, copyright and menu over it do not move",
+            "panel": {
+              "rects": [
+                [
+                  104,
+                  104,
+                  456,
+                  216
+                ]
+              ],
+              "rects_are": "the BLiNX logo with ONLY ON XBOX, THE TIME SWEEPER and the copyright line",
+              "max_channel_mae": 12.0,
+              "max_bad_fraction": 0.45,
+              "max_tile_bad_fraction": 1.0
+            },
+            "overlay": {
+              "max_spread": 8,
+              "min_luma": 200,
+              "min_pixels": 2000,
+              "max_bad_fraction": 0.02
+            },
+            "background": {
+              "max_channel_mae": 25.0,
+              "max_bad_fraction": 0.8,
+              "max_tile_bad_fraction": 1.0,
+              "min_luma_std": 10,
+              "new_view_min_mae": 25.0
+            },
+            "limits_why": "panel and background limits from five native Windows D3D11 runs on 624aa5c3 (2026-12-23): the worst, 7 movie frames off, gave panel mae 3.3/4.6/8.7 bad 24.8% (the menu bars and the logo's gaps are translucent over the movie) and background mae 8.3/6.7/13.7 bad 34.8%; overlay (the logo's opaque bright pixels) bad up to 0.46% at its anti-aliased edges. The overlay is the strict check; the panel catches a missing menu or logo, the background's luma floor a black or flat frame"
+          }
+        },
+        {
+          "name": "attract-demo-start",
+          "dump": 29,
+          "note": "demo, 90 flips in: Blinx in the town street at dusk, lamps and windows lit",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1651,
+            "why": "the metal reference's (golden run 20261204-223741-metal-attract); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "9ef84502d6acccdc0555669e5898aaeb4af12efb3d02d31531132866fbcda136",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1652,
+              "pace": 24.98
+            },
+            {
+              "label": "metal",
+              "sha256": "0cb12651b472113f2dae3e8c81855daea033e68b9129a0bf9a0b6be51094ae5d",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1651,
+              "pace": 29.85
+            }
+          ]
+        },
+        {
+          "name": "attract-demo-mid",
+          "dump": 40,
+          "note": "demo, 750 flips in: Blinx running down a dark street, the DEMO logo top left",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1651,
+            "why": "the metal reference's (golden run 20261204-223741-metal-attract); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "781b41e7124fe4631db9ede97bed3254507a87f8b74a423a0614a9ba1fa04309",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1652,
+              "pace": 28.7
+            },
+            {
+              "label": "metal",
+              "sha256": "7ccd1e1b2a56aa2dc21ae5f2f96de8e11a24c42be2783355c1c563770750ad4c",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1651,
+              "pace": 29.98
+            }
+          ]
+        },
+        {
+          "name": "attract-demo-late",
+          "dump": 55,
+          "note": "demo, 1650 flips in: Blinx between the wooden doors, dust effects, DEMO logo",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1651,
+            "why": "the metal reference's (golden run 20261204-223741-metal-attract); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "82ae4ab91550a2333ed719926a194b72ff86610f5adb498684552946a5b7e703",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1652,
+              "pace": 29.4
+            },
+            {
+              "label": "metal",
+              "sha256": "0b9af69ac9f2127c2f82d68d2a7df3f3218cf446455d2fc91a2ded1bddfcdf6a",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1651,
+              "pace": 29.99
+            }
+          ]
+        }
+      ],
+      "about": "@attract (src/pad_input.c): START through the logos to the title (h_title02a.sfd), then no input until the title's timer starts the attract demo (demoplay/r01s01demo.dat, stage 1-1 replayed from the game's record). Covers the title movie and its logo, the demo's 3D (models built under model_colors, the far cull draw_distance writes when on, the sphere cull and lens flare the wide mod hooks, idle at 4:3, the focus composite soften wraps, the pad poll diag_clamp follows: demo input comes from the record, never the pad states, so a clamp off or on leaves it alone) and its DEMO logo overlay",
+      "dump_slack_why": "the anchor sat within 1 flip across the Metal runs; 60 leaves room for a host that loads slower",
+      "seconds_why": "bench golden hands seconds to the game as its quit time: Metal runs reached the last frame at ~83 s"
+    },
+    "stage1": {
+      "env": {
+        "RECOMP_SAVE_DIR": "@run",
+        "RECOMP_INPUT_SCRIPT": "@new-game"
+      },
+      "seconds": 60,
+      "anchors": {
+        "first-3d": {
+          "after_flip": 300,
+          "min_batches": 1000,
+          "why": "stage 1-1's first 3D frame (12000+ batches; the menus, shutter and NOW LOADING stay under 40); flip 1013-1015 in Metal runs (2026-12-04)"
+        }
+      },
+      "dump_slack": 40,
+      "frames": [
+        {
+          "name": "stage1-title-menu",
+          "dump": 9,
+          "note": "the title's main menu (New Game, Load Game, Options) over the title movie, 5 flips before the first A; not anchored (the title opens at the same flip in every run) and judged split, as attract-title, since the movie behind follows wall time (the screen the stage_select mod opens its select from when on). The split overlay holds only the logo (the menu text peaks at luma 78-91, under the overlay's 200), so the menu itself is checked by stage1-title-menu-items on the same dump",
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "82e7407c9272b0ed79246a32eafa2eb50ab4bc917ff7c67f40d0387f6787ef8e",
+              "size": [
+                640,
+                480
+              ]
+            },
+            {
+              "label": "metal",
+              "sha256": "b611efd0254b606106263de6df1201ad3faa2705e8e77729d8b49de7058b1cc9",
+              "size": [
+                640,
+                480
+              ]
+            }
+          ],
+          "split": {
+            "why": "the title movie (h_title02a.sfd) behind the logo runs on wall time, so its frame at a fixed flip moves from run to run: native Windows D3D11 runs (2026-12-23) landed it 2 to ~15 flips (1 to 7 movie frames) off the reference; the logo, copyright and menu over it do not move",
+            "panel": {
+              "rects": [
+                [
+                  104,
+                  60,
+                  456,
+                  210
+                ],
+                [
+                  184,
+                  280,
+                  272,
+                  96
+                ]
+              ],
+              "rects_are": "the BLiNX logo with ONLY ON XBOX and the copyright line; New Game, Load Game and Options",
+              "max_channel_mae": 12.0,
+              "max_bad_fraction": 0.45,
+              "max_tile_bad_fraction": 1.0
+            },
+            "overlay": {
+              "max_spread": 8,
+              "min_luma": 200,
+              "min_pixels": 2000,
+              "max_bad_fraction": 0.02
+            },
+            "background": {
+              "max_channel_mae": 25.0,
+              "max_bad_fraction": 0.8,
+              "max_tile_bad_fraction": 1.0,
+              "min_luma_std": 10,
+              "new_view_min_mae": 25.0
+            },
+            "limits_why": "panel and background limits from five native Windows D3D11 runs on 624aa5c3 (2026-12-23): the worst, 7 movie frames off, gave panel bad 24.8% against the d3d11 reference and 31% against the metal one (run 20261223-200104, mae up to 8.7) (the menu bars and the logo's gaps are translucent over the movie) and background mae 8.3/6.7/13.7 bad 34.8%; overlay (the logo's opaque bright pixels) bad up to 0.46% at its anti-aliased edges. The overlay is the strict check; the panel catches a missing menu or logo, the background's luma floor a black or flat frame"
+          }
+        },
+        {
+          "name": "stage1-title-menu-items",
+          "dump": 9,
+          "note": "the title's main menu alone (New Game, Load Game, Options; x 184-455, y 280-375), on the same dump as stage1-title-menu, whose split overlay sees only the logo: everything else is masked and the menu rows are held tightly, at a pixel tolerance that lets the movie show through the translucent bars. Catches a missing menu (bad 5.7%) or a missing row (Options removed: 1.93%). Known gaps: a swapped item's text (Load Game showing Options: bad 0.27%) and a wrong highlight would still pass",
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "82e7407c9272b0ed79246a32eafa2eb50ab4bc917ff7c67f40d0387f6787ef8e",
+              "size": [
+                640,
+                480
+              ]
+            },
+            {
+              "label": "metal",
+              "sha256": "b611efd0254b606106263de6df1201ad3faa2705e8e77729d8b49de7058b1cc9",
+              "size": [
+                640,
+                480
+              ]
+            }
+          ],
+          "masks": [
+            {
+              "rect": [
+                0,
+                0,
+                640,
+                280
+              ],
+              "why": "outside the menu rows: the logo is stage1-title-menu's overlay, the movie runs on wall time"
+            },
+            {
+              "rect": [
+                0,
+                376,
+                640,
+                104
+              ],
+              "why": "outside the menu rows: the logo is stage1-title-menu's overlay, the movie runs on wall time"
+            },
+            {
+              "rect": [
+                0,
+                280,
+                184,
+                96
+              ],
+              "why": "outside the menu rows: the logo is stage1-title-menu's overlay, the movie runs on wall time"
+            },
+            {
+              "rect": [
+                456,
+                280,
+                184,
+                96
+              ],
+              "why": "outside the menu rows: the logo is stage1-title-menu's overlay, the movie runs on wall time"
+            }
+          ],
+          "pixel_tol": 40,
+          "max_channel_mae": 1.0,
+          "max_bad_fraction": 0.01,
+          "max_tile_bad_fraction": 0.3,
+          "limits_why": "the movie behind the translucent bars moves from run to run (wall time); at tol 40 real D3D11 and Metal runs (2026-12-23) gave 0.0% bad, the worst (20261223-200104, 7 movie frames off) 0.34% with a 17.8% tile; mutations of the reference: Options row removed 1.93%, no menu 5.7%"
+        },
+        {
+          "name": "stage1-loading",
+          "dump": 16,
+          "note": "52 flips before the stage: the shutter closed over the loading (the loading frame gfx_shutter draws)",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1014,
+            "why": "the metal reference's (golden run 20261204-223904-metal-stage1); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "d07d72f921271904326a9f5c169b5c76b313699b0e12946bf84c4a9bc44fab00",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012
+            },
+            {
+              "label": "metal",
+              "sha256": "c86929a7a539a914cc0b8600bb2b8a143eb0b8f8b8cc52297def7b9544f6c9af",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014
+            }
+          ]
+        },
+        {
+          "name": "stage1-shutter",
+          "dump": 17,
+          "note": "8 flips in: the shutter opening over stage 1-1, the START emblem on it (gfx_shutter's records over the 3D frame)",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1014,
+            "why": "the metal reference's (golden run 20261204-223904-metal-stage1); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "9d0483dd8635a3e90d4b1038e00faa45609290a4e5b1e454d6b6cce4197b986a",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012,
+              "pace": 28.75
+            },
+            {
+              "label": "metal",
+              "sha256": "bdde6f0bab1b4acd3d44d1b551616c7ba1630d31a6d1054280f999b0b8e30aca",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014,
+              "pace": 28.46
+            }
+          ]
+        },
+        {
+          "name": "stage1-start",
+          "dump": 18,
+          "note": "'Time sweep begins!' over the drop beam, HUD on; the banner waits for A",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1014,
+            "why": "the metal reference's (golden run 20261204-223904-metal-stage1); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "506c140dff21b7db45e6582853b09c460e44066d7a4b3798f35a282f00fb5d65",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012,
+              "pace": 29.83
+            },
+            {
+              "label": "metal",
+              "sha256": "3281561eaa0aae5cc5b0bc00f184fbb005ab4b6783bf9dc99a1d24a69e7d4cd0",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014,
+              "pace": 29.83
+            }
+          ]
+        },
+        {
+          "name": "stage1-objective",
+          "dump": 19,
+          "note": "'Defeat all the time monsters!' after the first A",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1014,
+            "why": "the metal reference's (golden run 20261204-223904-metal-stage1); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "fa526ee1b4406dcf8b04b0a60ed55a0e5310fd97c1cb675084bec9a52c3e5680",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012,
+              "pace": 29.91
+            },
+            {
+              "label": "metal",
+              "sha256": "e0e5859dba203e4f22232b19c9f0ed87b5afc5b9ac456d1543f3767fd5db5951",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014,
+              "pace": 29.91
+            }
+          ]
+        },
+        {
+          "name": "stage1-play",
+          "dump": 22,
+          "note": "stage 1-1 play, ~80 flips after Blinx lands and before the stick: HUD (hearts, Time, crystals), the plaza and its lamps; Blinx idle",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1012,
+            "why": "the d3d11 reference's (bench run 20261223-194637, native Windows); each reference carries its run's anchor_flip. The metal reference was re-recorded for the 854adcc route (golden run 20261223-202517-metal-stage1)"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "6265bab47f691239f923929bb53b81cbc0331aaeaaead3d458e5887ec6ed0113",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012,
+              "pace": 29.96
+            },
+            {
+              "label": "metal",
+              "sha256": "f074fe203099155f97c351cf1497214c8a34267cbaf50f94d394b82505a25266",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014,
+              "pace": 29.84
+            }
+          ]
+        },
+        {
+          "name": "stage1-run",
+          "dump": 24,
+          "note": "about 10 flips after the diagonal run stops: where Blinx stands after 60 flips at the stick's corner (diag_clamp on would stop him short)",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1012,
+            "why": "the d3d11 reference's (bench run 20261223-194637, native Windows); each reference carries its run's anchor_flip"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "95982df28620978327427d5b3417d0c2c78b0a129469f806af921fb6372a8beb",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012,
+              "pace": 29.97
+            },
+            {
+              "label": "metal",
+              "sha256": "bf3fb2e36ad2c6fea12258a317bd58a1709b7aef706a244881e2025834f90b6f",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014,
+              "pace": 29.88
+            }
+          ]
+        },
+        {
+          "name": "stage1-idle",
+          "dump": 30,
+          "note": "stage 1-1, ~370 flips after the run: Blinx standing where the run left him, the timer later; the time monsters and lamp effects animate",
+          "anchor": {
+            "event": "first-3d",
+            "ref_flip": 1012,
+            "why": "the d3d11 reference's (bench run 20261223-194637, native Windows); each reference carries its run's anchor_flip. The metal reference was re-recorded for the 854adcc route (golden run 20261223-202517-metal-stage1)"
+          },
+          "references": [
+            {
+              "label": "d3d11",
+              "sha256": "b94f76f207dc5f65fa3fc5b22d1b09b4a6d26ccf80ab69c8ab5bb32485c20642",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1012,
+              "pace": 29.99
+            },
+            {
+              "label": "metal",
+              "sha256": "cb89e49141c97d39d143b3b07367825417c5d212bb229860e6f1b775e53477cf",
+              "size": [
+                640,
+                480
+              ],
+              "anchor_flip": 1014,
+              "pace": 29.94
+            }
+          ]
+        }
+      ],
+      "about": "The front door from an empty hdd and save dir: title, START, the main menu, New Game, the first data box (DATA BOX SELECT, Saving data), the prologue movie pr_a01.sfd skipped with A, the shutter closing, NOW LOADING, stage 1-1 (rd11.mit) and its shutter opening, 'Time sweep begins!', A, 'Defeat all the time monsters!', A, Blinx dropped in, then the stick at its up-right corner for 60 flips and no input after (@new-game, src/pad_input.c). The menus count polls (one a flip there); from rd11.mit's open the waits count flips (wait flips), so the load's stall cannot move a press. Covers the main menu stage_select hooks, the shutter and its loading frame (gfx_shutter, the wide mod's third hook), the stage's models (model_colors), the HUD, the far and sphere culls (and gfx_lens_flare wherever the stage queues a flare), the focus composite (soften) and a diagonal run at the stick's corner, whose 1.69x speed sets where Blinx stops (diag_clamp, off in stock)",
+      "dump_slack_why": "the anchor moved by 2 flips across the Metal runs; 40 leaves room for a host whose taps through the data box take another 30-poll period",
+      "seconds_why": "Metal runs reached the last frame at ~43 s (more now with the stick segment); bench golden quits the game at seconds"
+    }
+  }
+}

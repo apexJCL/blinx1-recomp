@@ -57,6 +57,10 @@
  *   wait until T                 until T seconds after the first pad poll
  *                                (done at once if T has passed)
  *   wait polls N                 N more polls of the pad (about one a frame)
+ *   wait flips N                 until the title has flipped N more times:
+ *                                a load's wall-clock polls do not count, so
+ *                                a press after one lands at the same flip
+ *                                on every host
  *   wait mem ADDR == V           until the 32-bit guest dword at ADDR is V
  *   wait mem ADDR != V           ... is not V (ADDR, V: C numbers, 0x ok)
  *   tap BUTTON [every P] until COND
@@ -154,18 +158,44 @@ extern void (*xbox_FileOpenHook)(const char *guest_path, uint32_t status);
 /* The intro, as seen on macOS (RECOMP_TRACE=input lists the opens): the
  * Microsoft logo (movie\microsoft.sfd), the Artoon logo (artoon001.sfd),
  * the opening (op01.sfd), then the title (h_title02a.sfd, title.adx). One
- * START in the logos skips the lot to the title, and START on the title
- * opens its menu (h_title01a.sfd), so the taps stop when the title opens.
+ * START in the logos skips the lot to the title, so the taps stop when the
+ * title opens. (START on the title shows its main menu, which opens no file;
+ * A on New Game opens DATA BOX SELECT, h_title01a.sfd.)
  * Left alone, the title starts the attract demo (demoplay\r01s01demo.dat,
  * stage 1-1) and then the intro again. */
 #define SKIP_INTRO \
     "wait open microsoft.sfd;" \
     "tap START until open h_title02a.sfd"
 
+/* New Game into stage 1-1 from an empty hdd (the golden scenario stage1).
+ * START on the title shows its main menu (New Game, Load Game, Options);
+ * A on New Game opens DATA BOX SELECT (h_title01a.sfd); A on the first box
+ * saves (gamedata.dat on U:) and plays the prologue (pr_a01.sfd), which A
+ * skips; the shutter closes and stage 1-1 loads (rd11.mit). Its "Time
+ * sweep begins!" and "Defeat all the time monsters!" banners each wait for
+ * A; then Blinx drops in, runs for 60 flips with the stick held at its
+ * up-right corner (the 1.69x speed the diag_clamp mod removes when on) and
+ * stands. The menus count polls, one a flip there; a press while a screen
+ * fades in is dropped, so the menu taps repeat until the file they lead to
+ * opens (the data box drops a varying number while it saves). From the
+ * load on the waits count flips: the load stalls the flips for 130-140 ms,
+ * which adds a wall-clock poll or two (new_poll), so a wait in polls would
+ * land a press a flip or two off from host to host. A scenario's script
+ * must be a preset: the bench passes its env as words, so an inline script
+ * with spaces would not reach the game. */
+#define NEW_GAME \
+    "wait polls 279; START/6p; wait polls 120;" \
+    "tap A every 30p until open h_title01a.sfd; wait polls 120;" \
+    "tap A every 30p until open pr_a01.sfd; wait polls 60;" \
+    "tap A every 30p until open rd11.mit;" \
+    "wait flips 90; A/6p; wait flips 120; A/6p;" \
+    "wait flips 150; LX=32767,LY=32767; wait flips 60; LX=0,LY=0"
+
 static const struct { const char *name, *script; } PRESETS[] = {
     { "skip-intro", SKIP_INTRO },               /* ends idle on the title */
     { "attract",    SKIP_INTRO ";"              /* ... then waits out its timer */
                     "wait open demoplay" },     /* ends with the demo running */
+    { "new-game",   SKIP_INTRO ";" NEW_GAME },  /* ends idle in stage 1-1 */
 };
 
 /* ── clock ─────────────────────────────────────────────────────────────── */
@@ -234,13 +264,13 @@ typedef struct { double t; int button; int value; long poll; } Event;
  * that many port-0 polls later (BUTTON/Np). */
 typedef struct { int button; int value; double dur; long dpolls; } Act;
 
-enum { S_ACTS, S_WAIT_SECS, S_WAIT_UNTIL, S_WAIT_POLLS, S_WAIT_COND, S_TAP, S_POKE, S_KEY };
+enum { S_ACTS, S_WAIT_SECS, S_WAIT_UNTIL, S_WAIT_POLLS, S_WAIT_FLIPS, S_WAIT_COND, S_TAP, S_POKE, S_KEY };
 enum { C_OPEN, C_MEM };     /* the condition of a wait / tap: open TEXT, mem ADDR OP V */
 typedef struct {
     int    kind;
     double secs;            /* wait SECS; tap period */
     long   ppolls;          /* tap period in polls (every Np), 0 if in seconds */
-    long   polls;           /* wait polls N */
+    long   polls;           /* wait polls N; wait flips N */
     int    cond;            /* C_OPEN or C_MEM */
     char  *match;           /* open TEXT, lower case */
     uint32_t addr, val;     /* mem ADDR OP VAL; poke ADDR VAL */
@@ -257,6 +287,7 @@ static Step  *g_steps; static int g_nsteps, g_stepcap;
 static int    g_cur, g_entered;                         /* current step */
 static double g_step_t, g_tap_next;
 static long   g_step_polls, g_tap_next_poll;
+static uint32_t g_step_flip;                            /* flips at the step's start */
 static long   g_poll;                                   /* port-0 polls so far */
 
 static char **g_opens; static int g_nopens, g_opencap, g_open_cur;
@@ -521,6 +552,8 @@ static void parse_line(char *e)
             }
         } else if (word(&p, "polls"))
             add_step(S_WAIT_POLLS, text)->polls = strtol(p, NULL, 0);
+        else if (word(&p, "flips"))
+            add_step(S_WAIT_FLIPS, text)->polls = strtol(p, NULL, 0);
         else if (word(&p, "until"))
             add_step(S_WAIT_UNTIL, text)->secs = strtod(p, NULL);
         else if (isdigit((unsigned char)*p) || *p == '.')
@@ -942,6 +975,7 @@ static void run_steps(double t)
             g_entered = 1;
             g_step_t = t;
             g_step_polls = 0;
+            g_step_flip = usb_gamepad_flips();
             g_tap_next = t;
             g_tap_next_poll = g_poll;
             fprintf(stderr, "[INPUT] t=%.3f step %d/%d: %s\n",
@@ -961,6 +995,7 @@ static void run_steps(double t)
         case S_WAIT_SECS:  done = t - g_step_t >= s->secs; break;
         case S_WAIT_UNTIL: done = t >= s->secs; break;
         case S_WAIT_POLLS: done = g_step_polls++ >= s->polls; break;
+        case S_WAIT_FLIPS: done = (long)(usb_gamepad_flips() - g_step_flip) >= s->polls; break;
         case S_WAIT_COND:  done = cond_met(s, t); break;
         case S_POKE:
             fprintf(stderr, "[INPUT] t=%.3f poke 0x%08X: 0x%X -> 0x%X\n",

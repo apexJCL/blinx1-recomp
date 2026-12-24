@@ -15,8 +15,9 @@
 /src/recomp/gen.key.json
 /src/recomp/.gen-regenerating
 
-# The pipeline's intermediates.
-/analysis/
+# The pipeline's intermediates. `/analysis/*` rather than `/analysis/`, so
+# the golden hashes below can be negated back in.
+/analysis/*
 
 # Builds, and the packaging build trees (anchored: a change named
 # openspec/changes/build-*/ is not one).
@@ -100,6 +101,13 @@ __pycache__/
 .DS_Store
 
 # --- this game ---
+
+# analysis/ is per-worktree scratch, except the golden-frame hashes
+# (golden.json); the reference frames in analysis/golden/frames/ are game
+# output and stay local.
+!analysis/golden/
+analysis/golden/*
+!analysis/golden/golden.json
 # Your own options and launcher settings in a developer checkout (the
 # defaults are packaging/config.default.toml).
 /config/config.toml

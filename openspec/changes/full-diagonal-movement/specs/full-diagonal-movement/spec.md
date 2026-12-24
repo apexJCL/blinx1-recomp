@@ -1,8 +1,9 @@
 ## ADDED Requirements
 
 ### Requirement: Square sticks are opt-in
-`input.pad_square_left` and `input.pad_square_right` SHALL default to off.
-With both off, the pad setup SHALL equal the identity, and the guest pad
+`input.pad_square_left` and `input.pad_square_right` SHALL default to off
+in the toolkit. A game's packaged config MAY turn one on (BLiNX 1 turns on
+`input.pad_square_left`). With both off, the pad setup SHALL equal the identity, and the guest pad
 SHALL be bit for bit what it was before the change.
 
 #### Scenario: Default

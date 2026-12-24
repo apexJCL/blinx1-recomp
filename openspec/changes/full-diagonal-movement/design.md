@@ -76,8 +76,13 @@ build. The keyboard already reaches the corner (`INPUT_DIAGONAL_FULL`).
 ### D6. BLiNX 1's default
 The official PC release turns the squared deadzone on by default. Turning
 on `input.pad_square_left` in BLiNX 1's `packaging/config.default.toml`
-would change the stock feel of the port, so it is left to the user. The
-spike leaves it off.
+changes the stock feel of the port, so it was left to the user, and the
+spike left it off. Decision (the user, 2026-12-23): on. A round pad's full
+diagonal then runs 1.69x as fast as straight, as the original pad's square
+gate and the keyboard do; the "Clamp diagonal speed" mod still caps it for
+players who want BLiNX 2's feel. Only BLiNX 1's packaged config turns it
+on: the toolkit default stays off for every other game, and scripted input
+(goldens) is unmapped either way.
 
 ## Risks
 

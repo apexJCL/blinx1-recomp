@@ -45,9 +45,9 @@ diagonal is no faster than a cardinal on any gate. It needs no change.
   - the `[INPUT] pad map:` line names them.
 - Docs (`docs/runtime/config.md`, `src/input/README.md`) and a
   `tests/pad_map` case.
-- BLiNX 1 needs no code change, only a config value. Whether its packaged
-  `config.default.toml` should turn on `input.pad_square_left` is a
-  product call (see design).
+- BLiNX 1 needs no code change, only a config value. Its packaged
+  `config.default.toml` turns on `input.pad_square_left` (the user,
+  2026-12-23; see design D6).
 
 ## Impact
 

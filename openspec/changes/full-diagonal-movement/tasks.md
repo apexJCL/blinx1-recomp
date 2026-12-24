@@ -26,4 +26,4 @@
 ## 4. Follow-ups
 
 - [x] 4.1 `cat/docs/env.md` rows for the two env keys (cat `docs/fdm-env` b4ef3d68)
-- [ ] 4.2 Decide whether BLiNX 1's `config.default.toml` turns `input.pad_square_left` on
+- [x] 4.2 Decide whether BLiNX 1's `config.default.toml` turns `input.pad_square_left` on: on (the user, 2026-12-23). `packaging/config.default.toml` has carried `pad_square_left = true` since 35c326c (2026-11-05); `scripts/test_config_default.py` pins it. The toolkit default stays off, so other games keep the round stick. Goldens are unaffected: their pad scripts (`RECOMP_INPUT_SCRIPT`, the `@new-game` preset) feed the guest through the USB pad layer, outside the pad map (D5)

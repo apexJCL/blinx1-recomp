@@ -102,8 +102,8 @@ patch = [{ offset = 0xE46A1, from = 0x7D, to = 0xEB }]
 # `blinx1 pins refresh` prints the newest release. v0.27.0 is the first
 # release that knows the android target, its setup and the wizard's
 # Android card.
-tag = "v0.28.0"
-commit = "08c99a3aa36ff86ca15f297b58ca379abe01bde2"
+tag = "v0.29.0"
+commit = "c6e9b27084e7507a32a9487ebc7c92e4e0670f69"
 url = "https://github.com/apexJCL/xboxrecomp-cli.git"
 
 [toolkit]
@@ -119,9 +119,11 @@ url = "https://github.com/apexJCL/xboxrecomp.git"
 # blinx2-v0.17.5 brings the lifter's zero-flag join fix (the Dust
 # Keeper's start spots; gen regenerates with it), wheels and joysticks,
 # and the GLES warm-up and present work for phones.
-tag = "blinx2-v0.17.5"
+# blinx2-v0.18.0 merges upstream v0.19.0 and adds the touch layout
+# editor, deflated saves zips and cross-host determinism.
+tag = "blinx2-v0.18.0"
 branch = "blinx2/portability"
-commit = "f3ed095e43101f2f453abc004551174ecd2b7bd7"
+commit = "7fe42b1da4daeea3fd0804def4da139795d7191b"
 
 [toolchain]
 # The llvm-mingw release the windows target cross-compiles with, on every host.
@@ -177,7 +179,16 @@ extra_sections = ["D3D", "D3DX", "XGRPH", "DSOUND", "PSGSFD00", "PSGSFD_I", "PSG
 hook_functions = ["name:gfx_sphere_visible", "name:gfx_lens_flare", "name:gfx_model_build",
                   "name:gfx_shutter"]
 
+[input]
+# The pad layer's presets (src/pad_input.c): a golden scenario names one,
+# since bench golden passes its env as words and a script with spaces
+# would not survive.
+script_env = "RECOMP_INPUT_SCRIPT"
+presets = ["@skip-intro", "@attract", "@new-game"]
+
 [golden]
+json = "analysis/golden/golden.json"
+frames = "analysis/golden/frames"
 # The model_colors mod's on is the reference (the hardware captures,
 # The tracker item), and it reports itself idle to the mods= token, so a golden
 # run is refused when it is off instead.
