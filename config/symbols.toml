@@ -1,0 +1,740 @@
+# symbols.toml: BLiNX 1's symbol map, the names we have learnt for game
+# addresses in the reference release (the dump game.toml's [fingerprint]
+# names). The CLI's docs/symbols.md has the format; BLiNX 2's map
+# (blinx2-recomp config/symbols.toml) has the same rules.
+#
+# Names here reach the generated code: a function's name becomes its C
+# identifier in gen, its note goes in the doc block, and a global's name
+# comments the lines that use its address. config/names.toml holds the
+# names the hand-written code uses (XBR_FN and friends); the CLI adds those
+# to this map too, so they are not repeated here, and
+# scripts/test_symbols.py fails when the two files name one address
+# differently.
+#
+# One [[symbol]] table per address, sorted by address:
+#   addr     the guest VA (0x%08X, uppercase hex).
+#   name     <prefix>_<what it does>, lowercase snake case, unique.
+#   kind     "function" | "global" | "field" | "label".
+#   note     what it is, or what we saw it do.
+#   source   where it was learnt: the openspec change or doc, the tracker
+#            item, or "cross-match BLiNX 2 0xADDR" for a name carried from
+#            BLiNX 2 by the cross-game matcher (python -m
+#            xboxrecomp_cli.cross_match; high-confidence pairs only).
+#   tier     optional: "likely" or "guess" when the evidence is short of
+#            certain (absent means exact); the note then starts with the
+#            tier, and a guess's name ends in _guess (BLiNX 2's openspec
+#            change game-names, design D2).
+#
+# Prefixes as in BLiNX 2: nj_ Ninja, lib_ XDK and C runtime, d3d_, pb_,
+# snd_, sys_, pad_, fmv_, gfx_, cam_, stage_, ent_, hud_, menu_, evt_, tc_.
+# A name changes only with a new source: a wrong name is worse than sub_.
+
+[[symbol]]
+addr = 0x00045BC0
+name = "cam_stick_look_offset"
+kind = "function"
+note = "Turns the stick into the look offset at 0x9ECE34/38"
+source = "openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x00076B60
+name = "pad_edge_repeat_update"
+kind = "function"
+note = "Per-pad edge and auto-repeat bits for buttons and stick directions; menus read the stick through it"
+source = "openspec/changes/full-diagonal-movement/design.md"
+
+[[symbol]]
+addr = 0x00076E20
+name = "pad_xapi_read"
+kind = "function"
+note = "XAPI pad read: normalises each axis, 0.25 per-axis deadzone, floats at pad state +0x14..+0x20"
+source = "openspec/changes/full-diagonal-movement/design.md;openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x00077090
+name = "lib_xbutil_find_media_file"
+kind = "function"
+tier = "likely"
+note = "likely: The XDK samples' media-file finder: tries the path under the media folder and prints a not-found message when it fails"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x00078A90
+name = "menu_title_update"
+kind = "function"
+note = "Title screens state function: PRESS START, main menu, unused stage select"
+source = "openspec/changes/archive/2026-12-03-stage-select-mod/proposal.md;the tracker item"
+
+[[symbol]]
+addr = 0x0007C9D0
+name = "sys_demoplay_load"
+kind = "function"
+tier = "likely"
+note = "likely: Reads media\\demoplay\\r%02ds%02ddemo.dat for the attract demo"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x0008F7F0
+name = "nj_tree_bounds_compute"
+kind = "function"
+note = "(blinx2 match 0x000320F0, exact 1.00) Walks a model tree and fills each model bounding sphere (called on area load)"
+source = "cross-match blinx2 0x000320F0; the tracker item"
+
+[[symbol]]
+addr = 0x0008FCD0
+name = "gfx_sys_textures_load"
+kind = "function"
+tier = "likely"
+note = "likely: Creates media\\sys_white.dds and sys_black.dds textures (D3DXCreateTextureFromFileA)"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x00091370
+name = "gfx_mtx_copy"
+kind = "function"
+note = "Copies a 4x4 matrix; a null src or dst means the current matrix held in XMM4-7 (read from gen)"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x00091460
+name = "gfx_mtx_multiply"
+kind = "function"
+note = "4x4 matrix multiply; builds modelview 0x3AE660 = view 0x3AE620 x world"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x00091D40
+name = "hud_2d_queue_prim"
+kind = "function"
+note = "Queues a 2D primitive (4-vertex quads) as records at hud_2d_queue_ptr"
+source = "openspec/changes/archive/2026-12-02-wide-frame/design.md;openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x00092360
+name = "gfx_vertex_shader_assemble"
+kind = "function"
+tier = "likely"
+note = "likely: XGAssembleShader then CreateVertexShader; prints 'Failed to assemble %s' on error"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x00092470
+name = "cam_build_projection"
+kind = "function"
+note = "Builds the projection at 0x3AE6A0 (fov, -4/3, near 1, far 2048) and sets the transform"
+source = "openspec/changes/hor-cull/design.md;openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x00093270
+name = "gfx_pixel_shader_assemble"
+kind = "function"
+tier = "likely"
+note = "likely: XGAssembleShader then CreatePixelShader; prints 'Failed to assemble %s' on error"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x00094660
+name = "gfx_render_state_reset"
+kind = "function"
+note = "Resets the 2D queue and render state; clears the far-cull flag 0x3AE708"
+source = "openspec/changes/archive/2026-12-02-wide-frame/design.md;openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x00094800
+name = "hud_2d_queue_reset"
+kind = "function"
+note = "Resets the 2D record queue (hud_2d_queue_ptr) and related draw state"
+source = "openspec/changes/archive/2026-12-02-wide-frame/design.md"
+
+[[symbol]]
+addr = 0x00094850
+name = "gfx_dds_texture_load"
+kind = "function"
+tier = "likely"
+note = "likely: Creates a texture from media\\%s.dds (and its _bump.dds) through D3DX"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x00096B20
+name = "gfx_mtx_stack_store"
+kind = "function"
+note = "Stores the current matrix into the matrix stack entry [0x9EC460] at 0x3A05F0 (read from gen)"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x0009BF20
+name = "gfx_sprite3d_draw"
+kind = "function"
+note = "Places a sprite in 3D using projection _11 * 320; entry stub falling into 0x9BF3A"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x0009BF3A
+name = "gfx_sprite3d_draw_body"
+kind = "function"
+note = "Body of the 3D sprite placement after the 0x9BF20 entry; reads projection _11"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x0009C6C0
+name = "gfx_bg_model_node_draw"
+kind = "function"
+note = "Model and node draw variant used by the background draw; culls with gfx_sphere_visible"
+source = "openspec/changes/hor-cull/design.md;openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x0009C970
+name = "gfx_model_load_build"
+kind = "function"
+note = "Model load builder; sole caller of gfx_model_build"
+source = "openspec/changes/archive/2026-12-03-model-colors-mod/design.md"
+
+[[symbol]]
+addr = 0x0009CE20
+name = "gfx_model_node_draw"
+kind = "function"
+note = "Model and node draw; calls gfx_sphere_visible and skips the draw when it returns 0"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x000A2440
+name = "gfx_postfx_init"
+kind = "function"
+tier = "likely"
+note = "likely: Assembles the focus shaders (vsFocusOut4, psFocusOut4, psFocus*) and creates their render target textures"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000A2D10
+name = "hud_font_arial16_load"
+kind = "function"
+tier = "likely"
+note = "likely: Loads media\\Fonts\\Arial_16.abc and Arial_16.tga through the XBFont loader"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000A3BF0
+name = "lib_fsqrt"
+kind = "function"
+note = "Float square root of the stack argument; used for stick length"
+source = "openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x000A8F30
+name = "gfx_shutter_queue_quads"
+kind = "function"
+note = "Helper of gfx_shutter that queues textured 2D quads through hud_2d_queue_prim"
+source = "openspec/changes/archive/2026-12-02-wide-frame/design.md"
+
+[[symbol]]
+addr = 0x000A9CE0
+name = "gfx_loading_screen_static"
+kind = "function"
+note = "Static loading screen: draws the 0x24AFE0 texture twice, polling pads between frames"
+source = "openspec/changes/archive/2026-12-02-wide-frame/tasks.md"
+
+[[symbol]]
+addr = 0x000BBBC0
+name = "hud_sjis_font_load"
+kind = "function"
+tier = "likely"
+note = "likely: Creates the media\\sjismsgo16.dds font texture"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000BBEC0
+name = "hud_perf_meter_draw"
+kind = "function"
+tier = "likely"
+note = "likely: Debug GPU%5.1f%% and CPU%5.1f%% load meters"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000BC580
+name = "stage_load"
+kind = "function"
+note = "Stage loader: sets the stage index 0x512CAC and opens the stage files"
+source = "openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x000BDCBC
+name = "gfx_background_draw_culled"
+kind = "function"
+note = "Background draw entry that sets the far-cull flag 0x3AE708 for some stages"
+source = "openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x000BF100
+name = "stage_draw"
+kind = "function"
+note = "Stage draw; sets the far-cull flag 0x3AE708 for stage indices 20-22 and 28-30"
+source = "openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x000C05B0
+name = "fmv_shaders_create"
+kind = "function"
+tier = "likely"
+note = "likely: Assembles the movie vertex shaders (MovieVS2D, MovieVS3D) and sets up Sofdec's frame effects (mwPlyInitSfdFx)"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000CD420
+name = "sys_stage_sections_load"
+kind = "function"
+tier = "likely"
+note = "likely: XLoadSection of the stage's model and map sections (MDL*, MAP*) from stage_load"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000CD870
+name = "sys_stage_sections_free"
+kind = "function"
+tier = "likely"
+note = "likely: XFreeSection of the stage's model and map sections"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000D2860
+name = "ent_player_find_in_range"
+kind = "function"
+note = "Returns the player object within a given distance of a point, else 0"
+source = "openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x000D3D50
+name = "ent_player_update"
+kind = "function"
+note = "Player update: stick to run speed at +0x30, heading, velocity, shake-free lock timers"
+source = "openspec/changes/full-diagonal-movement/design.md;openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x000DA8D0
+name = "ent_player_lock_start"
+kind = "function"
+note = "Starts the player locked state: sets the countdown at +0x62 (300 from 0xC2900)"
+source = "openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x000DE7E0
+name = "gfx_shadow_shaders_create"
+kind = "function"
+tier = "likely"
+note = "likely: Assembles the shadow shaders (ShadowVS, FadeShadowPS, CnstShadowPS)"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000E8920
+name = "gfx_eye_facing_matrix_build"
+kind = "function"
+note = "(blinx2 match 0x001F7FB0, exact 1.00) Builds a basis from the eye and two points, used for the eye-facing quads of sub_001F73C0"
+source = "cross-match blinx2 0x001F7FB0; the tracker item"
+
+[[symbol]]
+addr = 0x000EDF10
+name = "gfx_wave_shaders_create"
+kind = "function"
+tier = "likely"
+note = "likely: Assembles the wave shaders (WaveVS, WavePS_*)"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000F0960
+name = "lib_xbfont_create"
+kind = "function"
+tier = "likely"
+note = "likely: The XDK samples' font loader: reads a font file, checks its version, creates its texture and vertex buffer"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000F1300
+name = "snd_dsp_image_load"
+kind = "function"
+tier = "likely"
+note = "likely: Reads the DSP image file and downloads it to DirectSound (DownloadEffectsImage); prints an open error when the file is missing"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000F13F0
+name = "snd_dsp_init"
+kind = "function"
+tier = "likely"
+note = "likely: DirectSoundCreate, then loads media\\dsp.bin through snd_dsp_image_load"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x000F34B0
+name = "lib_xget_audio_flags"
+kind = "function"
+note = "(blinx2 match 0x00298467, exact 1.00) XDK audio settings getter: reads the audio setting and adjusts it by XGetAVPack"
+source = "cross-match blinx2 0x00298467; the tracker item"
+
+[[symbol]]
+addr = 0x000F35B6
+name = "lib_main_thread_entry"
+kind = "function"
+note = "(blinx2 match 0x0029A166, exact 1.00) guest main thread body between the thread routine and the main loop sub_0005F960"
+source = "cross-match blinx2 0x0029A166; the tracker item"
+
+[[symbol]]
+addr = 0x000F536D
+name = "lib_suspend_thread"
+kind = "function"
+note = "(blinx2 match 0x00297F3D, order 1.00) XAPI SuspendThread; idle workers suspend themselves through it"
+source = "cross-match blinx2 0x00297F3D; the tracker item"
+
+[[symbol]]
+addr = 0x000F54B8
+name = "lib_thread_start_routine"
+kind = "function"
+note = "(blinx2 match 0x002980E7, exact 1.00) XAPI thread routine: receives the PsCreateSystemThreadEx ctx and calls it"
+source = "cross-match blinx2 0x002980E7; the tracker item"
+
+[[symbol]]
+addr = 0x000F5550
+name = "lib_create_thread"
+kind = "function"
+note = "XAPI CreateThread; the XBE entry calls it to create the guest main thread (PsCreateSystemThreadEx)"
+source = "XbSymbolDatabase 20eced5 scan (config/symbols.xbsdb.toml)"
+conflict = "was lib_xapi_startup (cross-match blinx2 0x0029817F, which was misnamed): XbSymbolDatabase matches CreateThread"
+
+[[symbol]]
+addr = 0x000F8279
+name = "d3d_dx_matrix_inverse"
+kind = "function"
+note = "(blinx2 match 0x0029E736, exact 1.00) D3DXMatrixInverse (stdcall out, pdet, m; ret 0xC): cofactor 4x4 inverse, stores det if pdet, finite check of 1/det; cam_projection_setup calls it"
+source = "cross-match blinx2 0x0029E736; the tracker item"
+
+[[symbol]]
+addr = 0x000F86E8
+name = "d3d_matrix_perspective_fov"
+kind = "function"
+note = "Builds a perspective matrix (out, fov, aspect, near, far)"
+source = "openspec/changes/hor-cull/design.md;openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x001263A0
+name = "gfx_matrix_load_xmm"
+kind = "function"
+note = "(blinx2 match 0x002D4BD0, exact 1.00) loads the matrix at eax into xmm4-7 (sub_0003F940 with ecx == 0)"
+source = "cross-match blinx2 0x002D4BD0; the tracker item"
+
+[[symbol]]
+addr = 0x001263B0
+name = "gfx_matrix_identity_xmm"
+kind = "function"
+note = "(blinx2 match 0x002D4BE0, exact 1.00) Loads the identity matrix into xmm4..xmm7, the XMM current matrix"
+source = "cross-match blinx2 0x002D4BE0; the tracker item"
+
+[[symbol]]
+addr = 0x001263E0
+name = "gfx_matrix_store_xmm"
+kind = "function"
+note = "(blinx2 match 0x002D4C10, exact 1.00) stores xmm4-7 to the matrix at ecx (sub_0003F940 with eax == 0)"
+source = "cross-match blinx2 0x002D4C10; the tracker item"
+
+[[symbol]]
+addr = 0x00126450
+name = "gfx_matrix_rotate_x_sincos_xmm"
+kind = "function"
+note = "(blinx2 match 0x002D4C80, exact 1.00) Rotates the XMM current matrix about X from (sin, cos) args: mixes rows xmm5 and xmm6; only caller gfx_matrix_rotate_x_xmm"
+source = "cross-match blinx2 0x002D4C80; the tracker item"
+
+[[symbol]]
+addr = 0x00126480
+name = "gfx_matrix_translate_xmm"
+kind = "function"
+note = "(blinx2 match 0x002D4CB0, exact 1.00) Translates the XMM current matrix (xmm4..xmm7) by the vec3 argument"
+source = "cross-match blinx2 0x002D4CB0; the tracker item"
+
+[[symbol]]
+addr = 0x001266C0
+name = "gfx_matrix_trig_init"
+kind = "function"
+note = "(blinx2 match 0x002D4E60, exact 1.00) Sets the angle-to-sine-table constants (651.9 = 4096 / 2pi) used by the matrix rotations"
+source = "cross-match blinx2 0x002D4E60; the tracker item"
+
+[[symbol]]
+addr = 0x00126D90
+name = "lib_crt_pow"
+kind = "function"
+note = "(blinx2 match 0x002D675C, exact 1.00) CRT pow, args and result on the x87 stack; the walk uses it for speed decay"
+source = "cross-match blinx2 0x002D675C; the tracker item"
+
+[[symbol]]
+addr = 0x00129034
+name = "lib_crt_getptd"
+kind = "function"
+note = "(blinx2 match 0x002D8149, exact 1.00) CRT per-thread data block getter (allocates 0x88 bytes on first use); +0x14 is the rand seed"
+source = "cross-match blinx2 0x002D8149; the tracker item"
+
+[[symbol]]
+addr = 0x0012917F
+name = "lib_crt_thread_exit"
+kind = "function"
+note = "(blinx2 match 0x002D8294, exact 1.00) CRT exit path of a thread; frees its per-thread data"
+source = "cross-match blinx2 0x002D8294; the tracker item"
+
+[[symbol]]
+addr = 0x0012929E
+name = "lib_crt_security_error_handler"
+kind = "function"
+tier = "likely"
+note = "likely: The C runtime's buffer-overrun report"
+source = "openspec/changes/game-names (strings and callees reviewed); the tracker item"
+
+[[symbol]]
+addr = 0x00135D60
+name = "d3d_set_transform"
+kind = "function"
+note = "(blinx2 match 0x002E0B90, exact 1.00) D3DDevice_SetTransform; state 0 = view"
+source = "cross-match blinx2 0x002E0B90; the tracker item"
+
+[[symbol]]
+addr = 0x00135F80
+name = "d3d_set_vertical_blank_callback"
+kind = "function"
+note = "(blinx2 match 0x002E0D90, exact 1.00) D3DDevice_SetVerticalBlankCallback; stores the callback at device+0x1DB8"
+source = "cross-match blinx2 0x002E0D90; the tracker item"
+
+[[symbol]]
+addr = 0x00136D50
+name = "d3d_begin_visibility_test"
+kind = "function"
+note = "(blinx2 match 0x002E1C80, exact 1.00) D3DDevice_BeginVisibilityTest"
+source = "cross-match blinx2 0x002E1C80; the tracker item"
+
+[[symbol]]
+addr = 0x00136DF0
+name = "d3d_end_visibility_test"
+kind = "function"
+note = "(blinx2 match 0x002E1D20, exact 1.00) D3DDevice_EndVisibilityTest"
+source = "cross-match blinx2 0x002E1D20; the tracker item"
+
+[[symbol]]
+addr = 0x00137CA0
+name = "d3d_av_set_display_mode"
+kind = "function"
+note = "(blinx2 match 0x002E6660, calls 0.96) calls AvSetDisplayMode (step loop); halves the pitch for field modes"
+source = "cross-match blinx2 0x002E6660; the tracker item"
+
+[[symbol]]
+addr = 0x00138620
+name = "d3d_swap"
+kind = "function"
+note = "(blinx2 match 0x002E6FE0, exact 1.00) D3DDevice_Swap, called after the frame wait in the main loop"
+source = "cross-match blinx2 0x002E6FE0; the tracker item"
+
+[[symbol]]
+addr = 0x00138820
+name = "d3d_lock"
+kind = "function"
+note = "(blinx2 match 0x002E5B10, exact 1.00) D3D buffer Lock (the vertex buffer data the cull fan writes through)"
+source = "cross-match blinx2 0x002E5B10; the tracker item"
+
+[[symbol]]
+addr = 0x00139120
+name = "d3d_gpu_get_or_newer"
+kind = "function"
+note = "D3D::GpuGetOrNewer; on the swap path: spins on PGRAPH 0x400B10 until the GPU's get position reaches the fence"
+source = "XDK 5558 libraries, exact match (config/symbols.xdk.toml)"
+conflict = "was d3d_kick_pfb_flush (cross-match blinx2 0x002E7E80): xdklib matches D3D::GpuGetOrNewer exactly"
+
+[[symbol]]
+addr = 0x00139240
+name = "d3d_kickoff"
+kind = "function"
+note = "(blinx2 match 0x002E7F30, exact 1.00) D3D KickOff: set the flush bit, spin at 0x002E7F70 until clear, store PUT"
+source = "cross-match blinx2 0x002E7F30; the tracker item"
+
+[[symbol]]
+addr = 0x00139410
+name = "d3d_fence_wait"
+kind = "function"
+note = "(blinx2 match 0x002E8110, calls 0.94) D3D fence wait on *[device+0x30]; the function main.c mirrors the fence for"
+source = "cross-match blinx2 0x002E8110; the tracker item"
+
+[[symbol]]
+addr = 0x0013A0C0
+name = "d3d_map_to_linear_format"
+kind = "function"
+note = "D3D::MapToLinearD3DFORMAT: a swizzled D3DFORMAT's linear counterpart"
+source = "XDK 5558 libraries, exact match (config/symbols.xdk.toml)"
+conflict = "was d3d_format_to_av, noted as mapping D3DFORMAT to the AV format codes (cross-match blinx2 0x002E95B0): xdklib matches D3D::MapToLinearD3DFORMAT exactly"
+
+[[symbol]]
+addr = 0x0013D8B0
+name = "d3d_gpu_isr"
+kind = "function"
+note = "(blinx2 match 0x002EA2E0, exact 1.00) NV2A vblank ISR, vector 3, context 0x002F3BE8"
+source = "cross-match blinx2 0x002EA2E0; the tracker item"
+
+[[symbol]]
+addr = 0x0013DAB0
+name = "d3d_miniport_vblank"
+kind = "function"
+note = "D3D::CMiniport::VBlank; called by the vblank DPC; spins on PMC_INTR_0 bit 24"
+source = "XDK 5558 libraries, exact match (config/symbols.xdk.toml)"
+conflict = "was d3d_vblank_dpc_ack (cross-match blinx2 0x002EA4E0): xdklib matches D3D::CMiniport::VBlank exactly"
+
+[[symbol]]
+addr = 0x0013E260
+name = "d3d_vblank_dpc"
+kind = "function"
+note = "(blinx2 match 0x002EAC90, exact 1.00) D3D vblank DPC (calls sub_002EA4E0)"
+source = "cross-match blinx2 0x002EAC90; the tracker item"
+
+[[symbol]]
+addr = 0x00143B60
+name = "d3d_g_device"
+kind = "global"
+note = "(blinx2 match 0x002F1FC0, global) g_Device; +0 is the pushbuffer push pointer"
+source = "cross-match blinx2 0x002F1FC0; the tracker item"
+
+[[symbol]]
+addr = 0x00146C7C
+name = "d3d_dx_create_texture_from_file_in_memory_ex"
+kind = "function"
+note = "(blinx2 match 0x002F4EBC, exact 1.00) D3DXCreateTextureFromFileInMemoryEx (15 args, ret 0x3c)"
+source = "cross-match blinx2 0x002F4EBC; the tracker item"
+
+[[symbol]]
+addr = 0x0014AC2B
+name = "d3d_dx_jpeg_load"
+kind = "function"
+note = "(blinx2 match 0x002F89C3, exact 1.00) D3DX JPEG image loader (MSVC offset frame)"
+source = "cross-match blinx2 0x002F89C3; the tracker item"
+
+[[symbol]]
+addr = 0x0014BDE5
+name = "d3d_dx_load_image"
+kind = "function"
+note = "(blinx2 match 0x002F9B7D, exact 1.00) D3DX: tries seven image loaders in turn"
+source = "cross-match blinx2 0x002F9B7D; the tracker item"
+
+[[symbol]]
+addr = 0x00153D19
+name = "d3d_dx_cpu_probe"
+kind = "function"
+note = "(blinx2 match 0x00301AB1, exact 1.00) D3DX MMX probe (pushfd/popfd/cpuid)"
+source = "cross-match blinx2 0x00301AB1; the tracker item"
+
+[[symbol]]
+addr = 0x0015A1A8
+name = "d3d_dx_jpeg_idct_mmx"
+kind = "function"
+note = "(blinx2 match 0x00307F41, exact 1.00) D3DX JPEG decoder's MMX IDCT, used when cpuid reports MMX"
+source = "cross-match blinx2 0x00307F41; the tracker item"
+
+[[symbol]]
+addr = 0x00185DFE
+name = "snd_create_sound_buffer"
+kind = "function"
+note = "DSOUND CDirectSound::CreateSoundBuffer (blinx2 0x00333BD1). DirectSoundCreate is 0x0018607F"
+source = "XbSymbolDatabase 20eced5 scan (config/symbols.xbsdb.toml)"
+conflict = "was snd_direct_sound_create (cross-match blinx2 0x00333BD1, which was misnamed): XbSymbolDatabase matches CDirectSound_CreateSoundBuffer"
+
+[[symbol]]
+addr = 0x001863EB
+name = "snd_gp_command_submit"
+kind = "function"
+note = "(blinx2 match 0x003341BE, exact 1.00) DSOUND: builds the GP DMA list, writes command 3 to the doorbell, spins till 0"
+source = "cross-match blinx2 0x003341BE; the tracker item"
+
+[[symbol]]
+addr = 0x001865CC
+name = "snd_gp_command_caller"
+kind = "function"
+note = "(blinx2 match 0x0033439F, exact 1.00) DSOUND caller of sub_003341BE in the boot GP handshake"
+source = "cross-match blinx2 0x0033439F; the tracker item"
+
+[[symbol]]
+addr = 0x001868EB
+name = "snd_dsound_dpc"
+kind = "function"
+note = "(blinx2 match 0x003346BE, exact 1.00) DSOUND DPC: pops the list at dsound+0x4A0, calls each node's handler"
+source = "cross-match blinx2 0x003346BE; the tracker item"
+
+[[symbol]]
+addr = 0x00186F50
+name = "snd_apu_isr_body"
+kind = "function"
+note = "(blinx2 match 0x00334D23, exact 1.00) APU interrupt handler body (reads FEDECMETH/PARAM, unlinks the voice)"
+source = "cross-match blinx2 0x00334D23; the tracker item"
+
+[[symbol]]
+addr = 0x00187E45
+name = "snd_voice_list_insert"
+kind = "function"
+note = "(blinx2 match 0x00335C18, exact 1.00) appends voice+0x54 to a DSOUND list without a linked check (insert at 0x335DB8)"
+source = "cross-match blinx2 0x00335C18; the tracker item"
+
+[[symbol]]
+addr = 0x0018A330
+name = "snd_ep_reset"
+kind = "function"
+note = "(blinx2 match 0x00338103, calls 0.99) DSOUND: writes EPRST (MEM32(0xFE85FFFC) = 1)"
+source = "cross-match blinx2 0x00338103; the tracker item"
+
+[[symbol]]
+addr = 0x0018C3A8
+name = "snd_dsound_static_global"
+kind = "global"
+note = "(blinx2 match 0x0033A178, global) DSOUND global set to 0x00339AA4 by the static initializer sub_003340D7"
+source = "cross-match blinx2 0x0033A178; the tracker item"
+
+[[symbol]]
+addr = 0x00198A00
+name = "pad_deadzone_const_a"
+kind = "global"
+note = "(blinx2 match 0x003DECBC, global) one of the stick deadzone constants"
+source = "cross-match blinx2 0x003DECBC; the tracker item"
+
+[[symbol]]
+addr = 0x003AE620
+name = "cam_view_matrix"
+kind = "global"
+note = "Float 4x4 view matrix; multiplied with world to make the modelview"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x003AE660
+name = "gfx_modelview_matrix"
+kind = "global"
+note = "Float 4x4 modelview, view x world, built by gfx_sphere_visible"
+source = "openspec/changes/hor-cull/design.md"
+
+[[symbol]]
+addr = 0x003AE708
+name = "gfx_far_cull_enable"
+kind = "global"
+note = "Flag: when set gfx_sphere_visible also applies the far cull"
+source = "openspec/changes/hor-cull/design.md;openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x003F09E0
+name = "pad_merged_state"
+kind = "global"
+note = "The global pad state pad_poll_frame fills from the plugged or active pad"
+source = "openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x00512CAC
+name = "stage_index"
+kind = "global"
+note = "u32: current stage index"
+source = "openspec/changes/draw-distance-mod/design.md"
+
+[[symbol]]
+addr = 0x0051A104
+name = "sys_demo_input_flag"
+kind = "global"
+note = "Nonzero: the game reads its pad from the demo or replay record"
+source = "openspec/changes/diagonal-speed-clamp/design.md"
+
+[[symbol]]
+addr = 0x0063EC40
+name = "sys_demo_pad_state"
+kind = "global"
+note = "Pad state filled from the demo or replay record"
+source = "openspec/changes/diagonal-speed-clamp/design.md"

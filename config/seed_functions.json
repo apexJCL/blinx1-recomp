@@ -1,1 +1,130 @@
-[]
+[
+  {
+    "start": "0x0012886E",
+    "source": "translation coverage: code in a gap no function covered (linear sweep, 38 bytes, 10 instructions, in .text); no static caller; a table may still reach it (the CRT's math entries are)"
+  },
+  {
+    "start": "0x0012BC64",
+    "source": "translation coverage: code in a gap no function covered (linear sweep, 256 bytes, 91 instructions, in .text); no static caller; a table may still reach it (the CRT's math entries are)"
+  },
+  {
+    "start": "0x0012BE29",
+    "source": "translation coverage: code in a gap no function covered (linear sweep, 50 bytes, 20 instructions, in .text); no static caller; a table may still reach it (the CRT's math entries are)"
+  },
+  {
+    "start": "0x0012DC68",
+    "source": "translation coverage: code in a gap no function covered (linear sweep, 168 bytes, 49 instructions, in .text); no static caller; a table may still reach it (the CRT's math entries are)"
+  },
+  {
+    "start": "0x00127816",
+    "source": "translation coverage: code in a gap no function covered, .text, 26 bytes, clean decode ending in ret with no data opcodes; Ghidra also starts a function here"
+  },
+  {
+    "start": "0x00127F40",
+    "source": "translation coverage: code in a gap no function covered, .text, 1 byte, clean decode ending in ret with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x0012819A",
+    "source": "translation coverage: code in a gap no function covered, .text, 4 bytes, clean decode ending in ret with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x00128875",
+    "source": "translation coverage: code in a gap no function covered, .text, 31 bytes, clean decode ending in jmp with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x0012B9C3",
+    "source": "translation coverage: code in a gap no function covered, .text, 2 bytes, clean decode ending in a fall into the next function with no data opcodes; reached by jmp at 0x0012BCC2, jmp at 0x0012BD1C"
+  },
+  {
+    "start": "0x0012B9CA",
+    "source": "translation coverage: code in a gap no function covered, .text, 148 bytes, clean decode ending in ret with no data opcodes; reached by dword at .data+0x1B95EE, dword at .data+0x1B9652, dword at .data+0x1B9672, dword at .data+0x1B9692"
+  },
+  {
+    "start": "0x0012BCCC",
+    "source": "translation coverage: code in a gap no function covered, .text, 152 bytes, clean decode ending in jmp with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x0012BDA5",
+    "source": "translation coverage: code in a gap no function covered, .text, 13 bytes, clean decode ending in ret with no data opcodes; reached by dword at .data+0x1B95F2"
+  },
+  {
+    "start": "0x0012E000",
+    "source": "translation coverage: code in a gap no function covered, .text, 6 bytes, clean decode ending in a fall into the next function with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x0012887C",
+    "source": "translation coverage: code in a gap no function covered, .text, 24 bytes, clean decode ending in jmp with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x0012B9F5",
+    "source": "translation coverage: code in a gap no function covered, .text, 105 bytes, clean decode ending in ret with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x0012BCDE",
+    "source": "translation coverage: code in a gap no function covered, .text, 122 bytes, clean decode ending in a fall into the next function with no data opcodes (no static caller found: a table or computed jump may still reach it)"
+  },
+  {
+    "start": "0x00128886",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012888D",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012B9BC",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BA1F",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BA54",
+    "source": "translation coverage: a branch target inside the entry before it (the je at 0x0012BA32 and 0x0012BA49 in 0x0012BA1F land here), seeded as a boundary after that entry's ret; gen emits a tail call to it from 0x0012BA1F. C runtime x87 math tail; clean decode, no data opcodes"
+  },
+  {
+    "start": "0x0012BCF8",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD08",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD0D",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD11",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD1C",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD21",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD3C",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012BD56",
+    "source": "translation coverage: an entry after a ret or jmp inside a gap that decodes cleanly as code (the C runtime's x87 math tails, one small entry after another); no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x00126C08",
+    "source": "translation coverage: code in a gap no function covered that runs on into the function after it (a C runtime x87 entry: a call or an fstp, then the shared tail); clean decode, no data opcodes; no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x00126CD4",
+    "source": "translation coverage: code in a gap no function covered that runs on into the function after it (a C runtime x87 entry: a call or an fstp, then the shared tail); clean decode, no data opcodes; no static caller found: a table or computed jump may still reach it"
+  },
+  {
+    "start": "0x0012B9AB",
+    "source": "translation coverage: code in a gap no function covered that runs on into the function after it (a C runtime x87 entry: a call or an fstp, then the shared tail); clean decode, no data opcodes; no static caller found: a table or computed jump may still reach it"
+  }
+]

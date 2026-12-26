@@ -12,6 +12,39 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.7] - 2026-12-25
+
+**The ice stages stop flickering on Windows and the Steam Deck.**
+
+- **Ice stages without flicker:** on Windows and the Steam Deck, the ice
+  stages drew flat slabs across the screen for a frame now and then. The
+  D3D11 renderer handed a big skinned batch a half-written vertex buffer
+  when its ring wrapped; a batch now always gets one unbroken piece.
+  Thanks for the report.
+
+### For developers
+
+- **Pins:** xboxrecomp-cli v0.30.0 and toolkit blinx2-v0.18.1, up from
+  v0.29.0 and blinx2-v0.18.0 (2026.12.6). gen/ regenerates on the next
+  build: the analysis no longer lifts switch-table runs as code (3 such
+  starts in this game; no real function changes).
+- **Names:** 430 derived names (`config/symbols.derived.toml`, from
+  `xbr derive` with BLiNX 2 as its peer) and 19 hand names for the game's
+  own code, and XDK library names from the XDK's `.lib` files and
+  XbSymbolDatabase; the symbol map's names now reach gen. gen changes in
+  names only.
+- **Toolkit blinx2-v0.18.1:** the D3D11 vertex ring never wraps inside a
+  batch (one map per batch for all its streams and indices, grown for a
+  batch larger than the ring; Metal waits for its last command buffer
+  before resetting its rings; `RECOMP_PB_RING_STRESS=N` forces wraps);
+  switch-table runs and `not_function` seeds stay out of the function
+  list; `div`/`idiv` are defined for a zero divisor and `INT_MIN / -1`;
+  `tools/translation_coverage` and `tools/ghidra_naming`; mod API v18.
+- **CLI v0.30.0:** `derive` (tiered names from the names a game already
+  has, and from a peer game of the same engine), `xdklib` and `xbsdb`
+  (XDK library names), `gen_diff` (a regeneration changed names only)
+  and `cross_match`; `[pipeline] names` may be the symbol map itself.
+
 ## [2026.12.6] - 2026-12-24
 
 **The toolkit merges upstream xboxrecomp v0.19.0: a touch layout editor on
@@ -596,7 +629,8 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.6...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.7...HEAD
+[2026.12.7]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.6...v2026.12.7
 [2026.12.6]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.5...v2026.12.6
 [2026.12.5]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.4...v2026.12.5
 [2026.12.4]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.3...v2026.12.4

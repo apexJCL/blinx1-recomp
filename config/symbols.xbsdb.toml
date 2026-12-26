@@ -1,0 +1,1938 @@
+# config/symbols.xbsdb.toml: XDK library names XbSymbolDatabase finds in this game's XBE.
+# Written by `blinx1 xbsdb`; do not edit. A hand name (the symbol map, the port
+# names) wins over every name here; put corrections there (docs/xbsdb.md).
+#
+# Addresses a hand name holds (XbSymbolDatabase's name, then the hand name):
+#   0x000F35B6 mainXapiStartup: lib_main_thread_entry
+#   0x000F54B8 XapiThreadStartup: lib_thread_start_routine
+#   0x000F5550 CreateThread: lib_create_thread
+#   0x00135D60 D3DDevice_SetTransform: d3d_set_transform
+#   0x00135F80 D3DDevice_SetVerticalBlankCallback: d3d_set_vertical_blank_callback
+#   0x00136D50 D3DDevice_BeginVisibilityTest: d3d_begin_visibility_test
+#   0x00136DF0 D3DDevice_EndVisibilityTest: d3d_end_visibility_test
+#   0x00138620 D3DDevice_Swap: d3d_swap
+#   0x00138820 D3DVertexBuffer_Lock2: d3d_lock
+#   0x00139240 CDevice_KickOff: d3d_kickoff
+#   0x00139410 D3D_BlockOnTime: d3d_fence_wait
+#   0x00143B58 D3D_g_pDevice: d3d_device_ptr
+#   0x00185DFE CDirectSound_CreateSoundBuffer: snd_create_sound_buffer
+#
+# Names made unique (the symbol, the name it would have had, the name it has):
+#   0x0018502F IDirectSound_DownloadEffectsImage: dsound_download_effects_image -> dsound_download_effects_image_iface
+#   0x00185056 IDirectSoundBuffer_SetVolume: dsound_buffer_set_volume -> dsound_buffer_set_volume_iface
+#   0x00185072 IDirectSoundBuffer_SetPitch: dsound_buffer_set_pitch -> dsound_buffer_set_pitch_iface
+#   0x0018508E IDirectSoundBuffer_SetHeadroom: dsound_buffer_set_headroom -> dsound_buffer_set_headroom_iface
+#   0x001850AA IDirectSoundBuffer_SetMixBinVolumes_8: dsound_buffer_set_mix_bin_volumes_8 -> dsound_buffer_set_mix_bin_volumes_8_iface
+#   0x001850C6 IDirectSoundBuffer_Play: dsound_buffer_play -> dsound_buffer_play_iface
+#   0x001850EA IDirectSoundBuffer_Stop: dsound_buffer_stop -> dsound_buffer_stop_iface
+#   0x00185102 IDirectSoundBuffer_SetLoopRegion: dsound_buffer_set_loop_region -> dsound_buffer_set_loop_region_iface
+#   0x00185122 IDirectSoundBuffer_GetStatus: dsound_buffer_get_status -> dsound_buffer_get_status_iface
+#   0x0018513E IDirectSoundBuffer_GetCurrentPosition: dsound_buffer_get_current_position -> dsound_buffer_get_current_position_iface
+#   0x0018515E IDirectSoundBuffer_SetCurrentPosition: dsound_buffer_set_current_position -> dsound_buffer_set_current_position_iface
+#   0x0018517A IDirectSoundBuffer_Lock: dsound_buffer_lock -> dsound_buffer_lock_iface
+#   0x00185573 IDirectSoundBuffer_SetFrequency: dsound_buffer_set_frequency -> dsound_buffer_set_frequency_iface
+#   0x0018558F IDirectSoundBuffer_SetMixBins: dsound_buffer_set_mix_bins -> dsound_buffer_set_mix_bins_iface
+#   0x00185AC1 IDirectSoundBuffer_SetBufferData: dsound_buffer_set_buffer_data -> dsound_buffer_set_buffer_data_iface
+#
+# Second symbols at one address (kept, left out):
+#   0x00143A30 D3DRS_FogEnable, D3D_g_DeferredRenderState
+#   0x00143AE0 D3DRS_PSTextureModes, D3D_g_ComplexRenderState
+#
+# Left out:
+#   0x00000004 _tls_array: outside the XBE image
+#   0x00000008 XapiLastErrorCode_OFFSET: outside the XBE image
+#   0x00000790 D3DDevice__m_VertexShader_OFFSET: outside the XBE image
+#   0x00001DA4 D3DDevice__m_SwapCallback_OFFSET: outside the XBE image
+#   0x00001DA8 D3DDevice__m_VBlankCallback_OFFSET: outside the XBE image
+#   0x00001DAC D3DDevice__m_VerticalBlankEvent_OFFSET: outside the XBE image
+
+[import]
+tool = "XbSymbolDatabase"
+url = "https://github.com/Cxbx-Reloaded/XbSymbolDatabase.git"
+commit = "20eced544726f5558c5a408458f38a086cc4e543"
+db_version = "c47d55e2"
+xbe_sha256 = "771b8b6347d6f4348b79911210c1e17f7a1cd1fbfd3356d56bebee74f04bf745"
+libraries = ["XAPILIB 5558.1", "D3D8 5558.1", "D3DX8 5558.1", "XGRAPHC 5558.1", "DSOUND 5558.1"]
+
+[[symbol]]
+addr = 0x000F147E
+name = "xapi_output_debug_string_a"
+kind = "function"
+note = "OutputDebugStringA: XDK XAPILIB, stdcall(lpOutputString)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F163B
+name = "xapi_query_performance_counter"
+kind = "function"
+note = "QueryPerformanceCounter: XDK XAPILIB, stdcall(lpPerformanceCount)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F1B09
+name = "xapi_xlaunch_new_image_a"
+kind = "function"
+note = "XLaunchNewImageA: XDK XAPILIB, stdcall(lpTitlePath, pLaunchData)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F1C2C
+name = "xapi_xget_launch_info"
+kind = "function"
+note = "XGetLaunchInfo: XDK XAPILIB, stdcall(pdwLaunchDataType, pLaunchData)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F1DCB
+name = "xapi_select_cache_partition"
+kind = "function"
+note = "XapiSelectCachePartition: XDK XAPILIB, stdcall(bAlwaysFormat, pnCachePartition, pbForceFormat)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F1FF6
+name = "xapi_xmount_utility_drive"
+kind = "function"
+note = "XMountUtilityDrive: XDK XAPILIB, stdcall(bFormatClean)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F2B16
+name = "xapi_xcalculate_signature_begin"
+kind = "function"
+note = "XCalculateSignatureBegin: XDK XAPILIB, stdcall(dwFlags, dwAltTitleId)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F2BBD
+name = "xapi_get_last_error"
+kind = "function"
+note = "GetLastError: XDK XAPILIB, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F2BE5
+name = "xapi_set_last_error"
+kind = "function"
+note = "SetLastError: XDK XAPILIB, stdcall(ErrorCode)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F2C13
+name = "xapi_set_last_nt_error"
+kind = "function"
+note = "XapiSetLastNTError: XDK XAPILIB, stdcall(Status)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F2C2A
+name = "xapi_get_overlapped_result"
+kind = "function"
+note = "GetOverlappedResult: XDK XAPILIB, stdcall(hFile, lpOverlapped, lpNumberOfBytesTransferred, bWait)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F3084
+name = "xapi_get_time_zone_information"
+kind = "function"
+note = "GetTimeZoneInformation: XDK XAPILIB, stdcall(lpTimeZoneInformation)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F341D
+name = "xapi_xget_section_size"
+kind = "function"
+note = "XGetSectionSize: XDK XAPILIB, stdcall(hSection)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F362A
+name = "xapi_main_crt_startup"
+kind = "function"
+note = "mainCRTStartup: XDK XAPILIB, cdecl()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F3FC4
+name = "xapi_map_letter_to_directory"
+kind = "function"
+note = "XapiMapLetterToDirectory: XDK XAPILIB, stdcall(pDriveString, pDeviceString, pszTitleId, bCreateDirectory, pwszTitleName, bUpdateTimestamp)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F434D
+name = "xapi_boot_to_dash"
+kind = "function"
+note = "XapiBootToDash: XDK XAPILIB, stdcall(dwReason, dwParameter1, dwParameter2)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F4643
+name = "xapi_init_process"
+kind = "function"
+note = "XapiInitProcess: XDK XAPILIB, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F4F02
+name = "xapi_format_object_attributes"
+kind = "function"
+note = "XapiFormatObjectAttributes: XDK XAPILIB, stdcall(pObjectAttributes, pObjectName, pName)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F4F58
+name = "xapi_create_event_a"
+kind = "function"
+note = "CreateEventA: XDK XAPILIB, stdcall(lpEventAttributes, bManualReset, bInitialState, lpName)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F509F
+name = "xapi_cinit"
+kind = "function"
+note = "_cinit: XDK XAPILIB, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F50F7
+name = "xapi_rtinit"
+kind = "function"
+note = "_rtinit: XDK XAPILIB, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F5249
+name = "xapi_call_thread_notify_routines"
+kind = "function"
+note = "XapiCallThreadNotifyRoutines: XDK XAPILIB, stdcall(Create)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F5281
+name = "xapi_set_thread_priority"
+kind = "function"
+note = "SetThreadPriority: XDK XAPILIB, stdcall(hThread, nPriority)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F52D3
+name = "xapi_get_thread_priority"
+kind = "function"
+note = "GetThreadPriority: XDK XAPILIB, stdcall(hThread)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F5327
+name = "xapi_set_thread_priority_boost"
+kind = "function"
+note = "SetThreadPriorityBoost: XDK XAPILIB, stdcall(hThread, DisablePriorityBoost)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F53B9
+name = "xapi_raise_exception"
+kind = "function"
+note = "RaiseException: XDK XAPILIB, stdcall(dwExceptionCode, dwExceptionFlags, nNumberOfArguments, lpArguments)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F540F
+name = "xapi_exit_thread"
+kind = "function"
+note = "ExitThread: XDK XAPILIB, stdcall(dwExitCode)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F5433
+name = "xapi_xregister_thread_notify_routine"
+kind = "function"
+note = "XRegisterThreadNotifyRoutine: XDK XAPILIB, stdcall(pThreadNotification, bRegister)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F547C
+name = "xapi_unhandled_exception_filter"
+kind = "function"
+note = "UnhandledExceptionFilter: XDK XAPILIB, stdcall(ExceptionPointers)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F55CB
+name = "xapi_xauto_power_down_reset_timer"
+kind = "function"
+note = "XAutoPowerDownResetTimer: XDK XAPILIB, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x000F7ED9
+name = "xgraphic_write_surface_or_texture_to_xpr"
+kind = "function"
+note = "XGWriteSurfaceOrTextureToXPR: XDK XGRAPHC, stdcall(pResource, cPath, bWriteSurfaceAsTexture)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132620
+name = "d3d8_device_set_render_state_ps_texture_modes"
+kind = "function"
+note = "D3DDevice_SetRenderState_PSTextureModes: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132650
+name = "d3d8_device_set_render_state_simple"
+kind = "function"
+note = "D3DDevice_SetRenderState_Simple: XDK D3D8, fastcall(Method, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132680
+name = "d3d8_device_set_render_state_not_inline"
+kind = "function"
+note = "D3DDevice_SetRenderStateNotInline: XDK D3D8, stdcall(State, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001326E0
+name = "d3d8_device_get_viewport_offset_and_scale"
+kind = "function"
+note = "D3DDevice_GetViewportOffsetAndScale: XDK D3D8, stdcall(pOffset, pScale)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132810
+name = "d3d8_update_projection_viewport_transform"
+kind = "function"
+note = "D3D_UpdateProjectionViewportTransform: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132950
+name = "d3d8_device_set_render_state_edge_anti_alias"
+kind = "function"
+note = "D3DDevice_SetRenderState_EdgeAntiAlias: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132990
+name = "d3d8_device_set_render_state_shadow_func"
+kind = "function"
+note = "D3DDevice_SetRenderState_ShadowFunc: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001329D0
+name = "d3d8_device_set_render_state_fog_color"
+kind = "function"
+note = "D3DDevice_SetRenderState_FogColor: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132A20
+name = "d3d8_device_set_render_state_cull_mode"
+kind = "function"
+note = "D3DDevice_SetRenderState_CullMode: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132A90
+name = "d3d8_device_set_render_state_front_face"
+kind = "function"
+note = "D3DDevice_SetRenderState_FrontFace: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132AD0
+name = "d3d8_device_set_render_state_normalize_normals"
+kind = "function"
+note = "D3DDevice_SetRenderState_NormalizeNormals: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132B10
+name = "d3d8_device_set_render_state_texture_factor"
+kind = "function"
+note = "D3DDevice_SetRenderState_TextureFactor: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132B70
+name = "d3d8_device_set_render_state_line_width"
+kind = "function"
+note = "D3DDevice_SetRenderState_LineWidth: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132BE0
+name = "d3d8_device_set_render_state_dxt1_noise_enable"
+kind = "function"
+note = "D3DDevice_SetRenderState_Dxt1NoiseEnable: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132C60
+name = "d3d8_device_set_render_state_z_bias"
+kind = "function"
+note = "D3DDevice_SetRenderState_ZBias: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132CE0
+name = "d3d8_device_set_render_state_logic_op"
+kind = "function"
+note = "D3DDevice_SetRenderState_LogicOp: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132D40
+name = "d3d8_device_set_render_state_fill_mode"
+kind = "function"
+note = "D3DDevice_SetRenderState_FillMode: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132D90
+name = "d3d8_device_set_render_state_back_fill_mode"
+kind = "function"
+note = "D3DDevice_SetRenderState_BackFillMode: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132DF0
+name = "d3d8_device_set_render_state_two_sided_lighting"
+kind = "function"
+note = "D3DDevice_SetRenderState_TwoSidedLighting: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132E70
+name = "d3d8_device_set_render_state_vertex_blend"
+kind = "function"
+note = "D3DDevice_SetRenderState_VertexBlend: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132EC0
+name = "d3d8_device_set_texture_state_tex_coord_index"
+kind = "function"
+note = "D3DDevice_SetTextureState_TexCoordIndex: XDK D3D8, stdcall(Stage, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00132FD0
+name = "d3d8_device_set_texture_state_bump_env"
+kind = "function"
+note = "D3DDevice_SetTextureState_BumpEnv: XDK D3D8, stdcall(Stage, Type, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133040
+name = "d3d8_device_set_texture_state_border_color"
+kind = "function"
+note = "D3DDevice_SetTextureState_BorderColor: XDK D3D8, stdcall(Stage, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133080
+name = "d3d8_device_set_texture_state_color_key_color"
+kind = "function"
+note = "D3DDevice_SetTextureState_ColorKeyColor: XDK D3D8, stdcall(Stage, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001330C0
+name = "d3d8_device_set_texture_stage_state_not_inline"
+kind = "function"
+note = "D3DDevice_SetTextureStageStateNotInline: XDK D3D8, stdcall(Stage, Type, Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133470
+name = "d3d8_common_set_debug_registers"
+kind = "function"
+note = "D3D_CommonSetDebugRegisters: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133540
+name = "d3d8_common_set_multi_sample_mode_and_scale"
+kind = "function"
+note = "D3D_CommonSetMultiSampleModeAndScale: XDK D3D8, fastcall(this, pViewport)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001338A0
+name = "d3d8_device_set_render_state_z_enable"
+kind = "function"
+note = "D3DDevice_SetRenderState_ZEnable: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133930
+name = "d3d8_device_set_render_state_stencil_enable"
+kind = "function"
+note = "D3DDevice_SetRenderState_StencilEnable: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001339C0
+name = "d3d8_device_set_render_state_stencil_fail"
+kind = "function"
+note = "D3DDevice_SetRenderState_StencilFail: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133A30
+name = "d3d8_device_set_render_state_yuv_enable"
+kind = "function"
+note = "D3DDevice_SetRenderState_YuvEnable: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133A60
+name = "d3d8_device_set_render_state_occlusion_cull_enable"
+kind = "function"
+note = "D3DDevice_SetRenderState_OcclusionCullEnable: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133AD0
+name = "d3d8_device_set_render_state_stencil_cull_enable"
+kind = "function"
+note = "D3DDevice_SetRenderState_StencilCullEnable: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133B40
+name = "d3d8_device_set_render_state_rop_z_cmp_always_read"
+kind = "function"
+note = "D3DDevice_SetRenderState_RopZCmpAlwaysRead: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133B60
+name = "d3d8_device_set_render_state_rop_z_read"
+kind = "function"
+note = "D3DDevice_SetRenderState_RopZRead: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133B80
+name = "d3d8_device_set_render_state_do_not_cull_uncompressed"
+kind = "function"
+note = "D3DDevice_SetRenderState_DoNotCullUncompressed: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133BA0
+name = "d3d8_device_set_render_state_multi_sample_mode"
+kind = "function"
+note = "D3DDevice_SetRenderState_MultiSampleMode: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133BD0
+name = "d3d8_device_set_render_state_multi_sample_render_target_mode"
+kind = "function"
+note = "D3DDevice_SetRenderState_MultiSampleRenderTargetMode: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133C00
+name = "d3d8_device_set_render_state_multi_sample_anti_alias"
+kind = "function"
+note = "D3DDevice_SetRenderState_MultiSampleAntiAlias: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133C80
+name = "d3d8_device_set_render_state_multi_sample_mask"
+kind = "function"
+note = "D3DDevice_SetRenderState_MultiSampleMask: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133CD0
+name = "d3d8_device_set_render_state_sample_alpha"
+kind = "function"
+note = "D3DDevice_SetRenderState_SampleAlpha: XDK D3D8, stdcall(Value)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133D20
+name = "d3d8_device_create_texture2"
+kind = "function"
+note = "D3DDevice_CreateTexture2: XDK D3D8, stdcall(Width, Height, Depth, Levels, Usage, Format, D3DResource)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133DD0
+name = "d3d8_base_texture_get_level_count"
+kind = "function"
+note = "D3DBaseTexture_GetLevelCount: XDK D3D8, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133DF0
+name = "d3d8_texture_get_surface_level2"
+kind = "function"
+note = "D3DTexture_GetSurfaceLevel2: XDK D3D8, stdcall(pThis, Level)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133E40
+name = "d3d8_texture_lock_rect"
+kind = "function"
+note = "D3DTexture_LockRect: XDK D3D8, stdcall(pThis, Level, pLockedRect, pRect, Flags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00133F00
+name = "d3d8_device_draw_vertices_up"
+kind = "function"
+note = "D3DDevice_DrawVerticesUP: XDK D3D8, stdcall(PrimitiveType, VertexCount, pVertexStreamZeroData, VertexStreamZeroStride)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134070
+name = "d3d8_device_draw_vertices"
+kind = "function"
+note = "D3DDevice_DrawVertices: XDK D3D8, stdcall(PrimitiveType, StartVertex, VertexCount)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134110
+name = "d3d8_device_set_vertex_data2f"
+kind = "function"
+note = "D3DDevice_SetVertexData2f: XDK D3D8, stdcall(Register, a, b)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134150
+name = "d3d8_device_begin"
+kind = "function"
+note = "D3DDevice_Begin: XDK D3D8, stdcall(PrimitiveType)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134190
+name = "d3d8_device_end"
+kind = "function"
+note = "D3DDevice_End: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001346E0
+name = "d3d8_device_create_vertex_shader"
+kind = "function"
+note = "D3DDevice_CreateVertexShader: XDK D3D8, stdcall(pDeclaration, pFunction, pHandle, Usage)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134820
+name = "d3d8_device_get_vertex_shader"
+kind = "function"
+note = "D3DDevice_GetVertexShader: XDK D3D8, stdcall(pHandle)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134840
+name = "d3d8_device_set_vertex_shader_constant1"
+kind = "function"
+note = "D3DDevice_SetVertexShaderConstant1: XDK D3D8, fastcall(Register, pConstantData)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001348A0
+name = "d3d8_device_set_vertex_shader_constant4"
+kind = "function"
+note = "D3DDevice_SetVertexShaderConstant4: XDK D3D8, fastcall(Register, pConstantData)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134950
+name = "d3d8_device_set_vertex_shader_constant_not_inline_fast"
+kind = "function"
+note = "D3DDevice_SetVertexShaderConstantNotInlineFast: XDK D3D8, fastcall(Register, pConstantData, ConstantCount)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134A30
+name = "d3d8_device_set_vertex_shader_constant_not_inline"
+kind = "function"
+note = "D3DDevice_SetVertexShaderConstantNotInline: XDK D3D8, fastcall(Register, pConstantData, ConstantCount)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134A70
+name = "d3d8_device_get_vertex_shader_constant"
+kind = "function"
+note = "D3DDevice_GetVertexShaderConstant: XDK D3D8, stdcall(Register, pConstantData, ConstantCount)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134AA0
+name = "d3d8_device_set_stream_source"
+kind = "function"
+note = "D3DDevice_SetStreamSource: XDK D3D8, stdcall(StreamNumber, pStreamData, Stride)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134B30
+name = "d3d8_device_load_vertex_shader"
+kind = "function"
+note = "D3DDevice_LoadVertexShader: XDK D3D8, stdcall(Handle, Address)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134B90
+name = "d3d8_device_select_vertex_shader"
+kind = "function"
+note = "D3DDevice_SelectVertexShader: XDK D3D8, stdcall(Handle, Address)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134C30
+name = "d3d8_device_set_shader_constant_mode"
+kind = "function"
+note = "D3DDevice_SetShaderConstantMode: XDK D3D8, stdcall(Mode)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134E80
+name = "d3d8_device_set_vertex_shader"
+kind = "function"
+note = "D3DDevice_SetVertexShader: XDK D3D8, stdcall(Handle)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00134FF0
+name = "d3d8_device_create_pixel_shader"
+kind = "function"
+note = "D3DDevice_CreatePixelShader: XDK D3D8, stdcall(pPSDef, pHandle)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135040
+name = "d3d8_device_get_pixel_shader"
+kind = "function"
+note = "D3DDevice_GetPixelShader: XDK D3D8, stdcall(Name, pHandle)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001353D0
+name = "d3d8_device_set_pixel_shader"
+kind = "function"
+note = "D3DDevice_SetPixelShader: XDK D3D8, stdcall(Handle)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001355D0
+name = "d3d8_device_set_pixel_shader_constant"
+kind = "function"
+note = "D3DDevice_SetPixelShaderConstant: XDK D3D8, stdcall(Register, pConstantData, ConstantCount)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001358F0
+name = "d3d8_destroy_resource"
+kind = "function"
+note = "D3D_DestroyResource: XDK D3D8, stdcall(pResource)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135A10
+name = "d3d8_resource_add_ref"
+kind = "function"
+note = "D3DResource_AddRef: XDK D3D8, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135A50
+name = "d3d8_resource_release"
+kind = "function"
+note = "D3DResource_Release: XDK D3D8, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135AA0
+name = "d3d8_resource_get_type"
+kind = "function"
+note = "D3DResource_GetType: XDK D3D8, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135B30
+name = "d3d8_resource_is_busy"
+kind = "function"
+note = "D3DResource_IsBusy: XDK D3D8, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135BC0
+name = "d3d8_resource_register"
+kind = "function"
+note = "D3DResource_Register: XDK D3D8, stdcall(pThis, pBase)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135CF0
+name = "d3d8_surface_get_desc"
+kind = "function"
+note = "D3DSurface_GetDesc: XDK D3D8, stdcall(pThis, pDesc)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135D10
+name = "d3d8_surface_lock_rect"
+kind = "function"
+note = "D3DSurface_LockRect: XDK D3D8, stdcall(pThis, pLockedRect, pRect, Flags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135D40
+name = "d3d8_device_get_device_caps"
+kind = "function"
+note = "D3DDevice_GetDeviceCaps: XDK D3D8, stdcall(pCaps)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135E80
+name = "d3d8_device_get_light_enable"
+kind = "function"
+note = "D3DDevice_GetLightEnable: XDK D3D8, stdcall(Index, pEnable)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135EB0
+name = "d3d8_device_release"
+kind = "function"
+note = "D3DDevice_Release: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135F00
+name = "d3d8_device_block_on_fence"
+kind = "function"
+note = "D3DDevice_BlockOnFence: XDK D3D8, stdcall(Fence)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135F10
+name = "d3d8_device_get_visibility_test_result"
+kind = "function"
+note = "D3DDevice_GetVisibilityTestResult: XDK D3D8, stdcall(Index, pResult, pTimeStamp)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135FA0
+name = "d3d8_device_block_until_vertical_blank"
+kind = "function"
+note = "D3DDevice_BlockUntilVerticalBlank: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00135FD0
+name = "d3d8_device_set_flicker_filter"
+kind = "function"
+note = "D3DDevice_SetFlickerFilter: XDK D3D8, stdcall(Filter)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136020
+name = "d3d8_device_set_soft_display_filter"
+kind = "function"
+note = "D3DDevice_SetSoftDisplayFilter: XDK D3D8, stdcall(Enable)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136080
+name = "d3d8_device_insert_fence"
+kind = "function"
+note = "D3DDevice_InsertFence: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136180
+name = "d3d8_device_get_display_mode"
+kind = "function"
+note = "D3DDevice_GetDisplayMode: XDK D3D8, stdcall(pModes)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136250
+name = "d3d8_device_reset"
+kind = "function"
+note = "D3DDevice_Reset: XDK D3D8, stdcall(pPresentationParameters)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136300
+name = "d3d8_device_set_render_target"
+kind = "function"
+note = "D3DDevice_SetRenderTarget: XDK D3D8, stdcall(pRenderTarget, pNewZStencil)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136580
+name = "d3d8_device_get_back_buffer2"
+kind = "function"
+note = "D3DDevice_GetBackBuffer2: XDK D3D8, stdcall(BackBuffer)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001365D0
+name = "d3d8_device_copy_rects"
+kind = "function"
+note = "D3DDevice_CopyRects: XDK D3D8, stdcall(pSourceSurface, pSourceRectsArray, cRects, pDestinationSurface, pDestPointsArray)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136900
+name = "d3d8_device_get_render_target2"
+kind = "function"
+note = "D3DDevice_GetRenderTarget2: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136920
+name = "d3d8_device_get_depth_stencil_surface2"
+kind = "function"
+note = "D3DDevice_GetDepthStencilSurface2: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136940
+name = "d3d8_device_set_viewport"
+kind = "function"
+note = "D3DDevice_SetViewport: XDK D3D8, stdcall(pViewport)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136B70
+name = "d3d8_device_set_texture"
+kind = "function"
+note = "D3DDevice_SetTexture: XDK D3D8, stdcall(Stage, pTexture)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136D20
+name = "d3d8_device_is_busy"
+kind = "function"
+note = "D3DDevice_IsBusy: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136E50
+name = "d3d8_set_tile_no_wait"
+kind = "function"
+note = "D3D_SetTileNoWait: XDK D3D8, stdcall(Index, pTile)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00136F30
+name = "d3d8_device_set_scissors"
+kind = "function"
+note = "D3DDevice_SetScissors: XDK D3D8, stdcall(Count, Exclusive, pRects)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001372B0
+name = "d3d8_device_persist_display"
+kind = "function"
+note = "D3DDevice_PersistDisplay: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001373E0
+name = "d3d8_device_set_screen_space_offset"
+kind = "function"
+note = "D3DDevice_SetScreenSpaceOffset: XDK D3D8, stdcall(x, y)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00137680
+name = "d3d8_device_clear"
+kind = "function"
+note = "D3DDevice_Clear: XDK D3D8, stdcall(Count, pRects, Flags, Color, Z, Stencil)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00137B10
+name = "d3d8_direct3_d_create_device"
+kind = "function"
+note = "Direct3D_CreateDevice: XDK D3D8, stdcall(Adapter, DeviceType, hFocusWindow, BehaviorFlags, pPresentationParameters, ppReturnedDeviceInterface)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001387D0
+name = "d3d8_device_create_vertex_buffer2"
+kind = "function"
+note = "D3DDevice_CreateVertexBuffer2: XDK D3D8, stdcall(Length)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00138870
+name = "d3d8_palette_lock2"
+kind = "function"
+note = "D3DPalette_Lock2: XDK D3D8, stdcall(pThis, Flags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001388A8
+name = "d3d8_clear_state_block_flags"
+kind = "function"
+note = "D3D_ClearStateBlockFlags: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001388E4
+name = "d3d8_record_state_block"
+kind = "function"
+note = "D3D_RecordStateBlock: XDK D3D8, stdcall(pToken)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00138D13
+name = "d3d8_device_create_state_block"
+kind = "function"
+note = "D3DDevice_CreateStateBlock: XDK D3D8, stdcall(Type, pToken)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001391D0
+name = "d3d8_device_insert_callback"
+kind = "function"
+note = "D3DDevice_InsertCallback: XDK D3D8, stdcall(Type, pCallback, Context)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00139360
+name = "d3d8_set_fence"
+kind = "function"
+note = "D3D_SetFence: XDK D3D8, stdcall(Flags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00139580
+name = "d3d8_make_requested_space_8"
+kind = "function"
+note = "D3D_MakeRequestedSpace_8: XDK D3D8, stdcall(MinimumSpace, RequestedSpace)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001396C0
+name = "d3d8_device_make_space"
+kind = "function"
+note = "D3DDevice_MakeSpace: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001396D0
+name = "d3d8_device_begin_state_big"
+kind = "function"
+note = "D3DDevice_BeginStateBig: XDK D3D8, stdcall(unknown1)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00139720
+name = "d3d8_kick_off_and_wait_for_idle"
+kind = "function"
+note = "D3D_KickOffAndWaitForIdle: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00139740
+name = "d3d8_block_on_resource"
+kind = "function"
+note = "D3D_BlockOnResource: XDK D3D8, stdcall(pResource)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013A4F0
+name = "d3d8_get2_d_surface_desc"
+kind = "function"
+note = "Get2DSurfaceDesc: XDK D3D8, stdcall(pPixelContainer, dwLevel, pDesc)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013A7E0
+name = "d3d8_lock2_d_surface"
+kind = "function"
+note = "Lock2DSurface: XDK D3D8, stdcall(pPixelContainer, FaceType, Level, pLockedRect, pRect, Flags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013AB20
+name = "d3d8_lazy_set_point_params"
+kind = "function"
+note = "D3D_LazySetPointParams: XDK D3D8, stdcall(Device)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013C160
+name = "d3d8_device_set_state_vb"
+kind = "function"
+note = "CDevice_SetStateVB: XDK D3D8, thiscall(this, unknown2)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013C300
+name = "d3d8_device_set_state_up"
+kind = "function"
+note = "CDevice_SetStateUP: XDK D3D8, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013C7F0
+name = "d3d8_device_free_frame_buffers"
+kind = "function"
+note = "CDevice_FreeFrameBuffers: XDK D3D8, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013C920
+name = "d3d8_device_initialize_frame_buffers"
+kind = "function"
+note = "CDevice_InitializeFrameBuffers: XDK D3D8, thiscall(this, pPresentationParams)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013D57C
+name = "d3d8_miniport_get_display_capabilities"
+kind = "function"
+note = "CMiniport_GetDisplayCapabilities: XDK D3D8, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013D880
+name = "d3d8_miniport_is_flip_pending"
+kind = "function"
+note = "CMiniport_IsFlipPending: XDK D3D8, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013E602
+name = "d3d8_miniport_create_ctx_dma_object"
+kind = "function"
+note = "CMiniport_CreateCtxDmaObject: XDK D3D8, thiscall(this, unknown1, unknown2, unknown3, unknown4, unknown5)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0013E914
+name = "d3d8_miniport_init_hardware"
+kind = "function"
+note = "CMiniport_InitHardware: XDK D3D8, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001436C0
+name = "d3d8_deferred_texture_state"
+kind = "global"
+note = "D3D_g_DeferredTextureState: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001438C0
+name = "d3d8_render_state"
+kind = "global"
+note = "D3D_g_RenderState: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143A30
+name = "d3d8_d3drs_fog_enable"
+kind = "global"
+note = "D3DRS_FogEnable: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143AE0
+name = "d3d8_d3drs_ps_texture_modes"
+kind = "global"
+note = "D3DRS_PSTextureModes: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143AEC
+name = "d3d8_d3drs_fill_mode"
+kind = "global"
+note = "D3DRS_FillMode: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143AF0
+name = "d3d8_d3drs_back_fill_mode"
+kind = "global"
+note = "D3DRS_BackFillMode: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143AF4
+name = "d3d8_d3drs_two_sided_lighting"
+kind = "global"
+note = "D3DRS_TwoSidedLighting: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B00
+name = "d3d8_d3drs_stencil_enable"
+kind = "global"
+note = "D3DRS_StencilEnable: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B04
+name = "d3d8_d3drs_stencil_fail"
+kind = "global"
+note = "D3DRS_StencilFail: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B08
+name = "d3d8_d3drs_front_face"
+kind = "global"
+note = "D3DRS_FrontFace: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B0C
+name = "d3d8_d3drs_cull_mode"
+kind = "global"
+note = "D3DRS_CullMode: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B14
+name = "d3d8_d3drs_z_bias"
+kind = "global"
+note = "D3DRS_ZBias: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B18
+name = "d3d8_d3drs_logic_op"
+kind = "global"
+note = "D3DRS_LogicOp: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B20
+name = "d3d8_d3drs_multi_sample_anti_alias"
+kind = "global"
+note = "D3DRS_MultiSampleAntiAlias: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B24
+name = "d3d8_d3drs_multi_sample_mask"
+kind = "global"
+note = "D3DRS_MultiSampleMask: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B28
+name = "d3d8_d3drs_multi_sample_mode"
+kind = "global"
+note = "D3DRS_MultiSampleMode: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B2C
+name = "d3d8_d3drs_multi_sample_render_target_mode"
+kind = "global"
+note = "D3DRS_MultiSampleRenderTargetMode: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B38
+name = "d3d8_d3drs_sample_alpha"
+kind = "global"
+note = "D3DRS_SampleAlpha: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B3C
+name = "d3d8_d3drs_dxt1_noise_enable"
+kind = "global"
+note = "D3DRS_Dxt1NoiseEnable: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B40
+name = "d3d8_d3drs_yuv_enable"
+kind = "global"
+note = "D3DRS_YuvEnable: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B44
+name = "d3d8_d3drs_occlusion_cull_enable"
+kind = "global"
+note = "D3DRS_OcclusionCullEnable: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B48
+name = "d3d8_d3drs_stencil_cull_enable"
+kind = "global"
+note = "D3DRS_StencilCullEnable: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B4C
+name = "d3d8_d3drs_rop_z_cmp_always_read"
+kind = "global"
+note = "D3DRS_RopZCmpAlwaysRead: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B50
+name = "d3d8_d3drs_rop_z_read"
+kind = "global"
+note = "D3DRS_RopZRead: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00143B54
+name = "d3d8_d3drs_do_not_cull_uncompressed"
+kind = "global"
+note = "D3DRS_DoNotCullUncompressed: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00145FF0
+name = "d3d8_stream"
+kind = "global"
+note = "D3D_g_Stream: XDK D3D8"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00163692
+name = "xgraphic_is_swizzled_format"
+kind = "function"
+note = "XGIsSwizzledFormat: XDK XGRAPHC, stdcall(Format)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00163F48
+name = "xgraphic_swizzle_rect"
+kind = "function"
+note = "XGSwizzleRect: XDK XGRAPHC, stdcall(pSource, Pitch, pRect, pDest, Width, Height, pPoint, BytesPerPixel)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00164699
+name = "xgraphic_unswizzle_rect"
+kind = "function"
+note = "XGUnswizzleRect: XDK XGRAPHC, stdcall(pSource, Width, Height, pRect, pDest, Pitch, pPoint, BytesPerPixel)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0016CBE9
+name = "xgraphic_set_texture_header"
+kind = "function"
+note = "XGSetTextureHeader: XDK XGRAPHC, stdcall(Width, Height, Levels, Usage, Format, Pool, pTexture, Data, Pitch)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018428C
+name = "dsound_ref_count_add_ref"
+kind = "function"
+note = "DSound_CRefCount_AddRef: XDK DSOUND, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001842AA
+name = "dsound_ref_count_release"
+kind = "function"
+note = "DSound_CRefCount_Release: XDK DSOUND, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018441E
+name = "dsound_enter_critical_section"
+kind = "function"
+note = "DirectSoundEnterCriticalSection: XDK DSOUND, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184470
+name = "dsound_release"
+kind = "function"
+note = "IDirectSound_Release: XDK DSOUND, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184486
+name = "dsound_buffer_unlock"
+kind = "function"
+note = "IDirectSoundBuffer_Unlock: XDK DSOUND, stdcall(pThis, ppvAudioPtr1, pdwAudioBytes1, ppvAudioPtr2, pdwAudioBytes2)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018448B
+name = "dsound_buffer_release"
+kind = "function"
+note = "IDirectSoundBuffer_Release: XDK DSOUND, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001844A1
+name = "dsound_xaudio_calculate_pitch"
+kind = "function"
+note = "XAudioCalculatePitch: XDK DSOUND, stdcall(dwFrequency)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184564
+name = "dsound_download_effects_image"
+kind = "function"
+note = "CDirectSound_DownloadEffectsImage: XDK DSOUND, stdcall(this, pvImageBuffer, dwImageSize, pImageLoc, ppImageDesc)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001845C8
+name = "dsound_do_work"
+kind = "function"
+note = "CDirectSound_DoWork: XDK DSOUND, stdcall()"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001845F9
+name = "dsound_voice_settings_set_mix_bin_volumes"
+kind = "function"
+note = "CDirectSoundVoiceSettings_SetMixBinVolumes: XDK DSOUND, thiscall(this, pMixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001846D9
+name = "dsound_voice_set_pitch"
+kind = "function"
+note = "CDirectSoundVoice_SetPitch: XDK DSOUND, stdcall(pThis, lPitch)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001846F2
+name = "dsound_voice_set_volume"
+kind = "function"
+note = "CDirectSoundVoice_SetVolume: XDK DSOUND, stdcall(pThis, lVolume)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018470E
+name = "dsound_voice_set_headroom"
+kind = "function"
+note = "CDirectSoundVoice_SetHeadroom: XDK DSOUND, stdcall(pThis, dwHeadroom)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184731
+name = "dsound_voice_set_mix_bin_volumes_8"
+kind = "function"
+note = "CDirectSoundVoice_SetMixBinVolumes_8: XDK DSOUND, stdcall(pThis, pMixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001848E7
+name = "dsound_buffer_play"
+kind = "function"
+note = "CDirectSoundBuffer_Play: XDK DSOUND, stdcall(this, dwReserved1, dwReserved2, dwFlags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184938
+name = "dsound_buffer_stop"
+kind = "function"
+note = "CDirectSoundBuffer_Stop: XDK DSOUND, stdcall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184987
+name = "dsound_buffer_get_status"
+kind = "function"
+note = "CDirectSoundBuffer_GetStatus: XDK DSOUND, stdcall(this, pdwStatus)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001849D8
+name = "dsound_buffer_set_loop_region"
+kind = "function"
+note = "CDirectSoundBuffer_SetLoopRegion: XDK DSOUND, stdcall(this, dwLoopStart, dwLoopLength)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184A5D
+name = "dsound_buffer_get_current_position"
+kind = "function"
+note = "CDirectSoundBuffer_GetCurrentPosition: XDK DSOUND, stdcall(this, pdwCurrentPlayCursor, pdwCurrentWriteCursor)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184AB2
+name = "dsound_buffer_lock"
+kind = "function"
+note = "CDirectSoundBuffer_Lock: XDK DSOUND, stdcall(this, dwOffset, dwBytes, ppvAudioPtr1, pdwAudioBytes1, ppvAudioPtr2, pdwAudioBytes2, dwFlags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184B94
+name = "dsound_buffer_set_current_position"
+kind = "function"
+note = "CDirectSoundBuffer_SetCurrentPosition: XDK DSOUND, stdcall(this, dwNewPosition)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184BE5
+name = "dsound_direct_sound3_d_calculator_get_voice_data"
+kind = "function"
+note = "CDirectSound3DCalculator_GetVoiceData: XDK DSOUND, stdcall(pUnknown1, pUnknown2, pUnknown3, pUnknown4, pUnknown5)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184EF7
+name = "dsound_buffer_set_volume"
+kind = "function"
+note = "CDirectSoundBuffer_SetVolume: XDK DSOUND, stdcall(this, lVolume)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184F45
+name = "dsound_buffer_set_pitch"
+kind = "function"
+note = "CDirectSoundBuffer_SetPitch: XDK DSOUND, stdcall(this, lPitch)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184F93
+name = "dsound_buffer_set_headroom"
+kind = "function"
+note = "CDirectSoundBuffer_SetHeadroom: XDK DSOUND, stdcall(this, dwHeadroom)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00184FE1
+name = "dsound_buffer_set_mix_bin_volumes_8"
+kind = "function"
+note = "CDirectSoundBuffer_SetMixBinVolumes_8: XDK DSOUND, stdcall(this, pMixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018502F
+name = "dsound_download_effects_image_iface"
+kind = "function"
+note = "IDirectSound_DownloadEffectsImage: XDK DSOUND, stdcall(pThis, pvImageBuffer, dwImageSize, pImageLoc, ppImageDesc)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185056
+name = "dsound_buffer_set_volume_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetVolume: XDK DSOUND, stdcall(pThis, lVolume)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185072
+name = "dsound_buffer_set_pitch_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetPitch: XDK DSOUND, stdcall(pThis, lPitch)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018508E
+name = "dsound_buffer_set_headroom_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetHeadroom: XDK DSOUND, stdcall(pThis, dwHeadroom)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001850AA
+name = "dsound_buffer_set_mix_bin_volumes_8_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetMixBinVolumes_8: XDK DSOUND, stdcall(pThis, pMixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001850C6
+name = "dsound_buffer_play_iface"
+kind = "function"
+note = "IDirectSoundBuffer_Play: XDK DSOUND, stdcall(pThis, dwReserved1, dwReserved2, dwFlags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001850EA
+name = "dsound_buffer_stop_iface"
+kind = "function"
+note = "IDirectSoundBuffer_Stop: XDK DSOUND, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185102
+name = "dsound_buffer_set_loop_region_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetLoopRegion: XDK DSOUND, stdcall(pThis, dwLoopStart, dwLoopLength)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185122
+name = "dsound_buffer_get_status_iface"
+kind = "function"
+note = "IDirectSoundBuffer_GetStatus: XDK DSOUND, stdcall(pThis, pdwStatus)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018513E
+name = "dsound_buffer_get_current_position_iface"
+kind = "function"
+note = "IDirectSoundBuffer_GetCurrentPosition: XDK DSOUND, stdcall(pThis, pdwCurrentPlayCursor, pdwCurrentWriteCursor)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018515E
+name = "dsound_buffer_set_current_position_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetCurrentPosition: XDK DSOUND, stdcall(pThis, dwNewPosition)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018517A
+name = "dsound_buffer_lock_iface"
+kind = "function"
+note = "IDirectSoundBuffer_Lock: XDK DSOUND, stdcall(pThis, dwOffset, dwBytes, ppvAudioPtr1, pdwAudioBytes1, ppvAudioPtr2, pdwAudioBytes2, dwFlags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018543F
+name = "dsound_voice_set_frequency"
+kind = "function"
+note = "CDirectSoundVoice_SetFrequency: XDK DSOUND, stdcall(pThis, dwFrequency)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185463
+name = "dsound_voice_set_mix_bins"
+kind = "function"
+note = "CDirectSoundVoice_SetMixBins: XDK DSOUND, stdcall(pThis, pMixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001854D7
+name = "dsound_buffer_set_frequency"
+kind = "function"
+note = "CDirectSoundBuffer_SetFrequency: XDK DSOUND, stdcall(this, dwFrequency)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185525
+name = "dsound_buffer_set_mix_bins"
+kind = "function"
+note = "CDirectSoundBuffer_SetMixBins: XDK DSOUND, stdcall(this, mixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185573
+name = "dsound_buffer_set_frequency_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetFrequency: XDK DSOUND, stdcall(pThis, dwFrequency)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018558F
+name = "dsound_buffer_set_mix_bins_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetMixBins: XDK DSOUND, stdcall(pThis, mixBins)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185747
+name = "dsound_buffer_settings_set_buffer_data"
+kind = "function"
+note = "CDirectSoundBufferSettings_SetBufferData: XDK DSOUND, thiscall(this, pvBufferData, dwBufferBytes)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001857D3
+name = "dsound_buffer_set_buffer_data"
+kind = "function"
+note = "CDirectSoundBuffer_SetBufferData: XDK DSOUND, stdcall(this, pvBufferData, dwBufferBytes)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185881
+name = "dsound_direct_sound3_d_calculator_calculate3_d"
+kind = "function"
+note = "CDirectSound3DCalculator_Calculate3D: XDK DSOUND, stdcall(pUnknown1, pUnknown2)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185AC1
+name = "dsound_buffer_set_buffer_data_iface"
+kind = "function"
+note = "IDirectSoundBuffer_SetBufferData: XDK DSOUND, stdcall(pThis, pvBufferData, dwBufferBytes)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00185EB5
+name = "dsound_create_sound_buffer"
+kind = "function"
+note = "IDirectSound_CreateSoundBuffer: XDK DSOUND, stdcall(pThis, pdsbd, ppBuffer, pUnused4)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018607F
+name = "dsound_create"
+kind = "function"
+note = "DirectSoundCreate: XDK DSOUND, stdcall(pguidDeviceId, ppDirectSound, pUnused3)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001860C6
+name = "dsound_memory_manager_pool_alloc"
+kind = "function"
+note = "DSound_CMemoryManager_PoolAlloc: XDK DSOUND, stdcall(PoolTag, Size, ZeroInitialize)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00186B57
+name = "dsound_mcpx_apu_service_deferred_commands_low"
+kind = "function"
+note = "CMcpxAPU_ServiceDeferredCommandsLow: XDK DSOUND, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00186C20
+name = "dsound_mcpx_apu_set_mix_bin_headroom_4"
+kind = "function"
+note = "CMcpxAPU_SetMixBinHeadroom_4: XDK DSOUND, thiscall(this, dwMixBinMask)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001883B3
+name = "dsound_mcpx_voice_client_set_filter"
+kind = "function"
+note = "CMcpxVoiceClient_SetFilter: XDK DSOUND, thiscall(this, pFilterDesc)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00188737
+name = "dsound_mcpx_voice_client_set_mix_bins"
+kind = "function"
+note = "CMcpxVoiceClient_SetMixBins: XDK DSOUND, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001887F8
+name = "dsound_mcpx_voice_client_set_volume"
+kind = "function"
+note = "CMcpxVoiceClient_SetVolume: XDK DSOUND, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00188890
+name = "dsound_mcpx_voice_client_set_pitch"
+kind = "function"
+note = "CMcpxVoiceClient_SetPitch: XDK DSOUND, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00188B46
+name = "dsound_mcpx_voice_client_commit3d_settings_0"
+kind = "function"
+note = "CMcpxVoiceClient_Commit3dSettings_0: XDK DSOUND, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018926A
+name = "dsound_mcpx_buffer_pause"
+kind = "function"
+note = "CMcpxBuffer_Pause: XDK DSOUND, thiscall(this, dwPause)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001892DD
+name = "dsound_mcpx_buffer_get_status"
+kind = "function"
+note = "CMcpxBuffer_GetStatus: XDK DSOUND, thiscall(this, pdwStatus)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0018931F
+name = "dsound_mcpx_buffer_get_current_position"
+kind = "function"
+note = "CMcpxBuffer_GetCurrentPosition: XDK DSOUND, thiscall(this, pdwCurrentPlayCursor, pdwCurrentWriteCursor)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00189729
+name = "dsound_mcpx_buffer_play"
+kind = "function"
+note = "CMcpxBuffer_Play: XDK DSOUND, thiscall(this, dwFlags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001897F7
+name = "dsound_mcpx_buffer_stop"
+kind = "function"
+note = "CMcpxBuffer_Stop: XDK DSOUND, thiscall(this, dwFlags)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00189887
+name = "dsound_mcpx_buffer_set_current_position"
+kind = "function"
+note = "CMcpxBuffer_SetCurrentPosition: XDK DSOUND, thiscall(this, dwNewPosition)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001899A1
+name = "dsound_mcpx_buffer_set_buffer_data"
+kind = "function"
+note = "CMcpxBuffer_SetBufferData: XDK DSOUND, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00190BA4
+name = "xapi_device_type_info_table_begin"
+kind = "global"
+note = "g_DeviceTypeInfoTableBegin: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00190BAC
+name = "xapi_device_type_info_table_end"
+kind = "global"
+note = "g_DeviceTypeInfoTableEnd: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00190BD4
+name = "xapi_device_type_gamepad"
+kind = "global"
+note = "g_DeviceType_Gamepad: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00190C38
+name = "xapi_device_type_ir_dongle"
+kind = "global"
+note = "g_DeviceType_IRDongle: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00190C80
+name = "xapi_device_type_mu"
+kind = "global"
+note = "g_DeviceType_MU: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00190D5C
+name = "xapi_mu_init"
+kind = "function"
+note = "MU_Init: XDK XAPILIB, stdcall(pThis)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191073
+name = "xapi_xinit_devices"
+kind = "function"
+note = "XInitDevices: XDK XAPILIB, stdcall(dwPreallocTypeCount, PreallocTypes)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191169
+name = "xapi_usb_init_get_max_device_type_count"
+kind = "function"
+note = "IUsbInit_GetMaxDeviceTypeCount: XDK XAPILIB, thiscall(this, DeviceType)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191B12
+name = "xapi_xinput_open"
+kind = "function"
+note = "XInputOpen: XDK XAPILIB, stdcall(DeviceType, dwPort, dwSlot, pPollingParameters)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191B68
+name = "xapi_xinput_close"
+kind = "function"
+note = "XInputClose: XDK XAPILIB, stdcall(hDevice)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191B74
+name = "xapi_xinput_get_capabilities"
+kind = "function"
+note = "XInputGetCapabilities: XDK XAPILIB, stdcall(hDevice, pCapabilities)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191D4C
+name = "xapi_xinput_get_state"
+kind = "function"
+note = "XInputGetState: XDK XAPILIB, stdcall(hDevice, pState)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191DBF
+name = "xapi_xinput_set_state"
+kind = "function"
+note = "XInputSetState: XDK XAPILIB, stdcall(hDevice, pFeedback)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191E19
+name = "xapi_xget_devices"
+kind = "function"
+note = "XGetDevices: XDK XAPILIB, stdcall(DeviceType)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191E3B
+name = "xapi_xget_device_changes"
+kind = "function"
+note = "XGetDeviceChanges: XDK XAPILIB, stdcall(DeviceType, pdwInsertions, pdwRemovals)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191EA8
+name = "xapi_get_type_information2"
+kind = "function"
+note = "GetTypeInformation2: XDK XAPILIB, fastcall(XidType, pTypeIndex)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00191EDF
+name = "xapi_get_type_information"
+kind = "function"
+note = "GetTypeInformation: XDK XAPILIB, fastcall(XppType)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x001928EC
+name = "xapi_xid_f_close_device"
+kind = "function"
+note = "XID_fCloseDevice: XDK XAPILIB, thiscall(this)"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x0038A1DC
+name = "xapi_thread_notify_routine_list"
+kind = "global"
+note = "XapiThreadNotifyRoutineList: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00423EAC
+name = "xapi_tls_index"
+kind = "global"
+note = "_tls_index: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
+
+[[symbol]]
+addr = 0x00AA3230
+name = "xapi_current_top_level_filter"
+kind = "global"
+note = "g_XapiCurrentTopLevelFilter: XDK XAPILIB"
+source = "xbsymboldb 20eced5"
