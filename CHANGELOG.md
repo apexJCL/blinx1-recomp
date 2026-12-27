@@ -12,6 +12,49 @@ No release contains game data: you build the game from your own disc.
 
 ## [Unreleased]
 
+## [2026.12.8] - 2026-12-27
+
+**No more giant see-through planes and white bands at high render
+scales, and smoother edges above your screen's resolution.**
+
+- **High render scales without flashing planes:** at 4x to 6x, huge
+  translucent planes and white bands flashed across stage 4-2 and the
+  ice stages for a frame. The game hides objects on the previous frame's
+  visibility results, and above 1x those arrived late, so the port had
+  to guess, and a wrong guess drew a hidden object. The wait for them
+  now grows with the render scale: a 4-minute run at 6x went from 720
+  wrong guesses to none, and 2x to 3x keep their frame rate on the Deck
+  and the Mac.
+  Thanks for the report.
+- **Sharper above your screen's resolution:** a render scale larger than
+  the screen (4x and up on a 1440p monitor) used to sample the frame once
+  a pixel, so every scale past the screen's size showed the same jaggies,
+  only slower. The frame is now averaged down on Windows, macOS and Linux,
+  so the extra scale smooths the edges.
+
+### For developers
+
+- **Pins:** xboxrecomp-cli v0.31.0 and toolkit blinx2-v0.18.2, up from
+  v0.30.0 and blinx2-v0.18.1 (2026.12.7). gen/ regenerates on the next
+  build (the middleware names below).
+- **Names:** BLiNX 1's CRI blocks (ADX audio, Sofdec movies) are marked
+  as third-party with `[[pipeline.middleware]]`: unnamed functions there
+  read `cri_XXXXXXXX` in gen, CRI's own spellings stay bare and names of
+  mine there carry `cri_`. 118 new hand names, derived rows 430 -> 669;
+  2,957 functions named (was 2,600), 1,746 marked as CRI. gen changes in
+  names only.
+- **Toolkit blinx2-v0.18.2:** netplay LAN discovery and the session mod
+  hold-off; time-stretched session audio (WSOLA, bit-exact at tempo 1);
+  occlusion counts at guest resolution above 1x (`occ_grid`); the
+  occlusion settle budget follows `render.scale` (8 ms a 1x step, at most
+  32 ms); the present averages a shrunk frame (D3D11, Metal); `det.pipe`
+  and deterministic scheduling (direct wakes, one APU grant a step, the
+  deterministic threads on one CPU on Linux and Windows); Android asks
+  for a 60 Hz display mode and caps `render.scale` by memory.
+- **CLI v0.31.0:** `[[pipeline.middleware]]`, third-party ranges whose
+  functions read as the library's in gen; the new-game
+  `config.default.toml` carries `det.pipe`.
+
 ## [2026.12.7] - 2026-12-25
 
 **The ice stages stop flickering on Windows and the Steam Deck.**
@@ -629,7 +672,8 @@ the title is not fully checked yet, so expect crashes and report them.
 - **Native Windows is tested:** the wizard's fresh and patch builds passed
   on a stock Windows 11 PC.
 
-[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.7...HEAD
+[Unreleased]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.8...HEAD
+[2026.12.8]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.7...v2026.12.8
 [2026.12.7]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.6...v2026.12.7
 [2026.12.6]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.5...v2026.12.6
 [2026.12.5]: https://github.com/apexJCL/blinx1-recomp/compare/v2026.12.4...v2026.12.5
